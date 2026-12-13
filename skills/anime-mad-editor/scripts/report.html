@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file:; media-src blob:">
+<title>Anime MAD Editor • Local analysis</title>
+<style>
+*{box-sizing:border-box}body{background:#101522;color:#f6f6fb;font:15px/1.6 system-ui,sans-serif;margin:0 auto;padding:32px 4vw;max-width:1440px}
+header,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:12px}header{justify-content:space-between;color:#72e6d0;letter-spacing:2px;font-size:13px}
+button,input,select,.pick{font:inherit;color:inherit;background:#202b41;border:1px solid #38425b;border-radius:8px;padding:7px 13px;cursor:pointer}
+input{max-width:100%}button:hover,.pick:hover{border-color:#72e6d0}h1{line-height:1.15;font-size:clamp(25px,4vw,46px);margin:32px 0 14px}
+p{color:#bec8dd}#stats{font-size:18px;color:#72e6d0;font-variant-numeric:tabular-nums}
+#status{color:#ffcc89}#chart{width:100%;height:236px;display:block;background:#192236;border-radius:10px;cursor:crosshair}
+.tools{margin:18px 0}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:14px}
+.shot{display:grid;align-content:start;text-align:left;gap:6px;padding:9px;border-radius:12px}
+.shot img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#101522;border-radius:6px}
+small{color:#b7c9e0}.shot b,td:first-child{font-variant-numeric:tabular-nums}table{border-collapse:collapse;width:100%}
+td,th{text-align:left;padding:9px;border-bottom:1px solid #2c3752}td:nth-child(4){min-width:70px}
+tbody tr{cursor:pointer}tbody tr:hover{background:#253148}meter{width:100%;accent-color:#72e6d0}
+video{max-height:38vh;max-width:100%;margin:6px 0;position:sticky;top:4px;background:#090e18;z-index:2}
+#note{overflow-wrap:anywhere}.pick input{display:none}#count{margin-left:auto}a{color:#72e6d0}
+@media(max-width:600px){body{padding:18px 12px}td,th{padding:5px}#grid{grid-template-columns:repeat(auto-fill,minmax(156px,1fr))}.shot{font-size:13px}}
+</style>
+<header><strong>ANIME MAD EDITOR / LOCAL</strong><select id="lang" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></header>
+<h1 id="title"></h1><div id="stats"></div><p id="note"></p>
+<div class="tools"><label class="pick"><span id="choose"></span><input type="file" id="file" accept="audio/*,video/*"></label><span id="status"></span></div>
+<video controls id="player" hidden preload="metadata"></video>
+<canvas id="chart" width="1320" height="236"></canvas><p id="legend"></p>
+<div class="tools"><select id="filter" aria-label="Filter"></select><input type="search" id="query" aria-label="Search"><span id="count"></span></div>
+<div id="grid"></div><table id="table"><thead></thead><tbody></tbody></table>
+<div class="tools"><button id="prev">←</button><span id="page"></span><button id="next">→</button></div>
+<script type="application/json" id="data">__ANALYSIS_JSON__</script>
+<script>
+"use strict";
+const d=JSON.parse(document.getElementById("data").textContent), $=id=>document.getElementById(id);
+const music=d.mode==="music", rows=music?d.hits:d.shots, size=48;
+const loc={
+en:["Spectrum & drum candidates","Shot index","Pick the same local file to preview","No upload. Select a result to seek.","All","Filter by tag","Time","Frame","Band","Strength","No steady pulse","Detected peaks in amber · estimated pulse in mint · spectrum relative to clip peak","Boundaries are sampled. Tags describe visible properties.","Preview unavailable in this browser.","Preferences","No matches"],
+ja:["スペクトルと打点候補","カット一覧","同じ素材を開いて試聴・再生","送信なし。結果を選ぶと該当位置へ移動します。","すべて","タグで絞り込み","時刻","フレーム","帯域","強さ","安定した拍を検出できません","橙は検出した音の立ち上がり、緑は推定拍。色の濃さは相対強度です。","境界は推定値です。タグは画面の特徴を表します。","ブラウザで再生できません。","希望条件","該当なし"],
+zh:["频谱与鼓点候选","镜头索引","选择同一份本地素材试听或回看","不会上传文件。点选结果可跳转到对应时间。","全部","按标签查找","时间","帧号","频段","强度","未检出稳定节拍","橙色为检测到的起音，绿色为推测节拍。色块为各频段相对强度。","切点来自采样，标签表示画面特征。","浏览器暂时无法解码该文件。","要求","没有匹配项"]};
+const names={"kick-like":["Kick-like","キック候補","底鼓候选"],"hat-like":["Hat-like","ハイハット候補","踩镲候选"],"snare-like":["Snare-like","スネア候補","军鼓候选"],other:["Other","その他","其他"],low:["Low","低域","低频"],mid:["Mid","中域","中频"],high:["High","高域","高频"],mixed:["Mixed","複合","混合"],dark:["Dark","暗め","偏暗"],bright:["Bright","明るめ","明亮"],midtone:["Midtone","中間調","中间调"],warm:["Warm","暖色","暖色"],cool:["Cool","寒色","冷色"],neutral:["Neutral","中間色","中性"],muted:["Muted","低彩度","低饱和"],soft:["Moderate","中彩度","中饱和"],vivid:["Vivid","高彩度","高饱和"],still:["Still","静止","静态"],gentle:["Gentle","小さな動き","轻微运动"],dynamic:["Dynamic","大きな動き","运动明显"],unknown:["Unknown","不明","运动未知"],detailed:["Detailed","細部多め","细节密集"],simple:["Simple","簡潔","简洁"],short:["Short","短い","短镜头"],medium:["Medium","中程度","中镜头"],long:["Long","長い","长镜头"]};
+let L,idx,curr=0,filtered=[],url="",pos=-1,notice="";
+const fmt=t=>{let ms=Math.round(t*1000);return Math.floor(ms/60000)+":"+String(Math.floor(ms/1000)%60).padStart(2,"0")+"."+String(ms%1000).padStart(3,"0")};
+const word=s=>Object.hasOwn(names,s)?names[s][idx]:s;
+const labels=r=>music?[r.band,r.candidate]:r.tags.concat(r.labels);
+const tagset=Array.from(new Set(rows.flatMap(labels)));
+const el=(name,txt)=>{let e=document.createElement(name);e.textContent=txt;return e};
+const player=$("player"),canvas=$("chart"),ctx=canvas.getContext("2d");
+function seek(t){pos=t;draw();$("status").textContent=fmt(t)+" · "+(url?notice:L[2]);if(url)player.currentTime=t}
+function draw(){
+ const W=canvas.width,H=canvas.height,span=Math.max(.001,d.end-d.start),X=t=>78+(W-91)*(t-d.start)/span;
+ ctx.clearRect(0,0,W,H);ctx.font="14px system-ui";
+ if(music){
+   const step=(W-91)/Math.max(1,d.spectrum.length);
+   d.spectrum.forEach((r,i)=>{for(let b=0;b<6;b++){
+     const v=Math.max(0,Math.min(1,(r[b+1]+70)/70));
+     ctx.fillStyle="hsl("+(232-64*v)+" 57% "+(12+56*v)+"%)";ctx.fillRect(78+i*step,6+(5-b)*27,step+.5,26);
+   }});
+   ctx.fillStyle="#cfdaea";for(let b=0;b<6;b++)ctx.fillText(d.hz[b]+" Hz",6,24+(5-b)*27);
+   ctx.fillStyle="#69ddc7";d.pulse.forEach(b=>ctx.fillRect(X(b.time),170,2,33));
+   ctx.fillStyle="#ffaf64";d.hits.forEach(h=>ctx.fillRect(X(h.time),204-h.strength*33,2,h.strength*33));
+ }else{
+   ctx.fillStyle="#cfdaea";ctx.fillText("Luma",6,55);ctx.fillText("Motion",6,161);
+   rows.forEach(r=>{let x=X(r.start),w=Math.max(1,X(r.end)-x-1);
+     ctx.fillStyle=r.tags[1]==="warm"?"#ffb37c":r.tags[1]==="cool"?"#8baafa":"#c4cce0";
+     ctx.fillRect(x,105-r.luma*97,w,r.luma*97);ctx.fillStyle="#60d4bf";ctx.fillRect(x,201-Math.min(86,r.motion*650),w,Math.min(86,r.motion*650));
+   });
+ }
+ ctx.fillStyle="#dbe2f1";for(let j=0;j<=5;j++){let t=d.start+span*j/5;ctx.fillText(fmt(t),Math.min(W-95,X(t)),227)}
+ if(pos>=d.start&&pos<d.end){ctx.fillStyle="#fff";ctx.fillRect(X(pos),0,2,210)}
+}
+function show(){
+ let n=Math.max(1,Math.ceil(filtered.length/size));curr=Math.max(0,Math.min(n-1,curr));
+ $("count").textContent=filtered.length?filtered.length+" / "+rows.length:L[15];
+ $("page").textContent=(curr+1)+" / "+n;$("prev").disabled=!curr;$("next").disabled=curr>=n-1;
+ let box=music?$("table").tBodies[0]:$("grid");box.replaceChildren();
+ filtered.slice(curr*size,(curr+1)*size).forEach(r=>{
+   if(music){
+     let tr=el("tr","");tr.tabIndex=0;tr.onclick=()=>seek(r.time);tr.onkeydown=e=>{if(e.key==="Enter")tr.click()};
+     [fmt(r.time),r.frame,word(r.band)+' · '+word(r.candidate)].forEach(f=>tr.append(el("td",f)));
+     let c=el("td",""),m=el("meter","");m.value=r.strength;m.title=r.strength;c.append(m);tr.append(c);box.append(tr);
+   }else{
+     let b=el("button","");b.className="shot";let im=el("img","");im.loading="lazy";im.alt="#"+r.shot;im.src=r.thumb;
+     b.append(im,el("b","#"+r.shot+"  "+fmt(r.start)+" · "+r.duration.toFixed(2)+" s"),el("small",labels(r).map(word).join(" · ")));
+     b.onclick=()=>seek(r.start);box.append(b);
+   }
+ });
+}
+function apply(){
+ let f=$("filter").value,q=$("query").value.toLowerCase();
+ filtered=rows.filter(r=>{let arr=labels(r);return (!f||arr.includes(f))&&arr.concat(arr.map(word)).join(" ").toLowerCase().includes(q)});
+ curr=0;show();
+}
+function init(){
+ let lang=$("lang").value;document.documentElement.lang=lang;L=loc[lang];idx=["en","ja","zh"].indexOf(lang);
+ $("title").textContent=L[music?0:1];$("choose").textContent=L[2];$("status").textContent=notice||L[3];
+ $("stats").textContent=fmt(d.start)+" – "+fmt(d.end)+"   /   "+(music?(d.tempo?d.tempo.bpm+" BPM":L[10]):d.sample_fps+" fps");
+ $("note").textContent=L[14]+" · "+d.preferences;$("legend").textContent=L[music?11:12];
+ $("filter").replaceChildren(new Option(L[4],""));tagset.forEach(k=>$("filter").add(new Option(word(k),k)));
+ $("query").placeholder=L[5];$("table").hidden=!music;$("grid").hidden=music;
+ let tr=el("tr","");L.slice(6,10).forEach(h=>tr.append(el("th",h)));$("table").tHead.replaceChildren(tr);
+ apply();draw()
+}
+$("prev").onclick=()=>{curr--;show()};$("next").onclick=()=>{curr++;show()};
+$("query").oninput=apply;$("filter").onchange=apply;$("lang").value=d.lang;$("lang").onchange=init;
+canvas.onclick=e=>seek(d.start+(d.end-d.start)*Math.min(1,Math.max(0,(e.offsetX/canvas.clientWidth*canvas.width-78)/(canvas.width-91))));
+$("file").onchange=e=>{let f=e.target.files[0];if(!f)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);notice=f.name;player.src=url;player.hidden=false;$("status").textContent=notice};
+player.onloadedmetadata=()=>{player.currentTime=pos>=0?pos:d.start};
+player.onerror=()=>{$("status").textContent=L[13]};init()
+</script></html>
