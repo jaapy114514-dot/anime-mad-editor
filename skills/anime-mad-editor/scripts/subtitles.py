@@ -56,11 +56,28 @@ def inspect(ff, source):
     if run.returncode:
         raise ValueError("Cannot inspect video. Check the source and FFmpeg support.")
     log = run.stderr.decode("utf8", "replace").replace("\r", "")
-    mapping, marker, output = log.rpartition("Output #0, null,")
-    selected = mapping.rpartition("Stream mapping:")[2]
-    ids = re.findall(r"(?m)^\s*Stream #0:\d+[^\n]*? -> #0:(\d+)", selected)
-    rows = re.findall(r"(?m)^[ \t]+Stream #0:(\d+)[^:\n]*: (Video|Audio|Subtitle): ([^\n]*)", output)
-    if not marker or not ids or sorted(ids) != sorted(i for i, _, _ in rows):
+    # FFmpeg 7+/9+ prints "Stream mapping:" before "Output #0, null,", while
+    # FFmpeg 6.x prints "Output #0, null," before "Stream mapping:".
+    out_match = list(re.finditer(r"(?m)^Output #0, null,[^\n]*\n", log))
+    map_match = list(re.finditer(r"(?m)^Stream mapping:\n", log))
+    if not out_match or not map_match:
+        raise ValueError("Unrecognized FFmpeg stream listing. Check the tracks manually.")
+    out_start = out_match[-1].end()
+    map_start = map_match[-1].end()
+    out_end = map_match[-1].start() if map_match[-1].start() > out_start else len(log)
+    map_end = out_match[-1].start() if out_match[-1].start() > map_start else len(log)
+    output_block = log[out_start:out_end]
+    # Stop output_block at any trailing non-indented section header (e.g. "[out#0/null ...]").
+    trailer = re.search(r"(?m)^(?![ \t])", output_block)
+    if trailer:
+        output_block = output_block[:trailer.start()]
+    mapping_block = log[map_start:map_end]
+    map_trailer = re.search(r"(?m)^(?![ \t])", mapping_block)
+    if map_trailer:
+        mapping_block = mapping_block[:map_trailer.start()]
+    ids = re.findall(r"(?m)^\s*Stream #0:\d+[^\n]*? -> #0:(\d+)", mapping_block)
+    rows = re.findall(r"(?m)^[ \t]+Stream #0:(\d+)[^:\n]*: (Video|Audio|Subtitle): ([^\n]*)", output_block)
+    if not ids or sorted(ids) != sorted(i for i, _, _ in rows):
         raise ValueError("Unrecognized FFmpeg stream listing. Check the tracks manually.")
     counts = Counter(kind for _, kind, _ in rows)
     if not counts["Video"]:

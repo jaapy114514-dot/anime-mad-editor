@@ -1,0 +1,18 @@
+# Optional local visual classification dependencies (install ONLY if using --vision-backend).
+# Base analysis works offline without any of these packages.
+#
+# Option A: Lightweight CPU ONNX Runtime backend (--vision-backend onnx_clip)
+#   Author: Microsoft / ONNX Runtime contributors | License: MIT
+#   Source: https://github.com/microsoft/onnxruntime
+#   Install: python -m pip install onnxruntime
+#
+# Option B: Hugging Face Transformers local CLIP / SigLIP / Chinese-CLIP (--vision-backend transformers)
+#   Authors: Hugging Face Inc. (Apache-2.0) & PyTorch contributors (BSD-3-Clause)
+#   Source: https://github.com/huggingface/transformers
+#   Install: python -m pip install transformers torch
+#
+# Option C: OpenCLIP local checkpoint (--vision-backend open_clip)
+#   Authors: ML Foundations / OpenCLIP contributors | License: MIT
+#   Source: https://github.com/mlfoundations/open_clip
+#   Install: python -m pip install open-clip-torch torch
+onnxruntime>=1.17

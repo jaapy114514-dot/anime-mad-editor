@@ -5,105 +5,680 @@
 <title>Anime MAD Editor • Local analysis</title>
 <style>
 *{box-sizing:border-box}body{background:#101522;color:#f6f6fb;font:15px/1.6 system-ui,sans-serif;margin:0 auto;padding:32px 4vw;max-width:1440px}
-header,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:12px}header{justify-content:space-between;color:#72e6d0;letter-spacing:2px;font-size:13px}
-button,input,select,.pick{font:inherit;color:inherit;background:#202b41;border:1px solid #38425b;border-radius:8px;padding:7px 13px;cursor:pointer}
-input{max-width:100%}button:hover,.pick:hover{border-color:#72e6d0}h1{line-height:1.15;font-size:clamp(25px,4vw,46px);margin:32px 0 14px}
+header,.tools,.layers,.tabs,.shot-actions,.cand-list,.ev-strip{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header{justify-content:space-between;color:#72e6d0;letter-spacing:2px;font-size:13px}
+button,input,select,.pick,.chk{font:inherit;color:inherit;background:#202b41;border:1px solid #38425b;border-radius:8px;padding:7px 12px;cursor:pointer}
+.chk{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;font-size:13px}.chk input{margin:0;padding:0;cursor:pointer}
+.tabs button.active{background:#2d4363;border-color:#72e6d0;color:#72e6d0}
+input{max-width:100%}button:hover,.pick:hover,.chk:hover{border-color:#72e6d0}h1{line-height:1.15;font-size:clamp(25px,4vw,46px);margin:26px 0 10px}
 p{color:#bec8dd}#stats{font-size:18px;color:#72e6d0;font-variant-numeric:tabular-nums}
-#status{color:#ffcc89}#chart{width:100%;height:236px;display:block;background:#192236;border-radius:10px;cursor:crosshair}
-.tools{margin:18px 0}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:14px}
-.shot{display:grid;align-content:start;text-align:left;gap:6px;padding:9px;border-radius:12px}
-.shot img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#101522;border-radius:6px}
-small{color:#b7c9e0}.shot b,td:first-child{font-variant-numeric:tabular-nums}table{border-collapse:collapse;width:100%}
-td,th{text-align:left;padding:9px;border-bottom:1px solid #2c3752}td:nth-child(4){min-width:70px}
+#status{color:#ffcc89;font-variant-numeric:tabular-nums}#chart{width:100%;height:282px;display:block;background:#192236;border-radius:10px;cursor:crosshair}
+.tools{margin:12px 0}.layers{margin:10px 0 6px}.tabs{margin:14px 0 8px}
+.banner{background:#182338;border:1px solid #334669;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:13px;color:#cde0f5}
+.banner.warn{border-color:#8c6d2c;background:#2b2416;color:#ffe0a3}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:14px}
+.shot{display:grid;align-content:start;text-align:left;gap:7px;padding:10px;border-radius:12px;background:#182135;border:1px solid #313d59}
+.shot.is-keep{border-color:#3fb99d}.shot.is-exclude{border-color:#8a3a50;opacity:.68}.shot.is-review{border-color:#a37d32}
+.shot .thumb-btn{padding:0;border:none;background:none;display:block;width:100%;text-align:left}
+.shot img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#0d1320;border-radius:6px;display:block}
+.shot-head{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.shot-reason{font-size:12.5px;color:#d6e7fa;background:#121b2c;border-left:3px solid #59c8b4;padding:5px 8px;border-radius:4px}
+.shot-reason.warn{border-left-color:#e8b35a;color:#ffe4b0}
+.ev-strip button,.shot-actions button,.cand button{padding:2px 7px;font-size:12px;border-radius:6px}
+.shot-actions button.on-keep{background:#1e4a40;border-color:#72e6d0;color:#c9fff4}
+.shot-actions button.on-exclude{background:#4d2330;border-color:#ff9aa9;color:#ffd0d8}
+.cand{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:2px 6px;border-radius:6px;background:#212e47;border:1px solid #3a4a6b}
+.cand.confirmed{border-color:#4bc7ab;background:#193833}.cand.rejected{border-color:#8a3a50;opacity:.6;text-decoration:line-through}.cand.needs_review{border-color:#b38833;background:#362c18}
+small{color:#b7c9e0}.shot b,td:first-child,td:nth-child(2){font-variant-numeric:tabular-nums}table{border-collapse:collapse;width:100%}
+td,th{text-align:left;padding:9px;border-bottom:1px solid #2c3752}td.meter-cell{min-width:74px}
 tbody tr{cursor:pointer}tbody tr:hover{background:#253148}meter{width:100%;accent-color:#72e6d0}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.3px}
+.pill-cut,.pill-exclude{background:#4d2330;color:#ff9aa9;border:1px solid #8a3a50}
+.pill-hold,.pill-keep,.pill-steady{background:#1c3d47;color:#7ce8d5;border:1px solid #2e6d7d}
+.pill-review{background:#4a3b1b;color:#ffd27d;border:1px solid #8c6d2c}
+.pill-empty{background:#283147;color:#a9b8d4;border:1px solid #44506e}
 video{max-height:38vh;max-width:100%;margin:6px 0;position:sticky;top:4px;background:#090e18;z-index:2}
-#note{overflow-wrap:anywhere}.pick input{display:none}#count{margin-left:auto}a{color:#72e6d0}
-@media(max-width:600px){body{padding:18px 12px}td,th{padding:5px}#grid{grid-template-columns:repeat(auto-fill,minmax(156px,1fr))}.shot{font-size:13px}}
+#note,#scorenote{overflow-wrap:anywhere;font-size:14px}#scorenote{color:#9eb2cf;margin-top:6px}
+.pick input{display:none}#count{margin-left:auto}a{color:#72e6d0}
+@media(max-width:600px){body{padding:18px 12px}td,th{padding:5px;font-size:13px}#grid{grid-template-columns:1fr}.shot{font-size:13px}}
+[hidden]{display:none!important}
+.table-wrap{max-width:100%;overflow-x:auto}
+td:nth-child(-n+2){white-space:nowrap}
+#stats,.shot,.banner,#status,.pill{overflow-wrap:anywhere;min-width:0}
+.shot .thumb-btn:focus-visible,button:focus-visible,tbody tr:focus-visible{outline:2px solid #72e6d0;outline-offset:2px}
+input,select,.pick{max-width:100%}
+@media(max-width:620px){.tools input[type=search]{flex:1 1 100%}.tools select{max-width:100%}td:last-child{min-width:9rem}}
 </style>
 <header><strong>ANIME MAD EDITOR / LOCAL</strong><select id="lang" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></header>
 <h1 id="title"></h1><div id="stats"></div><p id="note"></p>
-<div class="tools"><label class="pick"><span id="choose"></span><input type="file" id="file" accept="audio/*,video/*"></label><span id="status"></span></div>
+<div id="visionbanner" class="banner" hidden></div>
+<div class="tools"><label class="pick"><span id="choose"></span><input type="file" id="file" accept="audio/*,video/*"></label><span id="status" aria-live="polite"></span></div>
 <video controls id="player" hidden preload="metadata"></video>
-<canvas id="chart" width="1320" height="236"></canvas><p id="legend"></p>
+<div class="layers" id="layers" hidden></div>
+<canvas id="chart" width="1320" height="282"></canvas><p id="legend"></p><p id="scorenote" hidden></p>
+<div class="tabs" id="tabs" hidden></div>
+<div class="tools" id="shotfilters" hidden>
+  <input type="search" id="incQuery" aria-label="Include terms">
+  <input type="search" id="excQuery" aria-label="Exclude terms">
+  <input type="number" id="minDur" min="0" step="0.2" style="width:110px" aria-label="Min duration">
+  <select id="revFilter" aria-label="Review state"></select>
+  <button id="exportShots" type="button"></button>
+  <button id="exportReview" type="button"></button>
+</div>
 <div class="tools"><select id="filter" aria-label="Filter"></select><input type="search" id="query" aria-label="Search"><span id="count"></span></div>
-<div id="grid"></div><table id="table"><thead></thead><tbody></tbody></table>
+<div id="grid"></div><div class="table-wrap"><table id="table"><thead></thead><tbody></tbody></table></div>
 <div class="tools"><button id="prev">←</button><span id="page"></span><button id="next">→</button></div>
 <script type="application/json" id="data">__ANALYSIS_JSON__</script>
 <script>
 "use strict";
 const d=JSON.parse(document.getElementById("data").textContent), $=id=>document.getElementById(id);
-const music=d.mode==="music", rows=music?d.hits:d.shots, size=48;
+const music=d.mode==="music", size=48;
+const tempoSegs=Array.isArray(d.tempo_segments)?d.tempo_segments:[];
+const cutCues=Array.isArray(d.cut_suggestions)?d.cut_suggestions:[];
+const pulseRows=Array.isArray(d.pulse)?d.pulse:[];
+const hitRows=Array.isArray(d.hits)?d.hits:[];
+const shotRows=Array.isArray(d.shots)?d.shots:[];
+const matchRows=Array.isArray(d.matches)?d.matches:[];
+const reviewRows=Array.isArray(d.review_queue)?d.review_queue:[];
+const queryInfo=d.query||{active:false,find:[],exclude:[],motion:[],min_duration:null};
+const visionInfo=d.vision_status||{enabled:false,state:"disabled",backend:"none",message:""};
+const matchMap=new Map(matchRows.map(m=>[m.shot,m]));
+const reviewMap=new Map(reviewRows.map(m=>[m.shot,m]));
+// Live local review state per shot (seeded from any imported --review overrides).
+const manualState=new Map();
+shotRows.forEach(s=>{
+  let hr=s.human_review||{decision:"",confirmed_labels:[],rejected_labels:[],note:""};
+  manualState.set(s.shot,{
+    decision:hr.decision||"",
+    confirmed:new Set(hr.confirmed_labels||[]),
+    rejected:new Set(hr.rejected_labels||[]),
+    note:hr.note||""
+  });
+});
+
 const loc={
-en:["Spectrum & drum candidates","Shot index","Pick the same local file to preview","No upload. Select a result to seek.","All","Filter by tag","Time","Frame","Band","Strength","No steady pulse","Detected peaks in amber · estimated pulse in mint · spectrum relative to clip peak","Boundaries are sampled. Tags describe visible properties.","Preview unavailable in this browser.","Preferences","No matches"],
-ja:["スペクトルと打点候補","カット一覧","同じ素材を開いて試聴・再生","送信なし。結果を選ぶと該当位置へ移動します。","すべて","タグで絞り込み","時刻","フレーム","帯域","強さ","安定した拍を検出できません","橙は検出した音の立ち上がり、緑は推定拍。色の濃さは相対強度です。","境界は推定値です。タグは画面の特徴を表します。","ブラウザで再生できません。","希望条件","該当なし"],
-zh:["频谱与鼓点候选","镜头索引","选择同一份本地素材试听或回看","不会上传文件。点选结果可跳转到对应时间。","全部","按标签查找","时间","帧号","频段","强度","未检出稳定节拍","橙色为检测到的起音，绿色为推测节拍。色块为各频段相对强度。","切点来自采样，标签表示画面特征。","浏览器暂时无法解码该文件。","要求","没有匹配项"]};
-const names={"kick-like":["Kick-like","キック候補","底鼓候选"],"hat-like":["Hat-like","ハイハット候補","踩镲候选"],"snare-like":["Snare-like","スネア候補","军鼓候选"],other:["Other","その他","其他"],low:["Low","低域","低频"],mid:["Mid","中域","中频"],high:["High","高域","高频"],mixed:["Mixed","複合","混合"],dark:["Dark","暗め","偏暗"],bright:["Bright","明るめ","明亮"],midtone:["Midtone","中間調","中间调"],warm:["Warm","暖色","暖色"],cool:["Cool","寒色","冷色"],neutral:["Neutral","中間色","中性"],muted:["Muted","低彩度","低饱和"],soft:["Moderate","中彩度","中饱和"],vivid:["Vivid","高彩度","高饱和"],still:["Still","静止","静态"],gentle:["Gentle","小さな動き","轻微运动"],dynamic:["Dynamic","大きな動き","运动明显"],unknown:["Unknown","不明","运动未知"],detailed:["Detailed","細部多め","细节密集"],simple:["Simple","簡潔","简洁"],short:["Short","短い","短镜头"],medium:["Medium","中程度","中镜头"],long:["Long","長い","长镜头"]};
+en:{
+  selection:"Only eligible shots without pending reviews are included",checkEx:"Check excluded content",
+  mTitle:"Music rhythm & cut candidates",sTitle:"Shot index & semantic retrieval",
+  pick:"Pick the same local file to preview",
+  ready:"No upload. Select any row, thumbnail, or timeline point to inspect time/frame or seek.",
+  all:"All",search:"Quick filter (tag / label / reason)",
+  time:"Time",frame:"Frame",band:"Band / Type",strength:"Strength",
+  action:"Action",reason:"Reason",bpm:"BPM",conf:"Confidence",state:"State",beats:"Beats",
+  noPulse:"No steady pulse",
+  mLegend:"Observed onsets (amber) · inferred beat grid (mint) · cut cues (coral) · hold windows (teal) · review markers (gold). Toggle layers above to compare independently.",
+  sLegend:"Boundaries are sampled. Tags describe physical visual properties only (never character identity, plot, or emotion). Runs 100% offline.",
+  mScoreNote:"Confidence (0–1): phase coherence × grid coverage × matched onset energy × count reliability. Null BPM = silence, sustained tone, or insufficient evidence. Strength (0–1): relative onset novelty within this clip.",
+  sScoreNote:"Semantic scores (0–1) reflect visual-text similarity vs neutral prompts — candidate cues only, never confirmed identity or emotion. Non-detection of an excluded item on sampled frames does not prove absence on unseen frames.",
+  cantPlay:"Preview unavailable in this browser. Timecodes and frame numbers remain usable.",
+  pref:"Preferences",none:"0 matches (exclusions preserved)",
+  tabCuts:"Cut suggestions",tabHits:"Observed onsets",tabPulse:"Beat grid",tabTempo:"Tempo segments",
+  tabMatches:"Matches",tabReview:"Needs review",tabAllShots:"All shots",
+  lyrTempo:"Tempo segments",lyrPulse:"Beat grid",lyrHits:"Observed onsets",lyrCuts:"Cut cues",
+  pacing:"Pacing",minCut:"Min cut",fps:"fps",slowmo:"Slow-mo test window",segLabel:"Local tempo",
+  unknownBpm:"Unknown (no beat)",framePrefix:"f",
+  incPh:"Include ALL (commas)",excPh:"Exclude ANY (commas)",minDurPh:"Min sec",
+  revAll:"Review: All",revKeep:"Kept",revExcl:"Excluded",revNeed:"Needs review",revNone:"Unreviewed",
+  btnExportShots:"Export Shotlist CSV",btnExportReview:"Export Review CSV",
+  btnKeep:"Keep",btnExclude:"Exclude",btnReset:"Reset",
+  sparseWarn:"Sparse sampling on long shot — review full clip for excluded content.",
+  visionPrefix:"Local vision",exported:"Exported CSV locally (no upload)."
+},
+ja:{
+  selection:"条件外・要確認・除外カットは出力しません",checkEx:"除外項目を要確認",
+  mTitle:"音楽リズム解析とカット候補",sTitle:"カット一覧と内容検索",
+  pick:"同じローカル素材を開いて試聴・再生",
+  ready:"送信なし。行・サムネイル・グラフを選ぶと時刻確認や再生位置移動ができます。",
+  all:"すべて",search:"タグ・ラベル・理由で検索",
+  time:"時刻",frame:"フレーム",band:"帯域・種別",strength:"強さ",
+  action:"提案",reason:"理由",bpm:"BPM",conf:"信頼度",state:"状態",beats:"拍数",
+  noPulse:"安定した拍を検出できません",
+  mLegend:"検出打音（橙）・推定拍（緑）・カット提案（赤）・保持区間（青緑）・要確認（黄）。上のチェックで個別表示できます。",
+  sLegend:"境界は推定値です。タグは視覚的特徴のみを示します（人物・感情・展開の断定はしません）。完全オフライン動作。",
+  mScoreNote:"信頼度 (0–1)：位相一致度・拍カバー率・一致エネルギー・打音数の総合値。BPM なしは休止・持続音・根拠不足。強さ (0–1)：解析区間内の相対立ち上がり強度。",
+  sScoreNote:"視覚スコア (0–1) はモデル候補の目安であり、確定した人物や感情ではありません。サンプル未検出は未抽出フレームでの不在を保証しません。",
+  cantPlay:"ブラウザで再生できませんが、時刻とフレーム番号はそのまま確認できます。",
+  pref:"希望条件",none:"0 件一致（除外条件は維持）",
+  tabCuts:"カット提案",tabHits:"検出した打音",tabPulse:"推定拍グリッド",tabTempo:"区間テンポ",
+  tabMatches:"一致候補",tabReview:"要確認",tabAllShots:"全カット",
+  lyrTempo:"区間テンポ",lyrPulse:"推定拍",lyrHits:"検出打音",lyrCuts:"カット提案",
+  pacing:"テンポ感",minCut:"最短カット間隔",fps:"fps",slowmo:"スロー試用候補",segLabel:"区間テンポ",
+  unknownBpm:"不明（拍なし）",framePrefix:"f",
+  incPh:"すべて含む（カンマ区切り）",excPh:"いずれかを除外",minDurPh:"最短秒",
+  revAll:"確認状態: すべて",revKeep:"採用",revExcl:"除外",revNeed:"要確認",revNone:"未確認",
+  btnExportShots:"選鏡表 CSV を書き出し",btnExportReview:"確認結果 CSV を書き出し",
+  btnKeep:"採用",btnExclude:"除外",btnReset:"戻す",
+  sparseWarn:"長尺カットのサンプルが少なめです。除外画面の有無を本編でご確認ください。",
+  visionPrefix:"ローカル視覚モデル",exported:"CSV をローカルに書き出しました（送信なし）。"
+},
+zh:{
+  selection:"仅导出符合条件且无需复核的镜头",checkEx:"请核实排除项",
+  mTitle:"音乐节奏分段与卡点建议",sTitle:"镜头索引与内容检索",
+  pick:"选择同一份本地素材试听或回看",
+  ready:"不会上传文件。点选任意一行、缩略图或时间轴可查看时间并跳转。",
+  all:"全部",search:"快捷筛选（标签 / 候选 / 理由）",
+  time:"时间",frame:"帧号",band:"频段 / 候选",strength:"强度",
+  action:"建议动作",reason:"依据与提示",bpm:"BPM",conf:"置信度",state:"状态",beats:"匹配拍数",
+  noPulse:"未检出稳定节拍",
+  mLegend:"橙色=实测起音 · 绿色=推算拍格 · 珊瑚红=切镜建议 · 青色区间=保持/长音 · 金色=待复听。可用上方开关分别显示。",
+  sLegend:"切点来自采样，基础标签仅表示物理画面特征（不从色温推断剧情，不把模型相似度当成已确认身份或情绪）。完全离线运行。",
+  mScoreNote:"置信度 (0–1)：综合相位一致度、拍格覆盖率、匹配起音能量与样本数；空 BPM 代表静音、长音或证据不足。强度 (0–1)：相对本次区间的起音显著度。",
+  sScoreNote:"语义分数 (0–1) 为相对中性提示词的校准相似度，仅作候选提示。抽检帧中检出禁用画面时会排除，未检出不保证整段未抽样帧中都没有。",
+  cantPlay:"浏览器暂不支持解码此格式，仍可直接查看时间码与帧号。",
+  pref:"要求",none:"0 命中（保留排除条件，不自动放宽）",
+  tabCuts:"剪辑建议",tabHits:"实测起音",tabPulse:"推算拍格",tabTempo:"分段节拍",
+  tabMatches:"推荐候选",tabReview:"待复核",tabAllShots:"全部已授权镜头",
+  lyrTempo:"分段节拍",lyrPulse:"推算拍格",lyrHits:"实测起音",lyrCuts:"剪辑建议",
+  pacing:"节奏偏好",minCut:"最短切镜",fps:"fps",slowmo:"可试慢放区间",segLabel:"分段节拍",
+  unknownBpm:"未知（无明确节拍）",framePrefix:"帧 ",
+  incPh:"必须全部包含（逗号分隔）",excPh:"命中任一即排除",minDurPh:"最短时长(秒)",
+  revAll:"复核状态：全部",revKeep:"已保留",revExcl:"已排除",revNeed:"待复核",revNone:"未复核",
+  btnExportShots:"导出选镜表 CSV",btnExportReview:"导出复核表 CSV（可重导入）",
+  btnKeep:"保留",btnExclude:"排除",btnReset:"重置",
+  sparseWarn:"长镜头取样帧较少，未检出不保证整段无禁用画面，建议复看。",
+  visionPrefix:"本地视觉模型",exported:"已在本地导出 CSV（不上传任何数据）。"
+}};
+const names={
+  "kick-like":["Kick-like","キック候補","底鼓候选"],"hat-like":["Hat-like","ハイハット候補","踩镲候选"],
+  "snare-like":["Snare-like","スネア候補","军鼓候选"],other:["Other","その他","其他"],
+  low:["Low","低域","低频"],mid:["Mid","中域","中频"],high:["High","高域","高频"],mixed:["Mixed","複合","混合"],
+  cut:["Cut","カット","切镜"],hold:["Hold","保持","保持"],review:["Review","要確認","复听"],
+  steady:["Steady","安定","稳定"],pause:["Pause","休止","停顿"],sustained:["Sustained","持続音","持续音"],unmetered:["Unmetered","拍なし","无明确节拍"],
+  fast:["Fast","速め","偏快切"],balanced:["Balanced","標準","均衡"],long:["Long","長め","偏长镜"],
+  dark:["Dark","暗め","偏暗"],bright:["Bright","明るめ","明亮"],midtone:["Midtone","中間調","中间调"],
+  warm:["Warm","暖色","暖色"],cool:["Cool","寒色","冷色"],neutral:["Neutral","中間色","中性"],
+  muted:["Muted","低彩度","低饱和"],soft:["Moderate","中彩度","中饱和"],vivid:["Vivid","高彩度","高饱和"],
+  still:["Still","静止","静态"],gentle:["Gentle","小さな動き","轻微运动"],dynamic:["Dynamic","大きな動き","运动明显"],
+  unknown:["Unknown","不明","运动未知"],detailed:["Detailed","細部多め","细节密集"],simple:["Simple","簡潔","简洁"],
+  short:["Short","短い","短镜头"],medium:["Medium","中程度","中镜头"],long_shot:["Long","長い","长镜头"],
+  keep:["Kept","採用","已保留"],exclude:["Excluded","除外","已排除"],needs_review:["Needs review","要確認","待复核"],
+  confirmed:["Confirmed","確認済","已确认"],rejected:["Rejected","却下","已否决"],suggested:["Candidate","候補","候选"]
+};
+const reasonMap={
+  downbeat_entry:["Phrase entry / strong accent after break — clear cut anchor","ブレイク後の入り・強いアクセント — 明確なカット起点","停顿或乐句进入后的强起音 — 明确的切镜落点"],
+  dense_burst:["Dense percussion accent — quick-cut candidate","密集した打音アクセント — クイックカット候補","密集鼓点重音 — 适合快切卡点"],
+  focus_accent:["Strong accent in selected frequency focus — cut candidate","指定帯域の強いアクセント — カット候補","所选偏重频段的清晰重拍 — 切镜候选"],
+  strong_beat:["On-beat strong onset — steady cut point","拍に合う強い立ち上がり — 安定したカット位置","落拍强起音 — 稳定的卡点切镜位置"],
+  pause_hold:["Pause / breath interval — hold shot before next entry","休止・余白区間 — 次の入りまでカットを保持","停顿与留白区间 — 保持画面呼吸，等待下一次进入"],
+  sustained_hold:["Sustained tone — hold for expression/motion; optional slow-motion test window (audio hint only, verify source frames)","持続音区間 — 表情や動きを残す保持候補。スロー再生の試用候補区間（音声の目安のみ、元映像の作画枚数を要確認）","持续音段 — 建议保持镜头给表情或动作；可试慢放区间（仅音频提示，需复核原片帧数与运动是否适合慢放）"],
+  weak_pickup_review:["Weak pickup / soft onset — audition before cutting","弱起・小さな立ち上がり — カット前に試聴して確認","弱起或轻起音 — 证据偏弱，建议试听后再决定是否切镜"],
+  unmetered_review:["Unmetered or low-confidence beat region — listen to confirm timing","拍が不確定または信頼度が低い区間 — 試聴して位置を確認","无明确节拍或低置信区间 — 建议复听确认切镜时机"],
+  tempo_change_review:["Tempo transition boundary — audition to confirm pacing shift","テンポ変化の境界付近 — 切り替わりを試聴して確認","变速过渡边界附近 — 建议复听确认节奏切换点"],
+  syncopated_review:["Off-grid syncopated accent — audition before cutting","拍から外れたシンコペーション — 試聴して判断","切分或偏离拍格的重音 — 建议复听后再决定是否切镜"]
+};
 let L,idx,curr=0,filtered=[],url="",pos=-1,notice="";
-const fmt=t=>{let ms=Math.round(t*1000);return Math.floor(ms/60000)+":"+String(Math.floor(ms/1000)%60).padStart(2,"0")+"."+String(ms%1000).padStart(3,"0")};
-const word=s=>Object.hasOwn(names,s)?names[s][idx]:s;
-const labels=r=>music?[r.band,r.candidate]:r.tags.concat(r.labels);
-const tagset=Array.from(new Set(rows.flatMap(labels)));
-const el=(name,txt)=>{let e=document.createElement(name);e.textContent=txt;return e};
+let activeTab=music?(cutCues.length?"cuts":"hits"):(queryInfo.active?"matches":"all");
+const visible={tempo:true,pulse:true,hits:true,cuts:true};
+const fmt=t=>{let ms=Math.max(0,Math.round(t*1000));return Math.floor(ms/60000)+":"+String(Math.floor(ms/1000)%60).padStart(2,"0")+"."+String(ms%1000).padStart(3,"0")};
+const word=s=>{if(!music&&s==="long")return names.long_shot[idx];return Object.hasOwn(names,s)?names[s][idx]:s};
+const reasonText=r=>r.reason_code&&Object.hasOwn(reasonMap,r.reason_code)?reasonMap[r.reason_code][idx]:(r.reason||"");
+const el=(name,txt)=>{let e=document.createElement(name);if(txt!==undefined)e.textContent=txt;return e};
 const player=$("player"),canvas=$("chart"),ctx=canvas.getContext("2d");
-function seek(t){pos=t;draw();$("status").textContent=fmt(t)+" · "+(url?notice:L[2]);if(url)player.currentTime=t}
+
+function splitTerms(str){
+  // Preserve multi-word labels such as “hand close-up”. Commas separate concepts.
+  return (str||"").split(/[,，、;；]+/).map(x=>x.trim().toLowerCase()).filter(Boolean)
+}
+function canon(x){
+  const s=x.trim().toLowerCase();
+  for(const dict of [d.concept_aliases,d.tag_aliases]){
+    if(dict&&Object.hasOwn(dict,s))return dict[s];
+  }
+  return s;
+}
+const hasLabel=(set,x)=>Array.from(set).some(y=>canon(y)===canon(x));
+function setLabel(st,label,yes){
+  for(const bucket of [st.confirmed,st.rejected]){
+    for(const item of bucket)if(canon(item)===canon(label))bucket.delete(item);
+  }
+  (yes?st.confirmed:st.rejected).add(label);
+}
+function activeLabels(s){
+  const st=manualState.get(s.shot);
+  return [...new Set([...(s.labels||[]),...st.confirmed])].filter(x=>!hasLabel(st.rejected,x));
+}
+function candidateState(c,st){
+  if(hasLabel(st.rejected,c.label))return "rejected";
+  if(hasLabel(st.confirmed,c.label))return "confirmed";
+  return c.conflict||c.score<(queryInfo.min_confidence??0.55)?"needs_review":"suggested";
+}
+function shotActiveTerms(s,uncertain=false){
+  let st=manualState.get(s.shot);
+  let terms=[...(s.tags||[]),...activeLabels(s)].filter(t=>!hasLabel(st.rejected,t));
+  for(const c of (s.semantic_candidates||[])){
+    const v=candidateState(c,st);
+    if(v!=="rejected"&&(uncertain||v!=="needs_review"))terms.push(c.label);
+  }
+  return new Set(terms.map(canon));
+}
+function recompute(s){
+  const st=manualState.get(s.shot),q=queryInfo;
+  matchMap.delete(s.shot);reviewMap.delete(s.shot);
+  if(st.decision==="exclude")return;
+  if(q.motion?.length&&!q.motion.some(t=>s.tags.includes(t)))return;
+  if(q.min_duration!=null&&s.duration<q.min_duration-1e-7)return;
+  if(q.max_duration!=null&&s.duration>q.max_duration+1e-7)return;
+  const terms=shotActiveTerms(s),all=shotActiveTerms(s,true);
+  const find=(q.find||[]).map(canon),exc=(q.exclude||[]).map(canon);
+  if(find.some(t=>!all.has(t)))return;
+  const strong=(s.semantic_candidates||[]).filter(c=>candidateState(c,st)!=="rejected"&&c.score>=(q.min_confidence??0.55));
+  if(exc.some(t=>terms.has(t)||strong.some(c=>canon(c.label)===t)))return;
+  const uncertainEx=exc.some(t=>all.has(t));
+  const unchecked=(q.exclude||[]).some(t=>!Object.hasOwn(d.tag_aliases||{},t.toLowerCase())&&!(s.evaluated_concepts||[]).includes(canon(t)));
+  const unsafe=uncertainEx||(unchecked&&!((s.labels||[]).length||st.confirmed.size||st.rejected.size));
+  const uncertain=unsafe||st.decision==="review"||find.some(t=>!terms.has(t))||
+      (!q.active&&(s.semantic_candidates||[]).some(c=>candidateState(c,st)==="needs_review"));
+  const detail=uncertain?L.revNeed:st.decision==="keep"?L.revKeep:L.tabMatches;
+  const summary=[detail,...(q.find||[])].join(" · ");
+  const info={shot:s.shot,match_status:uncertain?"needs_review":"matched",
+      reason:summary+(unchecked||uncertainEx?" · "+L.checkEx:"")};
+  if(uncertain)reviewMap.set(s.shot,info);
+  if(unsafe||st.decision==="review"||(uncertain&&!q.include_review))return;
+  if(q.active||st.decision==="keep")matchMap.set(s.shot,info);
+}
+function shotReviewState(s){
+  const st=manualState.get(s.shot);
+  if(st.decision==="exclude")return "exclude";
+  if(reviewMap.has(s.shot)||st.decision==="review")return "needs_review";
+  return st.decision;
+}
+function shotMatchesView(){return shotRows.filter(s=>matchMap.has(s.shot))}
+function shotReviewView(){return shotRows.filter(s=>reviewMap.has(s.shot))}
+function refreshReview(s){
+  recompute(s);
+  let saved=curr;renderControls();rebuildFilterAndHead();apply();curr=saved;show();draw();
+  updateStats();
+}
+function canSelect(s){
+  return !reviewMap.has(s.shot)&&manualState.get(s.shot).decision!=="exclude"&&
+    (!queryInfo.active||matchMap.has(s.shot));
+}
+function exportTags(labels){
+  return [...labels].map(x=>x.replace(/%/g,"%25").replace(/\|/g,"%7C")).join(" | ");
+}
+function currentRows(){
+  if(music){
+    if(activeTab==="cuts")return cutCues;
+    if(activeTab==="pulse")return pulseRows;
+    if(activeTab==="tempo")return tempoSegs;
+    return hitRows;
+  }
+  if(activeTab==="matches")return shotMatchesView();
+  if(activeTab==="review")return shotReviewView();
+  return shotRows;
+}
+function rowTags(r){
+  if(!music)return [...(r.tags||[]),...activeLabels(r)];
+  if(activeTab==="cuts")return [r.action].concat(r.slowmo_candidate?["slowmo"]:[]);
+  if(activeTab==="hits")return [r.band,r.candidate];
+  if(activeTab==="tempo")return [r.state||(r.bpm===null?"unmetered":"steady")];
+  return [];
+}
+function rowSearchText(r){
+  let arr=rowTags(r), parts=arr.concat(arr.map(word));
+  if(music&&activeTab==="cuts")parts.push(reasonText(r),r.reason||"",fmt(r.time),String(r.frame));
+  else if(music&&activeTab==="tempo")parts.push(r.bpm===null?L.unknownBpm:String(r.bpm),fmt(r.start),fmt(r.end));
+  else if(music)parts.push(fmt(r.time),String(r.frame));
+  else{
+    let m=matchMap.get(r.shot)||reviewMap.get(r.shot);
+    if(m)parts.push(m.reason||"");
+    (r.semantic_candidates||[]).forEach(c=>parts.push(c.label,c.canonical||""));
+    let st=manualState.get(r.shot);
+    if(st){st.confirmed.forEach(x=>parts.push(x))}
+    parts.push("#"+r.shot,fmt(r.start));
+  }
+  return parts.join(" ").toLowerCase();
+}
+function segAt(t){return tempoSegs.find(s=>t>=s.start&&t<s.end)||null}
+function seek(t,frameVal){
+  pos=t;draw();
+  let fNum=frameVal!==undefined?frameVal:(music&&d.timeline_fps?Math.floor(t*d.timeline_fps+0.5):null);
+  let fTxt=fNum!==null?(" · "+L.framePrefix+fNum):"";
+  $("status").textContent=fmt(t)+fTxt+" · "+(url?notice:$("choose").textContent);
+  if(url){try{player.currentTime=t}catch(_){$("status").textContent=fmt(t)+fTxt+" · "+L.cantPlay}}
+}
 function draw(){
- const W=canvas.width,H=canvas.height,span=Math.max(.001,d.end-d.start),X=t=>78+(W-91)*(t-d.start)/span;
- ctx.clearRect(0,0,W,H);ctx.font="14px system-ui";
- if(music){
-   const step=(W-91)/Math.max(1,d.spectrum.length);
-   d.spectrum.forEach((r,i)=>{for(let b=0;b<6;b++){
-     const v=Math.max(0,Math.min(1,(r[b+1]+70)/70));
-     ctx.fillStyle="hsl("+(232-64*v)+" 57% "+(12+56*v)+"%)";ctx.fillRect(78+i*step,6+(5-b)*27,step+.5,26);
-   }});
-   ctx.fillStyle="#cfdaea";for(let b=0;b<6;b++)ctx.fillText(d.hz[b]+" Hz",6,24+(5-b)*27);
-   ctx.fillStyle="#69ddc7";d.pulse.forEach(b=>ctx.fillRect(X(b.time),170,2,33));
-   ctx.fillStyle="#ffaf64";d.hits.forEach(h=>ctx.fillRect(X(h.time),204-h.strength*33,2,h.strength*33));
- }else{
-   ctx.fillStyle="#cfdaea";ctx.fillText("Luma",6,55);ctx.fillText("Motion",6,161);
-   rows.forEach(r=>{let x=X(r.start),w=Math.max(1,X(r.end)-x-1);
-     ctx.fillStyle=r.tags[1]==="warm"?"#ffb37c":r.tags[1]==="cool"?"#8baafa":"#c4cce0";
-     ctx.fillRect(x,105-r.luma*97,w,r.luma*97);ctx.fillStyle="#60d4bf";ctx.fillRect(x,201-Math.min(86,r.motion*650),w,Math.min(86,r.motion*650));
-   });
- }
- ctx.fillStyle="#dbe2f1";for(let j=0;j<=5;j++){let t=d.start+span*j/5;ctx.fillText(fmt(t),Math.min(W-95,X(t)),227)}
- if(pos>=d.start&&pos<d.end){ctx.fillStyle="#fff";ctx.fillRect(X(pos),0,2,210)}
+  const W=canvas.width,H=canvas.height,span=Math.max(.001,d.end-d.start),X=t=>78+(W-91)*(t-d.start)/span;
+  ctx.clearRect(0,0,W,H);ctx.font="13px system-ui";
+  if(music){
+    if(visible.tempo){
+      ctx.fillStyle="#cfdaea";ctx.fillText("BPM",6,24);
+      tempoSegs.forEach(s=>{
+        let x0=X(s.start),x1=X(s.end),w=Math.max(2,x1-x0-1);
+        ctx.fillStyle=s.bpm!==null?"rgba(114,230,208,0.22)":(s.state==="sustained"?"rgba(124,232,213,0.12)":"rgba(130,145,175,0.14)");
+        ctx.fillRect(x0,6,w,26);
+        ctx.strokeStyle=s.bpm!==null?"#58c9b5":"#4b5a78";ctx.strokeRect(x0+.5,6.5,Math.max(1,w-1),25);
+        if(w>48){
+          ctx.fillStyle=s.bpm!==null?"#d9fff7":"#9eb2cf";
+          let lbl=s.bpm!==null?(s.bpm+" BPM ("+Math.round(s.confidence*100)+"%)"):word(s.state||"unmetered");
+          ctx.fillText(lbl,x0+6,23,w-10);
+        }
+      });
+    }
+    const step=(W-91)/Math.max(1,d.spectrum.length);
+    d.spectrum.forEach((r,i)=>{for(let b=0;b<6;b++){
+      const v=Math.max(0,Math.min(1,(r[b+1]+70)/70));
+      ctx.fillStyle="hsl("+(232-64*v)+" 57% "+(12+56*v)+"%)";ctx.fillRect(78+i*step,40+(5-b)*25,step+.5,24);
+    }});
+    ctx.fillStyle="#cfdaea";for(let b=0;b<6;b++)ctx.fillText(d.hz[b]+" Hz",6,56+(5-b)*25);
+    if(visible.pulse){ctx.fillStyle="#69ddc7";pulseRows.forEach(b=>ctx.fillRect(X(b.time),198,2,26))}
+    if(visible.hits){ctx.fillStyle="#ffaf64";hitRows.forEach(h=>ctx.fillRect(X(h.time),230-h.strength*30,2,h.strength*30))}
+    if(visible.cuts){
+      cutCues.forEach(c=>{
+        let x=X(c.time);
+        if(c.action==="hold"&&c.end_time){
+          let w=Math.max(3,X(c.end_time)-x);
+          ctx.fillStyle=c.slowmo_candidate?"rgba(124,232,213,0.34)":"rgba(138,165,212,0.22)";
+          ctx.fillRect(x,234,w,16);
+          ctx.strokeStyle=c.slowmo_candidate?"#7ce8d5":"#7b91b8";ctx.strokeRect(x+.5,234.5,Math.max(1,w-1),15);
+        }else if(c.action==="cut"){ctx.fillStyle="#ff6f85";ctx.fillRect(x-1,233,3,19)}
+        else{ctx.fillStyle="#ffd27d";ctx.fillRect(x-1,237,3,12)}
+      });
+    }
+  }else{
+    ctx.fillStyle="#cfdaea";ctx.fillText("Luma",6,65);ctx.fillText("Motion",6,185);
+    shotRows.forEach(r=>{
+      let x=X(r.start),w=Math.max(1,X(r.end)-x-1);
+      ctx.fillStyle=r.tags[1]==="warm"?"#ffb37c":r.tags[1]==="cool"?"#8baafa":"#c4cce0";
+      ctx.fillRect(x,125-r.luma*110,w,r.luma*110);
+      ctx.fillStyle="#60d4bf";ctx.fillRect(x,242-Math.min(100,r.motion*650),w,Math.min(100,r.motion*650));
+      let st=shotReviewState(r);
+      if(st!=="needs_review"&&st!=="exclude"&&matchMap.has(r.shot)){ctx.fillStyle="#72e6d0";ctx.fillRect(x,248,w,6)}
+      else if(st==="needs_review"){ctx.fillStyle="#ffd27d";ctx.fillRect(x,248,w,6)}
+    });
+  }
+  ctx.fillStyle="#dbe2f1";for(let j=0;j<=5;j++){let t=d.start+span*j/5;ctx.fillText(fmt(t),Math.min(W-95,X(t)),272)}
+  if(pos>=d.start&&pos<d.end){ctx.fillStyle="#fff";ctx.fillRect(X(pos),0,2,256)}
+}
+function csvClean(v){
+  let s=v===null||v===undefined?"":String(v);
+  if(s.trimStart().match(/^[=+\-@]/))s="'"+s;
+  return '"'+s.replace(/"/g,'""')+'"';
+}
+function downloadCsv(filename,headers,rows){
+  let lines=[headers.map(csvClean).join(",")].concat(rows.map(r=>headers.map(h=>csvClean(r[h])).join(",")));
+  let blob=new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"});
+  let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+  $("status").textContent=L.exported;
+}
+function exportShotlistCsv(){
+  let list=filtered.filter(canSelect).map(s=>{
+    let m=matchMap.get(s.shot)||reviewMap.get(s.shot);
+    let st=manualState.get(s.shot)||{decision:"",confirmed:new Set(),rejected:new Set()};
+    let mergedLbls=activeLabels(s);
+    return {
+      shot:s.shot,start:s.start,end:s.end,duration:s.duration,key_time:s.key_time,
+      decision:st.decision||(m?m.match_status:""),labels:mergedLbls.join(" | "),
+      tags:(s.tags||[]).join(" | "),reason:m?m.reason:""
+    };
+  });
+  downloadCsv("selected-shots.csv",["shot","start","end","duration","key_time","decision","labels","tags","reason"],list);
+  $("status").textContent=L.exported+" · "+list.length+" / "+filtered.length+" · "+L.selection;
+}
+function exportReviewCsv(){
+  let list=[];
+  shotRows.forEach(s=>{
+    let st=manualState.get(s.shot);
+    if(!st)return;
+    if(st.decision||st.confirmed.size||st.rejected.size||st.note){
+      list.push({
+        start:s.start,end:s.end,shot:s.shot,decision:st.decision,
+        confirmed_labels:exportTags(st.confirmed),
+        rejected_labels:exportTags(st.rejected),
+        note:st.note
+      });
+    }
+  });
+  downloadCsv("review.csv",["start","end","shot","decision","confirmed_labels","rejected_labels","note"],list);
+}
+function renderControls(){
+  if(music){
+    $("layers").hidden=false;$("tabs").hidden=false;
+    if($("shotfilters"))$("shotfilters").hidden=true;
+    if($("visionbanner"))$("visionbanner").hidden=true;
+    const lyrs=[["tempo",L.lyrTempo],["pulse",L.lyrPulse],["hits",L.lyrHits],["cuts",L.lyrCuts]];
+    $("layers").replaceChildren(...lyrs.map(([k,lbl])=>{
+      let lb=el("label",""),cb=el("input","");cb.type="checkbox";cb.checked=visible[k];
+      cb.onchange=()=>{visible[k]=cb.checked;draw()};lb.className="chk";lb.append(cb,el("span",lbl));return lb;
+    }));
+    const tabs=[
+      ["cuts",L.tabCuts+" ("+cutCues.length+")"],
+      ["hits",L.tabHits+" ("+hitRows.length+")"],
+      ["pulse",L.tabPulse+" ("+pulseRows.length+")"],
+      ["tempo",L.tabTempo+" ("+tempoSegs.length+")"]
+    ];
+    $("tabs").replaceChildren(...tabs.map(([k,lbl])=>{
+      let b=el("button",lbl);if(activeTab===k)b.className="active";
+      b.onclick=()=>{activeTab=k;$("query").value="";renderControls();rebuildFilterAndHead();apply()};return b;
+    }));
+  }else{
+    $("layers").hidden=true;$("tabs").hidden=false;
+    if($("shotfilters"))$("shotfilters").hidden=false;
+    if($("visionbanner")){
+      $("visionbanner").hidden=false;
+      let vWarn=!["disabled","ready"].includes(visionInfo.state);
+      $("visionbanner").className="banner"+(vWarn?" warn":"");
+      const subtitles={
+        disabled:["Off · visual properties and supplied labels only","オフ · 画面特徴と入力タグのみ","未启用，仅按画面特征与已有标签检索"],
+        missing_dependency:["Missing local dependency","依存パッケージなし","缺少本地依赖，使用基础索引"],
+        missing_weights:["Model unavailable","モデルを読み込めません","无法载入本地模型，使用基础索引"],
+        inference_error:["Manual review from shot ","このカットから手動確認 ","从此镜头起请人工复核 "],
+        ready:visionInfo.backend==="mock"?["Test scores only","テスト用スコア","仅供接口测试，非画面识别"]:["Loaded locally","ローカル読込済み","已在本地载入"]
+      };
+      let msg=subtitles[visionInfo.state]?.[idx]||visionInfo.message||"";
+      $("visionbanner").textContent=L.visionPrefix+" · "+msg+(visionInfo.failed_at_shot?"#"+visionInfo.failed_at_shot:"")+(visionInfo.model?" · "+visionInfo.backend+" / "+visionInfo.model:"");
+    }
+    const tabs=[
+      ["matches",L.tabMatches+" ("+shotMatchesView().length+")"],
+      ["review",L.tabReview+" ("+shotReviewView().length+")"],
+      ["all",L.tabAllShots+" ("+shotRows.length+")"]
+    ];
+    $("tabs").replaceChildren(...tabs.map(([k,lbl])=>{
+      let b=el("button",lbl);if(activeTab===k)b.className="active";
+      b.onclick=()=>{activeTab=k;renderControls();rebuildFilterAndHead();apply()};return b;
+    }));
+    if($("incQuery"))$("incQuery").placeholder=L.incPh;
+    if($("excQuery"))$("excQuery").placeholder=L.excPh;
+    if($("minDur"))$("minDur").placeholder=L.minDurPh;
+    if($("exportShots"))$("exportShots").textContent=L.btnExportShots;
+    if($("exportReview"))$("exportReview").textContent=L.btnExportReview;
+    if($("revFilter")){
+      let prevRev=$("revFilter").value;
+      $("revFilter").replaceChildren(
+        new Option(L.revAll,""),new Option(L.revKeep,"keep"),new Option(L.revExcl,"exclude"),
+        new Option(L.revNeed,"needs_review"),new Option(L.revNone,"unreviewed")
+      );
+      $("revFilter").value=prevRev;
+    }
+  }
+}
+function rebuildFilterAndHead(){
+  const rows=music?currentRows():shotRows;
+  const tagset=Array.from(new Set(rows.flatMap(rowTags)));
+  let prevVal=$("filter").value;
+  $("filter").replaceChildren(new Option(L.all,""));
+  tagset.forEach(k=>$("filter").add(new Option(k==="slowmo"?L.slowmo:word(k),k)));
+  if(tagset.includes(prevVal))$("filter").value=prevVal;
+  $("filter").hidden=music&&activeTab==="pulse";
+  if(music){
+    let heads;
+    if(activeTab==="cuts")heads=[L.time,L.frame,L.action,L.strength,L.reason];
+    else if(activeTab==="pulse")heads=[L.time,L.frame,L.segLabel,L.conf];
+    else if(activeTab==="tempo")heads=[L.time,L.frame,L.bpm,L.conf,L.state,L.beats];
+    else heads=[L.time,L.frame,L.band,L.strength];
+    let tr=el("tr","");heads.forEach(h=>tr.append(el("th",h)));$("table").tHead.replaceChildren(tr);
+  }
+}
+function buildShotCard(r){
+  let st=manualState.get(r.shot)||{decision:"",confirmed:new Set(),rejected:new Set(),note:""};
+  let rs=shotReviewState(r);
+  let card=el("div","");
+  card.className="shot"+(rs==="keep"?" is-keep":rs==="exclude"?" is-exclude":rs==="needs_review"?" is-review":"");
+  let tb=el("button","");tb.className="thumb-btn";tb.type="button";
+  let im=el("img","");im.loading="lazy";im.alt="#"+r.shot;im.src=r.thumb;
+  tb.append(im);tb.onclick=()=>seek(r.start);card.append(tb);
+
+  if(Array.isArray(r.evidence_thumbs)&&r.evidence_thumbs.length>1){
+    let strip=el("div","");strip.className="ev-strip";
+    r.evidence_thumbs.forEach(ev=>{
+      let eb=el("button","@"+fmt(ev.time));eb.type="button";
+      eb.onclick=()=>{im.src=ev.thumb;seek(ev.time)};
+      strip.append(eb);
+    });
+    card.append(strip);
+  }
+
+  let head=el("div","");head.className="shot-head";
+  head.append(el("b","#"+r.shot+"  "+fmt(r.start)+"–"+fmt(r.end)+" · "+r.duration.toFixed(2)+"s"));
+  if(rs){let p=el("span",word(rs));p.className="pill pill-"+(rs==="keep"?"keep":rs==="exclude"?"exclude":"review");head.append(p)}
+  card.append(head);
+
+  let mergedLbls=activeLabels(r);
+  card.append(el("small",(r.tags||[]).map(word).concat(mergedLbls).join(" · ")));
+
+  let mInfo=matchMap.get(r.shot)||reviewMap.get(r.shot);
+  if(mInfo&&mInfo.reason){
+    let rb=el("div",mInfo.reason);
+    rb.className="shot-reason"+(mInfo.match_status==="needs_review"||mInfo.match_status==="borderline_excluded"?" warn":"");
+    card.append(rb);
+  }
+  if(r.sampling_note==="sparse_long_shot"){
+    let sw=el("div",L.sparseWarn);sw.className="shot-reason warn";card.append(sw);
+  }
+
+  if(Array.isArray(r.semantic_candidates)&&r.semantic_candidates.length){
+    let cl=el("div","");cl.className="cand-list";
+    r.semantic_candidates.forEach(c=>{
+      let cState=candidateState(c,st);
+      let chip=el("span","");chip.className="cand "+cState;
+      chip.append(el("span",c.label+" "+c.score.toFixed(2)+" @"+fmt(c.evidence_time)+" ("+word(cState)+")"));
+      let okB=el("button","✓");okB.type="button";okB.onclick=()=>{setLabel(st,c.label,true);refreshReview(r)};
+      let noB=el("button","✕");noB.type="button";noB.onclick=()=>{setLabel(st,c.label,false);refreshReview(r)};
+      chip.append(okB,noB);cl.append(chip);
+    });
+    card.append(cl);
+  }
+
+  let acts=el("div","");acts.className="shot-actions";
+  let kB=el("button",L.btnKeep);kB.type="button";if(st.decision==="keep")kB.className="on-keep";
+  kB.onclick=()=>{st.decision="keep";refreshReview(r)};
+  let eB=el("button",L.btnExclude);eB.type="button";if(st.decision==="exclude")eB.className="on-exclude";
+  eB.onclick=()=>{st.decision="exclude";refreshReview(r)};
+  let rB=el("button",L.btnReset);rB.type="button";
+  rB.onclick=()=>{let hr=r.human_review||{};st.decision=hr.decision||"";st.confirmed=new Set(hr.confirmed_labels||[]);st.rejected=new Set(hr.rejected_labels||[]);refreshReview(r)};
+  acts.append(kB,eB,rB);card.append(acts);
+  return card;
 }
 function show(){
- let n=Math.max(1,Math.ceil(filtered.length/size));curr=Math.max(0,Math.min(n-1,curr));
- $("count").textContent=filtered.length?filtered.length+" / "+rows.length:L[15];
- $("page").textContent=(curr+1)+" / "+n;$("prev").disabled=!curr;$("next").disabled=curr>=n-1;
- let box=music?$("table").tBodies[0]:$("grid");box.replaceChildren();
- filtered.slice(curr*size,(curr+1)*size).forEach(r=>{
-   if(music){
-     let tr=el("tr","");tr.tabIndex=0;tr.onclick=()=>seek(r.time);tr.onkeydown=e=>{if(e.key==="Enter")tr.click()};
-     [fmt(r.time),r.frame,word(r.band)+' · '+word(r.candidate)].forEach(f=>tr.append(el("td",f)));
-     let c=el("td",""),m=el("meter","");m.value=r.strength;m.title=r.strength;c.append(m);tr.append(c);box.append(tr);
-   }else{
-     let b=el("button","");b.className="shot";let im=el("img","");im.loading="lazy";im.alt="#"+r.shot;im.src=r.thumb;
-     b.append(im,el("b","#"+r.shot+"  "+fmt(r.start)+" · "+r.duration.toFixed(2)+" s"),el("small",labels(r).map(word).join(" · ")));
-     b.onclick=()=>seek(r.start);box.append(b);
-   }
- });
+  const allRows=currentRows();
+  let n=Math.max(1,Math.ceil(filtered.length/size));curr=Math.max(0,Math.min(n-1,curr));
+  $("count").textContent=filtered.length?filtered.length+" / "+allRows.length:L.none;
+  $("page").textContent=(curr+1)+" / "+n;$("prev").disabled=!curr;$("next").disabled=curr>=n-1;
+  let box=music?$("table").tBodies[0]:$("grid");box.replaceChildren();
+  filtered.slice(curr*size,(curr+1)*size).forEach(r=>{
+    if(music){
+      let tr=el("tr","");tr.tabIndex=0;
+      if(activeTab==="cuts"){
+        tr.onclick=()=>seek(r.time,r.frame);tr.onkeydown=e=>{if(e.key==="Enter")tr.click()};
+        let tTxt=r.end_time!==null&&r.end_time!==undefined?(fmt(r.time)+" – "+fmt(r.end_time)):fmt(r.time);
+        let fTxt=r.end_frame!==null&&r.end_frame!==undefined?(r.frame+"–"+r.end_frame):String(r.frame);
+        tr.append(el("td",tTxt),el("td",fTxt));
+        let actTd=el("td",""),pill=el("span",word(r.action));pill.className="pill pill-"+r.action;actTd.append(pill);
+        if(r.slowmo_candidate){actTd.append(el("small"," · "+L.slowmo))}
+        let mTd=el("td",""),m=el("meter","");mTd.className="meter-cell";m.value=r.strength||0;m.title=String(r.strength||0);mTd.append(m);
+        tr.append(actTd,mTd,el("td",reasonText(r)));
+      }else if(activeTab==="pulse"){
+        tr.onclick=()=>seek(r.time,r.frame);tr.onkeydown=e=>{if(e.key==="Enter")tr.click()};
+        let sg=segAt(r.time);
+        tr.append(el("td",fmt(r.time)),el("td",String(r.frame)),el("td",sg&&sg.bpm!==null?(sg.bpm+" BPM"):L.unknownBpm));
+        let mTd=el("td",""),m=el("meter","");mTd.className="meter-cell";m.value=sg?sg.confidence:0;m.title=String(sg?sg.confidence:0);mTd.append(m);
+        tr.append(mTd);
+      }else if(activeTab==="tempo"){
+        let f0=Math.floor(r.start*d.timeline_fps+0.5),f1=Math.floor(r.end*d.timeline_fps+0.5);
+        tr.onclick=()=>seek(r.start,f0);tr.onkeydown=e=>{if(e.key==="Enter")tr.click()};
+        tr.append(el("td",fmt(r.start)+" – "+fmt(r.end)),el("td",f0+"–"+f1),el("td",r.bpm!==null?(r.bpm+" BPM"):L.unknownBpm));
+        let mTd=el("td",""),m=el("meter","");mTd.className="meter-cell";m.value=r.confidence||0;m.title=String(r.confidence||0);mTd.append(m);
+        let stTd=el("td",""),stP=el("span",word(r.state||(r.bpm!==null?"steady":"unmetered")));
+        stP.className="pill "+(r.bpm!==null?"pill-steady":"pill-empty");stTd.append(stP);
+        tr.append(mTd,stTd,el("td",r.bpm!==null?(r.beat_count+(r.subdivision&&r.subdivision>1?" (/"+r.subdivision+")":"")):"—"));
+      }else{
+        tr.onclick=()=>seek(r.time,r.frame);tr.onkeydown=e=>{if(e.key==="Enter")tr.click()};
+        [fmt(r.time),String(r.frame),word(r.band)+" · "+word(r.candidate)].forEach(f=>tr.append(el("td",f)));
+        let c=el("td",""),m=el("meter","");c.className="meter-cell";m.value=r.strength;m.title=String(r.strength);c.append(m);tr.append(c);
+      }
+      box.append(tr);
+    }else{
+      box.append(buildShotCard(r));
+    }
+  });
 }
 function apply(){
- let f=$("filter").value,q=$("query").value.toLowerCase();
- filtered=rows.filter(r=>{let arr=labels(r);return (!f||arr.includes(f))&&arr.concat(arr.map(word)).join(" ").toLowerCase().includes(q)});
- curr=0;show();
+  const rows=currentRows();
+  let f=$("filter").value,q=$("query").value.toLowerCase();
+  if(music){
+    filtered=rows.filter(r=>(!f||rowTags(r).includes(f))&&(!q||rowSearchText(r).includes(q)));
+  }else{
+    let inc=splitTerms($("incQuery").value), exc=splitTerms($("excQuery").value);
+    let minD=parseFloat($("minDur").value), rv=$("revFilter").value;
+    filtered=rows.filter(r=>{
+      if(f&&!rowTags(r).includes(f))return false;
+      if(q&&!rowSearchText(r).includes(q))return false;
+      if(!Number.isNaN(minD)&&r.duration<minD)return false;
+      let rs=shotReviewState(r);
+      if(rv==="unreviewed"&&rs)return false;
+      if(rv&&rv!=="unreviewed"&&rs!==rv)return false;
+      if(inc.length||exc.length){
+        let terms=shotActiveTerms(r),possible=shotActiveTerms(r,true);
+        if(exc.some(t=>possible.has(canon(t))))return false;
+        if(inc.length&&!inc.every(t=>terms.has(canon(t))))return false;
+      }
+      return true;
+    });
+  }
+  curr=0;show();
+}
+function tempoHeadline(){
+  let metered=tempoSegs.filter(s=>s.bpm!==null);
+  if(metered.length>1){
+    let vals=metered.map(s=>s.bpm),lo=Math.min(...vals),hi=Math.max(...vals);
+    return (hi-lo>2.5?(lo+"–"+hi+" BPM"):(d.tempo?d.tempo.bpm+" BPM":lo+" BPM"))+" · "+metered.length+" "+L.segLabel;
+  }
+  if(d.tempo)return d.tempo.bpm+" BPM";
+  return L.noPulse;
+}
+function updateStats(){
+  let extra=music
+    ?(" · "+d.timeline_fps+" "+L.fps+(d.pacing?" · "+L.pacing+": "+word(d.pacing):"")+(d.min_cut?" · "+L.minCut+": "+d.min_cut+"s":""))
+    :(" · "+L.tabAllShots+" "+shotRows.length+(queryInfo.active?" · "+shotMatchesView().length+" "+L.tabMatches+" / "+shotReviewView().length+" "+L.tabReview:""));
+  $("stats").textContent=fmt(d.start)+" – "+fmt(d.end)+"   /   "+(music?tempoHeadline()+extra:d.sample_fps+" "+L.fps+extra);
 }
 function init(){
- let lang=$("lang").value;document.documentElement.lang=lang;L=loc[lang];idx=["en","ja","zh"].indexOf(lang);
- $("title").textContent=L[music?0:1];$("choose").textContent=L[2];$("status").textContent=notice||L[3];
- $("stats").textContent=fmt(d.start)+" – "+fmt(d.end)+"   /   "+(music?(d.tempo?d.tempo.bpm+" BPM":L[10]):d.sample_fps+" fps");
- $("note").textContent=L[14]+" · "+d.preferences;$("legend").textContent=L[music?11:12];
- $("filter").replaceChildren(new Option(L[4],""));tagset.forEach(k=>$("filter").add(new Option(word(k),k)));
- $("query").placeholder=L[5];$("table").hidden=!music;$("grid").hidden=music;
- let tr=el("tr","");L.slice(6,10).forEach(h=>tr.append(el("th",h)));$("table").tHead.replaceChildren(tr);
- apply();draw()
+  let lang=$("lang").value;document.documentElement.lang=lang;L=loc[lang];idx=["en","ja","zh"].indexOf(lang);
+  $("title").textContent=music?L.mTitle:L.sTitle;$("choose").textContent=L.pick;$("status").textContent=notice||L.ready;
+  updateStats();
+  $("note").textContent=L.pref+" · "+d.preferences;$("legend").textContent=music?L.mLegend:L.sLegend;
+  $("scorenote").hidden=false;$("scorenote").textContent=music?L.mScoreNote:L.sScoreNote;
+  if(!music&&(d.excluded_ranges||[]).length){
+    $("choose").textContent=["Limited ranges · thumbnails only","区間指定あり · サムネイルのみ","已跳过指定时段，仅浏览缩略图"][idx];
+  }
+  $("query").placeholder=L.search;$("table").hidden=!music;$("grid").hidden=music;
+  renderControls();rebuildFilterAndHead();apply();draw();
 }
 $("prev").onclick=()=>{curr--;show()};$("next").onclick=()=>{curr++;show()};
-$("query").oninput=apply;$("filter").onchange=apply;$("lang").value=d.lang;$("lang").onchange=init;
+$("query").oninput=apply;$("filter").onchange=apply;
+if($("incQuery"))$("incQuery").oninput=apply;
+if($("excQuery"))$("excQuery").oninput=apply;
+if($("minDur"))$("minDur").oninput=apply;
+if($("revFilter"))$("revFilter").onchange=apply;
+if($("exportShots"))$("exportShots").onclick=exportShotlistCsv;
+if($("exportReview"))$("exportReview").onclick=exportReviewCsv;
+$("lang").value=d.lang||"en";$("lang").onchange=init;
 canvas.onclick=e=>seek(d.start+(d.end-d.start)*Math.min(1,Math.max(0,(e.offsetX/canvas.clientWidth*canvas.width-78)/(canvas.width-91))));
 $("file").onchange=e=>{let f=e.target.files[0];if(!f)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);notice=f.name;player.src=url;player.hidden=false;$("status").textContent=notice};
 player.onloadedmetadata=()=>{player.currentTime=pos>=0?pos:d.start};
-player.onerror=()=>{$("status").textContent=L[13]};init()
+if(!music&&(d.excluded_ranges||[]).length){
+  $("file").disabled=true;
+}
+player.onerror=()=>{$("status").textContent=L.cantPlay};init()
 </script></html>

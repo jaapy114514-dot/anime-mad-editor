@@ -92,6 +92,44 @@ class Subtitles(unittest.TestCase):
         self.output = self.muxed
         self.cli("strip", self.muxed, rc=2)
 
+    def test_inspect_parses_ffmpeg_6_and_7_layouts(self):
+        import importlib.util
+        from unittest.mock import patch
+        spec = importlib.util.spec_from_file_location("subtitles", SCRIPT)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        ff6_log = (
+            "Input #0, matroska,webm, from 'a.mkv':\n"
+            "  Metadata:\n    title : Stream #0:9: Subtitle: fake\n"
+            "Output #0, null, to 'pipe:':\n"
+            "  Stream #0:0: Video: ffv1\n"
+            "  Stream #0:1: Audio: pcm_s16le\n"
+            "  Stream #0:2(eng): Subtitle: subrip (forced)\n"
+            "Stream mapping:\n"
+            "  Stream #0:0 -> #0:0 (copy)\n"
+            "  Stream #0:1 -> #0:1 (copy)\n"
+            "  Stream #0:2 -> #0:2 (copy)\n"
+            "[out#0/null @ 0x1] video:0kB\n"
+        ).encode("utf8")
+        ff9_log = (
+            "Input #0, matroska,webm, from 'a.mkv':\n"
+            "Stream mapping:\n"
+            "  Stream #0:0 -> #0:0 (copy)\n"
+            "  Stream #0:1 -> #0:1 (copy)\n"
+            "  Stream #0:2 -> #0:2 (copy)\n"
+            "Output #0, null, to 'pipe:':\n"
+            "  Stream #0:0: Video: ffv1\n"
+            "  Stream #0:1: Audio: pcm_s16le\n"
+            "  Stream #0:2(eng): Subtitle: subrip (forced)\n"
+            "[out#0/null @ 0x1] video:0kB\n"
+        ).encode("utf8")
+        for label, payload in (("ffmpeg6", ff6_log), ("ffmpeg9", ff9_log)):
+            with self.subTest(layout=label), patch.object(
+                subprocess, "run", return_value=subprocess.CompletedProcess([], 0, b"", payload)
+            ):
+                counts = mod.inspect("ffmpeg", self.video)
+                self.assertEqual((counts["Video"], counts["Audio"], counts["Subtitle"], counts["Forced"]), (1, 1, 1, 1))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
