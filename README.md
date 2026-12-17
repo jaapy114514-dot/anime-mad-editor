@@ -3,7 +3,13 @@
 [English](#english) · [日本語](#日本語) · [中文](#中文) · [Release](RELEASE.md) · [Checks](docs/checks.md) · [License](LICENSE.md)
 
 ## English
+**[Download Skill ZIP · スキルをダウンロード · 下载独立安装包](https://github.com/jaapy114514-dot/anime-mad-editor/releases/download/v1.6.0/anime-mad-editor-skill-v1.6.0.zip)**　/　[Releases · リリース · 版本记录](https://github.com/jaapy114514-dot/anime-mad-editor/releases)
 
+**[Watch on Bilibili · 本編を見る · B 站完整样片](https://www.bilibili.com/video/BV1RhyTzgEJ2/)**　 / 　[15-second clip · 15 秒の抜粋 · 15 秒节选](examples/colors-15s.mp4)
+
+[![The Colors Within · きみの色 · 你的颜色](examples/three-portraits.jpg)](https://www.bilibili.com/video/BV1RhyTzgEJ2/)
+
+*The Colors Within × Amen, I'm Going Somewhere*　·　03:54　·　24 fps　·　2880 × 1554
 An offline assistant and CLI for anime music videos. Start with a text brief, optional music and shot analysis, or three comparable previews. Version 1.6.0 adds optional uncut ranges, source discontinuity review and lyric coverage reports. Check cuts, typography and audio by eye and ear.
 
 1. Copy the inner `skills/anime-mad-editor` folder or extract the standalone Skill ZIP into your Codex skills directory. Keep SKILL.md immediately inside anime-mad-editor. Preserve your previous version. Start a fresh chat and try `$anime-mad-editor Give me three text-only ideas for a band. Do not open media.`
