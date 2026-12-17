@@ -179,6 +179,8 @@ def read_frame(stream):
     if len(sizes) != 2 or stream.readline().strip() != b'255':
         raise ValueError('Invalid PPM header')
     w, h = map(int, sizes)
+    if not (0 < w <= 16384 and 0 < h <= 16384 and w*h <= 33554432):
+        raise ValueError('Invalid thumbnail dimensions')
     buf = stream.read(3 * w * h)
     if len(buf) != 3 * w * h:
         raise ValueError('Truncated frame')
@@ -389,7 +391,10 @@ class Shot:
                 })
             semantic_candidates.sort(key=lambda c: (-c['score'], c['label']))
 
-        return dict(
+        from optical_flow import estimate_visual_focus_and_lighting
+        focus = estimate_visual_focus_and_lighting(np.asarray(im.convert('RGB')))
+        focus.pop('luma')  # Preserve shot-median luminance from v1.2.
+        return dict(**focus,
             shot=n,
             start=round(start, 5),
             end=round(stop, 5),

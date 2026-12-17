@@ -62,7 +62,14 @@ analysis.json
 spectrum.csv
 hits.csv
 pulse.csv
+tempo_segments.csv
+cut_suggestions.csv
 shots.csv
+matches.csv
+review_queue.csv
+review.csv
+selected-shots.csv
 INCOMPLETE
 report.html
 !/skills/anime-mad-editor/scripts/report.html
+

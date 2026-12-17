@@ -934,6 +934,8 @@ def transient(amps, i):
 def analyze(a, cmd, write):
     raw = subprocess.check_output(cmd + ['-map', '0:a:0', '-vn', '-ar', str(SR), '-ac', '1', '-f', 'f32le', '-'])
     x = np.frombuffer(raw, dtype='<f4')
+    if not np.isfinite(x).all():
+        raise ValueError("Decoded music contains non-finite samples.")
     if a.end is not None:
         # FFmpeg rounds a requested duration to whole samples.
         x = x[:math.ceil((a.end - a.start) * SR)]
@@ -971,13 +973,16 @@ def analyze(a, cmd, write):
         s['end'] = min(stop, s['end'])
     segments = [s for s in segments if s['end'] > s['start']]
     grid = []
+    seen_frames = set()
     si = 0
     for t in beats:
         item = mark(t)
         while si < len(segments) and segments[si]['end'] <= item['time']:
             si += 1
         if si < len(segments) and segments[si]['start'] <= item['time'] and segments[si]['bpm'] is not None:
-            grid.append(item)
+            if a.start <= item['time'] < stop and item['frame'] not in seen_frames:
+                grid.append(item)
+                seen_frames.add(item['frame'])
     cuts = suggest_cuts(hits, segments, grid, env, amps, rms, duration, a)
 
     # A pause or sustain starts at its anchor transient. Avoid conflicting

@@ -410,10 +410,11 @@ function exportShotlistCsv(){
     return {
       shot:s.shot,start:s.start,end:s.end,duration:s.duration,key_time:s.key_time,
       decision:st.decision||(m?m.match_status:""),labels:mergedLbls.join(" | "),
-      tags:(s.tags||[]).join(" | "),reason:m?m.reason:""
+      focus_x:s.focus_x, focus_y:s.focus_y, lighting_mood:s.lighting_mood,
+      sampled_frames:s.sampled_frames, tags:(s.tags||[]).join(" | "),reason:m?m.reason:""
     };
   });
-  downloadCsv("selected-shots.csv",["shot","start","end","duration","key_time","decision","labels","tags","reason"],list);
+  downloadCsv("selected-shots.csv",["shot","start","end","duration","key_time","decision","labels","tags","reason","focus_x","focus_y","lighting_mood","sampled_frames"],list);
   $("status").textContent=L.exported+" · "+list.length+" / "+filtered.length+" · "+L.selection;
 }
 function exportReviewCsv(){

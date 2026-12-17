@@ -315,7 +315,7 @@ class _OpenClipBackend:
 
 
 class _OnnxClipBackend:
-    """Lightweight CPU-friendly local ONNX Runtime visual encoder backend.
+    """Lightweight offline ONNX Runtime visual encoder backend (Python ORT OR Node DirectML/CPU bridge).
 
     Expects a local directory containing:
       - visual.onnx (input: float32 NCHW [B, 3, H, W], output: float32 [B, D])
@@ -324,7 +324,7 @@ class _OnnxClipBackend:
     """
 
     def __init__(self, model_dir):
-        import onnxruntime as ort
+        import ort_bridge
 
         self.model_dir = Path(model_dir)
         vis_path = self.model_dir / 'visual.onnx'
@@ -339,13 +339,21 @@ class _OnnxClipBackend:
         self.mean = np.asarray(cfg.get('mean', [0.48145466, 0.4578275, 0.40821073]), dtype='float32')
         self.std = np.asarray(cfg.get('std', [0.26862954, 0.26130258, 0.27577711]), dtype='float32')
         self.logit_scale = float(cfg.get('logit_scale', 18.0))
-        self.session = ort.InferenceSession(str(vis_path), providers=['CPUExecutionProvider'])
-        self.input_name = self.session.get_inputs()[0].name
-        self.batch_size = self.session.get_inputs()[0].shape[0]
         if not (1 <= self.image_size <= 4096 and self.mean.shape == (3,) and self.std.shape == (3,)
                 and np.all(np.isfinite(self.mean)) and np.all(np.isfinite(self.std))
                 and np.all(self.std > 0) and math.isfinite(self.logit_scale) and self.logit_scale > 0):
             raise ValueError('Invalid image preprocessing configuration')
+        self.session = ort_bridge.UnifiedOnnxSession(vis_path, prefer_gpu=True)
+        if len(self.session.input_names) != 1:
+            self.session.close()
+            raise ValueError("Visual encoder requires one NCHW image input")
+        self.input_name = self.session.input_names[0]
+        shape = self.session.input_shapes.get(self.input_name) or []
+        if shape and (len(shape) != 4 or any(d > 0 and d != e for d, e in zip(
+                shape[1:], (3, self.image_size, self.image_size)))):
+            self.session.close()
+            raise ValueError("Encoder input does not match RGB image_size")
+        self.batch_size = shape[0] if shape else 1
         self.model_name = self.model_dir.name
 
         self.embeddings = {}
@@ -391,12 +399,14 @@ class _OnnxClipBackend:
             count = len(group)
             if count < size:
                 group = np.concatenate([group, np.repeat(group[-1:], size - count, axis=0)])
-            block = np.asarray(self.session.run(None, {self.input_name: group})[0], dtype='float32')
+            block = np.asarray(self.session.run({self.input_name: group})[0], dtype='float32')
             if block.ndim != 2 or block.shape[0] != size or not np.isfinite(block).all():
                 raise ValueError('Expected one finite embedding per input image')
             chunks.append(block[:count])
         feats = np.concatenate(chunks, axis=0)
-        norms = np.maximum(np.linalg.norm(feats, axis=-1, keepdims=True), 1e-8)
+        norms = np.linalg.norm(feats, axis=-1, keepdims=True)
+        if np.any(norms < 1e-8) or not np.isfinite(norms).all():
+            raise ValueError('Invalid visual embedding norm')
         feats = feats / norms
 
         if self.neutral is not None:

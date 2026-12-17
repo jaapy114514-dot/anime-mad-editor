@@ -83,6 +83,8 @@ def inspect(ff, source):
     if not counts["Video"]:
         raise ValueError("A movie with a video stream is required.")
     counts["Forced"] = sum(kind == "Subtitle" and "(forced)" in info for _, kind, info in rows)
+    counts["SubtitleCodecs"] = tuple(info.split(",", 1)[0].split()[0]
+                                      for _, kind, info in rows if kind == "Subtitle")
     return counts
 
 
@@ -142,6 +144,8 @@ def main():
         ff = executable(a.ffmpeg)
         tracks = inspect(ff, src)
         print(msg("tracks"), tracks["Subtitle"], "·", msg("forced"), tracks["Forced"])
+        if tracks["SubtitleCodecs"]:
+            print(" · ".join(f"S{i+1} {codec}" for i, codec in enumerate(tracks["SubtitleCodecs"])))
         print(msg("review"))
         if a.mode == "strip":
             if not tracks["Subtitle"]:

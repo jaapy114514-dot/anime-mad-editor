@@ -17,6 +17,8 @@ import numpy as np
 
 ROOT=Path(__file__).resolve().parents[1]
 TOOL=ROOT/'skills'/'anime-mad-editor'/'scripts'/'analyze.py'
+if str(TOOL.parent) not in sys.path:
+    sys.path.insert(0, str(TOOL.parent))
 FF=os.environ.get("FFMPEG_BINARY") or shutil.which("ffmpeg")
 if not FF:
     from imageio_ffmpeg import get_ffmpeg_exe
@@ -329,7 +331,8 @@ class LocalAnalysis(unittest.TestCase):
 
 
     def test_v11_report_html_trilingual_and_layers(self):
-        node=shutil.which('node')
+        import ort_bridge
+        node=ort_bridge.find_node_exe()
         if not node:
             self.skipTest('Node.js not available for report.html script check')
         self.wav(np.arange(.25,8.5,.5))
@@ -620,9 +623,8 @@ console.log("REPORT_HTML_OK");
         self.assertEqual([x['shot'] for x in d['matches']],[1])
 
     def test_v12_real_onnx_runtime_backend_smoke(self):
-        try:
-            import onnxruntime  # noqa: F401
-        except ImportError:
+        import ort_bridge
+        if not ort_bridge.probe_onnx_runtime()['available']:
             self.skipTest('Optional onnxruntime not installed')
         # Build a valid minimal local ONNX visual encoder (GlobalAveragePool -> Flatten -> RGB [B,3]).
         def varint(n):
@@ -676,7 +678,8 @@ console.log("REPORT_HTML_OK");
         self.assertEqual([m['shot'] for m in d2['matches']],[1])
 
     def test_v12_trilingual_paths_special_chars_and_report_html_review(self):
-        node=shutil.which('node')
+        import ort_bridge
+        node=ort_bridge.find_node_exe()
         if not node:
             self.skipTest('Node.js not available for shots report.html check')
         tri_dir=self.home/'映画 & 电影 review (v1.2)'

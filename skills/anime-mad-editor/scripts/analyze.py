@@ -249,8 +249,10 @@ def main():
         marker = a.out / 'INCOMPLETE'
         marker.write_text("Analysis not completed.", encoding='utf-8')
         data = analyze(a, cmd, csv_out)
-        data.update(schema=1, version="1.2.1", mode=a.mode, start=a.start, lang=a.lang,
+        data.update(schema=1, version="1.6.0", mode=a.mode, start=a.start, lang=a.lang,
                     preferences=a.requirements, sensitivity=a.sensitivity)
+        data["time_basis"] = "absolute_seconds_half_open"
+        data["source_bytes"] = a.source.stat().st_size
         raw = json.dumps(data, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
         (a.out / 'analysis.json').write_text(raw, encoding='utf8')
         page = Path(__file__).with_name('report.html').read_text(encoding='utf8')
