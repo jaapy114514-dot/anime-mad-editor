@@ -42,3 +42,15 @@ python scripts/editor.py propose --music-analysis song/analysis.json --shots-ana
 - 光流优先使用明确指定的兼容本地 ONNX。否则使用已安装的 OpenCV DIS 或 2× 零填充粗平移预变形 + 金字塔 LK（含梯度项）+ 采样窗硬切隔离 + 逐对前后向遮挡加权 + 动态 RANSAC 二维仿射分解。探测以切点前最后一个连续镜头为准。复核 `review_motion` 标记下的弱证据、局部运动与微小反向运动。默认完整双向校验，Python 可选 `fb_policy="adaptive"`。旧记录含 brox 的内部标识已更名为 lk。自备模型先核对张量形状、归一化、单位和输出，不根据架构名称承诺兼容。
 - 本地审片台只服务指定目录，在可信项目内启动，用完关闭。用 `--page revision_preview_report.html` 切换返修预览。OTIO / FCP7 XML 保留剪点、图层和原声音段。EDL 为简化切表。recipe.json 保存逐帧索引与效果参数。保护镜头的索引基于等帧率解码帧，其余镜头基于清理后的解码帧。合成、曲线、字体和混音仍需回链复建。分享工程前移除私人媒体路径与缓存。
 
+
+## RC1 分层渲染与交换
+
+--bounded-memory 支持逐层解码和按输出帧同步的分屏、遮罩与变速。每层会使用一个 FFmpeg 进程。RGB 块在 UHD 下限制为一帧。片头片尾清理与拍律采用 96×54 探针。镜头缓存与全分辨率版本隔离。编码器和长转场仍需额外内存，特别是自动分析的长尾。内存遥测中的 child_ffmpeg_peak_rss_mb 表示最大单个子进程，并非系统整体峰值。分屏 composite.params 可选 pixel_aligned 为 true，让 GPU 双分屏按 CPU 的整数裁切和分隔线规则采样。默认保持旧工程取样。
+
+在 Skill 文件夹用已安装的 Blender 4.5 后台导入本工具导出的单视频轨单音乐轨 FCP7 XML。显式传入与 XML 路径相同的本地媒体。要用恒定帧率、分辨率与序列一致的工作副本。输出目录必须尚不存在。
+
+```sh
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python scripts/blender_conform.py -- --xml edit.xml --video plate.mp4 --music song.wav --out new-vse
+```
+
+检查 edit.blend 与 readback.json。脚本会重开工程检查轨道入出点、路径、帧率与时长。只接收硬切，遇到多层、变速、过渡或桥接音轨拒绝导入。字幕、色彩、音量和其他效果需保留烘焙参考。未经实际导入请勿将 XML 结构校验标为 Premiere、Resolve 或 Final Cut 已兼容。

@@ -30,6 +30,7 @@ import optical_flow
 import sound
 import math
 import preview_server
+import timebase
 import timelines
 
 
@@ -174,8 +175,9 @@ def _override_cadence(timeline, choice):
 def _clip_cache_key(clip: dict, video_src: Path, width: int, height: int, fps: float, crf: int,
                     lighting_fx: bool = False, pipeline: str = "") -> str:
     st = video_src.stat()
+    clean_clip = timebase.strip_diagnostic_keys_for_cache(clip)
     payload = {
-        "sig": timelines.clip_signature(clip),
+        "sig": timelines.clip_signature(clean_clip),
         "revision": 160 if clip.get("keep_ranges") else 153, "pipeline": pipeline,
         "source_path": str(video_src.resolve()), "mtime": st.st_mtime_ns,
         "src_size": st.st_size,
@@ -208,6 +210,7 @@ def _render_clip_frames(ff: str, video_src: Path, clip: dict, width: int, height
                                     float(rmp.get("peak", 1.0)), raw_frames, cadence=rmp.get("cadence", "balanced"))
     clip["source_indices"] = indices.tolist()
     primary = raw_frames if len(raw_frames) == out_f else raw_frames[indices]
+    del raw_frames  # A retime can leave a second full UHD stack alive.
     comp = clip.get("composite") or {"type": "single"}
     comp_type = str(comp.get("type", "single"))
     extras_frames = []
@@ -220,7 +223,9 @@ def _render_clip_frames(ff: str, video_src: Path, clip: dict, width: int, height
             ef, ex_flashes = effects.clean_clip_edges(ef)
             edge_flashes += ex_flashes
             extras_frames.append(effects.apply_speed_ramp(ef, out_f, "constant_1x", 1.0))
+            del ef
         primary = effects.apply_composite(primary, extras_frames, comp_type, comp.get("params"), use_gpu=use_gpu)
+        extras_frames.clear()
     if lighting_enabled(clip, lighting_fx):
         lfx = clip.get("lighting_fx") or {}
         primary = effects.apply_atmosphere_light(
@@ -240,7 +245,9 @@ def render_timeline_to_mp4(ff: str, timeline: dict, video_src: Path, audio_src: 
                            lyrics_overlay_fn=None, dialogue_duck_spans: list[tuple[float, float]] | None = None,
                            simulate_interrupt_after: int | None = None,
                            use_gpu: bool = True, onnx_flow_backend=None,
-                            lighting_fx: bool = False, source_audio: str = "off", proxy=None) -> dict:
+                           lighting_fx: bool = False, source_audio: str = "off", proxy=None,
+                           bounded_memory: bool = False, max_decode_chunk_frames: int = 24,
+                           collect_memory_telemetry: bool = False, stem_mix=None) -> dict:
     """Render a timeline with default-ON OpenGL GLSL GPU Shader + HW decode/encode acceleration,
     clip-level SHA-256 caching, checkpointing/resume, multi-body/rotational optical-flow transitions,
     non-blocking kinetic lyrics, audio sync + ducking, and post-render QC."""
@@ -250,6 +257,8 @@ def render_timeline_to_mp4(ff: str, timeline: dict, video_src: Path, audio_src: 
         raise ValueError("Output must differ from input")
     fps = float(timeline["fps"])
     events = sound.bridge_events(timeline, source_audio)
+    if stem_mix:
+        events.extend(dict(e, media_uri=stem_mix[0][e["stem"]].resolve().as_uri()) for e in stem_mix[1])
     timeline["audio_events"] = events
     clips = timeline["clips"]
     clips_cache = cache_dir / "clips"
@@ -272,18 +281,32 @@ def render_timeline_to_mp4(ff: str, timeline: dict, video_src: Path, audio_src: 
     edge_flashes_cleaned = 0
     auto_flow_transitions = 0
     rendered_paths: list[Path] = []
+    mem_tracker = None
+    if bounded_memory or collect_memory_telemetry:
+        import memory_streaming
+        mem_tracker = memory_streaming.MemoryTelemetry(
+            bounded_memory=bounded_memory, max_decode_chunk_frames=max_decode_chunk_frames
+        )
 
     # Stage 1: Materialize every clip into content-addressed cache (parallel 4-worker decode/encode for speed,
     # sequential only when testing deterministic --simulate-interrupt-after!).
     missing_jobs = []
     queued = set()
     pipeline = "|".join([hw_pipe["hw_decode"], hw_pipe["hw_encode"], hw_pipe["gpu_shader"]["backend"]])
+    if bounded_memory:
+        if max_decode_chunk_frames < 1:
+            raise ValueError("Expected a positive decode chunk size")
+        # A proxy may choose different cels. Never import these decisions into a full render.
+        pipeline += "|bounded-probe-v2"
     rendered_paths = [Path()] * len(clips)
     if proxy:
         pipeline += "|" + proxy["path"].name
     for idx, c in enumerate(clips):
         c["lighting_applied"] = lighting_enabled(c, lighting_fx)
-        ckey = _clip_cache_key(c, video_src, width, height, fps, crf, lighting_fx, pipeline)
+        namespace = pipeline
+        if bounded_memory and (c.get("composite") or {}).get("type","single") != "single":
+            namespace += "|layer-stream-v1"
+        ckey = _clip_cache_key(c, video_src, width, height, fps, crf, lighting_fx, namespace)
         cpath = clips_cache / f"clip-{ckey}.mp4"
         rendered_paths[idx] = cpath
         entry = cp["completed_clips"].get(ckey, {})
@@ -307,9 +330,24 @@ def render_timeline_to_mp4(ff: str, timeline: dict, video_src: Path, audio_src: 
 
     def build_one(job):
         idx, c, ckey, cpath = job
+        if bounded_memory:
+            import memory_streaming
+            flashes, used_bounded = memory_streaming.build_clip_bounded(
+                ff, video_src, c, width, height, fps, meta, cpath, crf,
+                use_gpu=use_gpu, lighting_fx=lighting_fx,
+                chunk_frames=max_decode_chunk_frames, tracker=mem_tracker,
+            )
+            if used_bounded:
+                return idx, c, ckey, cpath, flashes
         frames, flashes = _render_clip_frames(
             ff, video_src, c, width, height, fps, meta, use_gpu=use_gpu, lighting_fx=lighting_fx)
+        if mem_tracker is not None:
+            mem_tracker.add_decoded(len(frames))
+            mem_tracker.sample_python()
         effects.encode_rgb_clip_atomic(ff, frames, cpath, fps=fps, crf=crf, use_hw_encode=use_gpu)
+        if mem_tracker is not None:
+            mem_tracker.add_encoded(len(frames))
+            mem_tracker.sample_python()
         return idx, c, ckey, cpath, flashes
 
     if missing_jobs:
@@ -319,6 +357,9 @@ def render_timeline_to_mp4(ff: str, timeline: dict, video_src: Path, audio_src: 
                     cp.update(status="interrupted", pending_clip_index=job[0])
                     _atomic_json(cp_path, cp)
                     raise InterruptedError("Checkpoint interruption. Re-run with --resume.")
+                save_clip(build_one(job))
+        elif bounded_memory:
+            for job in missing_jobs:
                 save_clip(build_one(job))
         else:
             # Bound concurrent full RGB stacks. UHD and long cuts serialize.
@@ -355,7 +396,7 @@ def render_timeline_to_mp4(ff: str, timeline: dict, video_src: Path, audio_src: 
         first = next((x for x in probe.stderr.decode("utf8", "replace").splitlines() if "Audio:" in x), "")
         if not any(x in first for x in ("5.1", "7.1", "3.0", "3.1", "FC")):
             raise ValueError("No verified center channel on the first audio stream. Use --source-audio mix.")
-    mix_args = sound.mix_args(video_src, events, fps, win_dur, manual)
+    mix_args = sound.mix_args(video_src, events, fps, win_dur, manual, stems=stem_mix[0] if stem_mix else None)
 
     use_hw_master = bool(use_gpu and width >= 640 and height >= 360 and hw_pipe["hw_encode"] != "libx264")
     master_enc_name = hw_pipe["hw_encode"] if use_hw_master else "libx264"
@@ -409,88 +450,228 @@ def render_timeline_to_mp4(ff: str, timeline: dict, video_src: Path, audio_src: 
         written_frames = 0
         prev_tail: np.ndarray | None = None
         prev_withheld = 0
+        last_emitted_frame: np.ndarray | None = None
+
+        def _emit_frame(frame_rgb: np.ndarray):
+            nonlocal written_frames, last_emitted_frame
+            out_fr = frame_rgb
+            if lyrics_overlay_fn is not None:
+                t_abs = win_start + written_frames / fps
+                prev_ref = last_emitted_frame if last_emitted_frame is not None else out_fr
+                out_fr = lyrics_overlay_fn(out_fr, prev_ref, t_abs, written_frames)
+            proc.stdin.write(memoryview(np.ascontiguousarray(out_fr)).cast("B"))
+            last_emitted_frame = frame_rgb
+            written_frames += 1
+
         try:
-            for idx, (c, cp_file) in enumerate(zip(clips, rendered_paths)):
-                cur = _read_cached_rgb(cp_file, int(c["frames"]))
-                if c.get("keep_ranges"):
-                    c["review_keep"] = _review_keep(c, cur, win_start, fps)
-                in_tr = effective_transition(c, lighting_fx)
-                emit_chunks = []
-                if prev_tail is not None and prev_withheld > 0 and in_tr.get("type") not in (None, "hard_cut"):
-                    tr_len = min(len(prev_tail), len(cur))
-                    tr_type = str(in_tr.get("type", "luma_dissolve"))
-                    tr_dir = str(in_tr.get("direction", "left"))
-                    if tr_dir == "auto":
-                        mv = optical_flow.analyze_clip_motion(prev_tail[-tr_len:], onnx_backend=onnx_flow_backend, use_gpu=use_gpu)
-                        mc = mv["motion_class"]
-                        if mc in ("rotate_cw", "rotate_ccw"):
-                            tr_type, tr_dir = "spin_whip", mv["direction"]
-                        elif mc in ("zoom_in", "zoom_out"):
-                            tr_type, tr_dir = "zoom_blur", mv["direction"]
-                        elif mc == "opposing_multi":
-                            tr_type, tr_dir = "motion_push", "diag"
-                        else:
-                            tr_dir = mv["direction"] if mv["direction"] in ("left", "right", "up", "down") else ("left" if idx % 2 == 0 else "right")
-                        auto_flow_transitions += 1
-                        c["motion_probe"] = mv
-                        if mv["confidence"] < 0.12:
-                            tr_type, tr_dir = "luma_dissolve", "none"
-                    c["render_transition"] = dict(type=tr_type, direction=tr_dir, frames=tr_len)
-                    seam = effects.apply_transition_seam(
-                        *seam_inputs(prev_tail, cur, prev_withheld),
-                        tr_type, tr_dir, use_gpu=use_gpu, onnx_flow_backend=onnx_flow_backend,
-                    )
-                    emit_chunks.append(seam)
-                    # Exact frame preservation: prev emitted (lenA - prev_withheld), seam emits tr_len,
-                    # so trim (tr_len - prev_withheld) frames from head of cur => total = lenA + lenB!
-                    body_start = max(0, tr_len - prev_withheld)
-                    cur = cur[body_start:]
-                    prev_tail = None
-                    prev_withheld = 0
-                elif prev_tail is not None and prev_withheld > 0:
-                    emit_chunks.append(prev_tail[-prev_withheld:])
-                    prev_tail = None
-                    prev_withheld = 0
+            if bounded_memory:
+                import memory_streaming
+                for idx, (c, cp_file) in enumerate(zip(clips, rendered_paths)):
+                    clip_n = int(c["frames"])
+                    in_tr = effective_transition(c, lighting_fx)
+                    has_in_tr = bool(prev_tail is not None and prev_withheld > 0 and in_tr.get("type") not in (None, "hard_cut"))
+                    in_tr_len = min(len(prev_tail), clip_n) if has_in_tr else 0
+                    body_start = max(0, in_tr_len - prev_withheld) if has_in_tr else 0
+                    post_len = clip_n - body_start
 
-                # Determine outgoing overlap to reserve for next clip's transition_in using post-trim `cur`
-                next_tr = effective_transition(clips[idx + 1], lighting_fx) if idx + 1 < len(clips) else None
-                next_tr_f = 0
-                if next_tr and next_tr.get("type") not in (None, "hard_cut"):
-                    next_tr_f = min(int(next_tr.get("frames", 0)), len(cur) // 2, int(clips[idx + 1]["frames"]) // 3)
+                    if not has_in_tr and prev_tail is not None and prev_withheld > 0:
+                        for fi in range(prev_withheld):
+                            _emit_frame(prev_tail[-prev_withheld + fi])
+                        prev_tail = None
+                        prev_withheld = 0
 
-                if next_tr_f >= 2 and len(cur) > next_tr_f:
-                    half_a = next_tr_f // 2
-                    emit_chunks.append(cur[:-half_a])
-                    prev_tail = cur[-next_tr_f:].copy()
-                    prev_withheld = half_a
-                else:
-                    emit_chunks.append(cur)
-                    prev_tail = None
-                    prev_withheld = 0
+                    next_tr = effective_transition(clips[idx + 1], lighting_fx) if idx + 1 < len(clips) else None
+                    next_tr_f = 0
+                    if next_tr and next_tr.get("type") not in (None, "hard_cut"):
+                        next_tr_f = min(int(next_tr.get("frames", 0)), post_len // 2, int(clips[idx + 1]["frames"]) // 3)
+                    use_next_tr = bool(next_tr_f >= 2 and post_len > next_tr_f)
+                    half_a = (next_tr_f // 2) if use_next_tr else 0
+                    emit_limit = (post_len - half_a) if use_next_tr else post_len
+                    tail_keep_from = (post_len - next_tr_f) if use_next_tr else post_len
 
-                for blk in emit_chunks:
-                    for fi in range(len(blk)):
-                        frame_rgb = blk[fi]
+                    dec_cmd = [
+                        ff, "-nostdin", "-hide_banner", "-v", "error", "-i", str(cp_file),
+                        "-vf", f"scale={width}:{height},format=rgb24", "-frames:v", str(clip_n),
+                        "-f", "rawvideo", "-pix_fmt", "rgb24", "-",
+                    ]
+                    head_arr = np.empty((body_start, height, width, 3), dtype=np.uint8)
+                    seam_emitted = not has_in_tr
+                    tail_buf = np.empty((next_tr_f, height, width, 3), dtype=np.uint8) if use_next_tr else None
+                    keep_review: list[dict] = []
+                    prev_raw_for_keep: np.ndarray | None = None
+                    raw_i = 0
+
+                    def _process_post_frame(post_idx: int, fr: np.ndarray):
+                        if post_idx < emit_limit:
+                            _emit_frame(fr)
+                        if use_next_tr and post_idx >= tail_keep_from:
+                            tail_buf[post_idx - tail_keep_from] = fr
+
+                    for chunk in memory_streaming.iter_decoded_rgb_chunks(
+                        dec_cmd, width, height, clip_n,
+                        chunk_frames=max_decode_chunk_frames, tracker=mem_tracker, pad_short=False,
+                    ):
+                        for fi in range(len(chunk)):
+                            fr = chunk[fi]
+                            if c.get("keep_ranges"):
+                                if prev_raw_for_keep is not None and optical_flow._is_hard_cut_pair(prev_raw_for_keep, fr):
+                                    g_frame = c["out_frame_start"] + raw_i
+                                    inside = any(
+                                        round((r["start"] - win_start) * fps) < g_frame < round((r["end"] - win_start) * fps)
+                                        for r in c["keep_ranges"]
+                                    )
+                                    keep_review.append({
+                                        "shot": c["shot"], "out_frame": g_frame,
+                                        "song_s": round(win_start + g_frame / fps, 5), "inside_range": inside,
+                                    })
+                                prev_raw_for_keep = fr
+
+                            if not seam_emitted:
+                                head_arr[raw_i] = fr
+                                if raw_i + 1 == body_start:
+                                    tr_type = str(in_tr.get("type", "luma_dissolve"))
+                                    tr_dir = str(in_tr.get("direction", "left"))
+                                    if tr_dir == "auto":
+                                        mv = optical_flow.analyze_clip_motion(
+                                            prev_tail[-in_tr_len:], onnx_backend=onnx_flow_backend, use_gpu=use_gpu
+                                        )
+                                        mc = mv["motion_class"]
+                                        if mc in ("rotate_cw", "rotate_ccw"):
+                                            tr_type, tr_dir = "spin_whip", mv["direction"]
+                                        elif mc in ("zoom_in", "zoom_out"):
+                                            tr_type, tr_dir = "zoom_blur", mv["direction"]
+                                        elif mc == "opposing_multi":
+                                            tr_type, tr_dir = "motion_push", "diag"
+                                        else:
+                                            tr_dir = mv["direction"] if mv["direction"] in ("left", "right", "up", "down") else ("left" if idx % 2 == 0 else "right")
+                                        auto_flow_transitions += 1
+                                        c["motion_probe"] = mv
+                                        if mv["confidence"] < 0.12:
+                                            tr_type, tr_dir = "luma_dissolve", "none"
+                                    c["render_transition"] = dict(type=tr_type, direction=tr_dir, frames=in_tr_len)
+                                    # Same hidden handles and shutter phase as seam_inputs, one pair at a time.
+                                    for si in range(in_tr_len):
+                                        li = min(in_tr_len - 1, in_tr_len - prev_withheld + si)
+                                        ri = max(0, si - prev_withheld)
+                                        seam = effects.apply_transition_seam(
+                                            prev_tail[li:li+1], head_arr[ri:ri+1],
+                                            tr_type, tr_dir, use_gpu=use_gpu,
+                                            onnx_flow_backend=onnx_flow_backend,
+                                            phase_start=si, phase_count=in_tr_len,
+                                        )
+                                        _emit_frame(seam[0])
+                                    seam_emitted = True
+                                    prev_tail = None
+                                    prev_withheld = 0
+                                    del head_arr, seam
+                            else:
+                                _process_post_frame(raw_i - body_start, fr)
+                            raw_i += 1
+                        if mem_tracker is not None:
+                            mem_tracker.sample_child_pid(proc.pid)
+                            mem_tracker.sample_python()
+
+                    if c.get("keep_ranges"):
+                        c["review_keep"] = keep_review
+                    if use_next_tr and tail_buf is not None:
+                        prev_tail = tail_buf
+                        prev_withheld = half_a
+                    else:
+                        prev_tail = None
+                        prev_withheld = 0
+                    prev_raw_for_keep = None
+
+                if prev_tail is not None and prev_withheld > 0:
+                    for fi in range(prev_withheld):
+                        _emit_frame(prev_tail[-prev_withheld + fi])
+            else:
+                for idx, (c, cp_file) in enumerate(zip(clips, rendered_paths)):
+                    cur = _read_cached_rgb(cp_file, int(c["frames"]))
+                    if mem_tracker is not None:
+                        mem_tracker.add_decoded(len(cur))
+                        mem_tracker.sample_child_pid(proc.pid)
+                        mem_tracker.sample_python()
+                    if c.get("keep_ranges"):
+                        c["review_keep"] = _review_keep(c, cur, win_start, fps)
+                    in_tr = effective_transition(c, lighting_fx)
+                    emit_chunks = []
+                    if prev_tail is not None and prev_withheld > 0 and in_tr.get("type") not in (None, "hard_cut"):
+                        tr_len = min(len(prev_tail), len(cur))
+                        tr_type = str(in_tr.get("type", "luma_dissolve"))
+                        tr_dir = str(in_tr.get("direction", "left"))
+                        if tr_dir == "auto":
+                            mv = optical_flow.analyze_clip_motion(prev_tail[-tr_len:], onnx_backend=onnx_flow_backend, use_gpu=use_gpu)
+                            mc = mv["motion_class"]
+                            if mc in ("rotate_cw", "rotate_ccw"):
+                                tr_type, tr_dir = "spin_whip", mv["direction"]
+                            elif mc in ("zoom_in", "zoom_out"):
+                                tr_type, tr_dir = "zoom_blur", mv["direction"]
+                            elif mc == "opposing_multi":
+                                tr_type, tr_dir = "motion_push", "diag"
+                            else:
+                                tr_dir = mv["direction"] if mv["direction"] in ("left", "right", "up", "down") else ("left" if idx % 2 == 0 else "right")
+                            auto_flow_transitions += 1
+                            c["motion_probe"] = mv
+                            if mv["confidence"] < 0.12:
+                                tr_type, tr_dir = "luma_dissolve", "none"
+                        c["render_transition"] = dict(type=tr_type, direction=tr_dir, frames=tr_len)
+                        seam = effects.apply_transition_seam(
+                            *seam_inputs(prev_tail, cur, prev_withheld),
+                            tr_type, tr_dir, use_gpu=use_gpu, onnx_flow_backend=onnx_flow_backend,
+                        )
+                        emit_chunks.append(seam)
+                        body_start = max(0, tr_len - prev_withheld)
+                        cur = cur[body_start:]
+                        prev_tail = None
+                        prev_withheld = 0
+                    elif prev_tail is not None and prev_withheld > 0:
+                        emit_chunks.append(prev_tail[-prev_withheld:])
+                        prev_tail = None
+                        prev_withheld = 0
+
+                    next_tr = effective_transition(clips[idx + 1], lighting_fx) if idx + 1 < len(clips) else None
+                    next_tr_f = 0
+                    if next_tr and next_tr.get("type") not in (None, "hard_cut"):
+                        next_tr_f = min(int(next_tr.get("frames", 0)), len(cur) // 2, int(clips[idx + 1]["frames"]) // 3)
+
+                    if next_tr_f >= 2 and len(cur) > next_tr_f:
+                        half_a = next_tr_f // 2
+                        emit_chunks.append(cur[:-half_a])
+                        prev_tail = cur[-next_tr_f:].copy()
+                        prev_withheld = half_a
+                    else:
+                        emit_chunks.append(cur)
+                        prev_tail = None
+                        prev_withheld = 0
+
+                    for blk in emit_chunks:
+                        for fi in range(len(blk)):
+                            frame_rgb = blk[fi]
+                            if lyrics_overlay_fn is not None:
+                                t_abs = win_start + written_frames / fps
+                                prev_ref = blk[fi - 1] if fi > 0 else frame_rgb
+                                frame_rgb = lyrics_overlay_fn(frame_rgb, prev_ref, t_abs, written_frames)
+                            proc.stdin.write(memoryview(np.ascontiguousarray(frame_rgb)).cast("B"))
+                            written_frames += 1
+                    cur = blk = frame_rgb = prev_ref = seam = None
+                    emit_chunks.clear()
+
+                if prev_tail is not None and prev_withheld > 0:
+                    rem = prev_tail[-prev_withheld:]
+                    for fi in range(len(rem)):
+                        frame_rgb = rem[fi]
                         if lyrics_overlay_fn is not None:
                             t_abs = win_start + written_frames / fps
-                            prev_ref = blk[fi - 1] if fi > 0 else frame_rgb
+                            prev_ref = rem[fi - 1] if fi > 0 else frame_rgb
                             frame_rgb = lyrics_overlay_fn(frame_rgb, prev_ref, t_abs, written_frames)
-                        proc.stdin.write(frame_rgb.tobytes())
+                        proc.stdin.write(memoryview(np.ascontiguousarray(frame_rgb)).cast("B"))
                         written_frames += 1
-
-            if prev_tail is not None and prev_withheld > 0:
-                rem = prev_tail[-prev_withheld:]
-                for fi in range(len(rem)):
-                    frame_rgb = rem[fi]
-                    if lyrics_overlay_fn is not None:
-                        t_abs = win_start + written_frames / fps
-                        prev_ref = rem[fi - 1] if fi > 0 else frame_rgb
-                        frame_rgb = lyrics_overlay_fn(frame_rgb, prev_ref, t_abs, written_frames)
-                    proc.stdin.write(frame_rgb.tobytes())
-                    written_frames += 1
         except BrokenPipeError:
             pass
         finally:
+            if mem_tracker is not None:
+                mem_tracker.sample_child_pid(proc.pid)
+                mem_tracker.sample_python()
             try:
                 proc.stdin.close()
             except BrokenPipeError:
@@ -546,7 +727,7 @@ def render_timeline_to_mp4(ff: str, timeline: dict, video_src: Path, audio_src: 
         "review_keep": [row for c in clips for row in c.get("review_keep", [])],
         "auto_flow_transitions": auto_flow_transitions,
         "j_l_cut_bridges": j_l_cuts,
-        "mixed_bridges": len(events), "source_audio": source_audio,
+        "mixed_bridges": len(events) - (len(stem_mix[1]) if stem_mix else 0), "source_audio": source_audio,
         "lighting_fx_enabled": any(c["lighting_applied"] for c in clips),
         "lit_clips": sum(c["lighting_applied"] for c in clips),
         "master_cpu_retry": retry, "decode_cpu_retries": meta.get("cpu_retries", 0),
@@ -569,6 +750,8 @@ def render_timeline_to_mp4(ff: str, timeline: dict, video_src: Path, audio_src: 
         "elapsed_s": round(time.time() - tic, 2),
         "size_bytes": out_mp4.stat().st_size,
     }
+    if mem_tracker is not None:
+        stats["memory_telemetry"] = mem_tracker.to_dict(cache_hits=reused_clips, cache_misses=rebuilt_clips)
     cp["status"] = "completed"
     cp["completed_outputs"][out_mp4.name] = stats
     _atomic_json(cp_path, cp)
@@ -622,6 +805,12 @@ def build_parser() -> argparse.ArgumentParser:
         sp_p.add_argument("--lyrics", type=Path, help="Optional lyrics file (.lrc/.srt/.json) for non-blocking kinetic lyrics")
         sp_p.add_argument("--reserve-bottom", action="store_true", help="Reserve the bottom band for existing captions")
         sp_p.add_argument("--occlusion", action="store_true", help="Enable offline foreground subject occlusion for lyrics")
+        sp_p.add_argument("--local-contrast-review", action="store_true",
+                          help="Export opt-in per-glyph/region local readability diagnostic (report-only, does not alter render)")
+        sp_p.add_argument("--local-contrast-full-scan", action="store_true",
+                          help="Automatically enables --local-contrast-review and scans every output frame per cue up to --local-contrast-max-frames (gaps beyond budget reported explicitly)")
+        sp_p.add_argument("--local-contrast-max-frames", type=int, default=240,
+                          help="Per-cue frame budget for local readability review (default 240; exceeded frames logged in uncovered_frame_gaps)")
         sp_p.add_argument("--lighting-fx", action="store_true", help="Enable opt-in non-destructive GPU highlight Halation Glow & subtle vignette")
         sp_p.add_argument("--preview-proxy", action="store_true",
                           help="Build/reuse a local SDR proxy of the entire indexed range for review only")
@@ -630,6 +819,10 @@ def build_parser() -> argparse.ArgumentParser:
         sp_p.add_argument("--cadence", choices=("balanced", "preserve"),
                           help="Override retiming cadence (preserve protects one-frame cels, balanced evens holds)")
         sp_p.add_argument("--no-gpu", action="store_true", help="Disable default-ON OpenGL GLSL GPU Shader & FFmpeg hardware acceleration")
+        sp_p.add_argument("--bounded-memory", action="store_true",
+                          help="Enable opt-in bounded-memory chunked decode/render for long 4K shots (default OFF)")
+        sp_p.add_argument("--max-decode-chunk-frames", type=int, default=24,
+                          help="Chunk frame budget when --bounded-memory is active (default 24)")
         sp_p.add_argument("--flow-model", type=Path, help="Optional local ONNX deep optical flow model (NeuFlow v2 / RAFT / SEA-RAFT / GMFlow .onnx)")
         sp_p.add_argument("--flow-norm", choices=("auto", "zero_one", "neg_one_one", "raw_255"), default="auto",
                           help="Input normalization for --flow-model (auto: RAFT/SEA-RAFT->[-1,1], GMFlow->[0,255], NeuFlow->[0,1])")
@@ -686,7 +879,8 @@ def build_parser() -> argparse.ArgumentParser:
     return p
 
 
-def _prepare_v14_lyrics(a, timeline: dict, music_data: dict, out_dir: Path, ff: str, use_gpu: bool = True):
+def _prepare_v14_lyrics(a, timeline: dict, music_data: dict, out_dir: Path, ff: str, use_gpu: bool = True,
+                        will_render: bool = True):
     """Integrate v1.6.0 GPU-accelerated non-blocking kinetic lyrics engine cleanly when --lyrics is supplied."""
     check_timeline(timeline, a.width, a.height)
     if a.proxy and abs(a.proxy["fps"] - timeline["fps"]) > .0001:
@@ -696,7 +890,13 @@ def _prepare_v14_lyrics(a, timeline: dict, music_data: dict, out_dir: Path, ff: 
     if not getattr(a, "lyrics", None):
         timeline.pop("subtitle_ass", None)
         return None, None, None
+    import local_readability
     import lyrics_engine
+    rev_on, rev_full, rev_cap = local_readability.resolve_review_flags(
+        getattr(a, "local_contrast_review", False),
+        getattr(a, "local_contrast_full_scan", False),
+        getattr(a, "local_contrast_max_frames", local_readability.DEFAULT_MAX_FRAMES_PER_CUE),
+    )
     lyr_dir = out_dir / f"lyrics-{timeline['plan_id']}"
     lyr_dir.mkdir(parents=True, exist_ok=True)
     result = lyrics_engine.build_kinetic_lyrics_package(
@@ -713,10 +913,43 @@ def _prepare_v14_lyrics(a, timeline: dict, music_data: dict, out_dir: Path, ff: 
         reserve_bottom=a.reserve_bottom, use_gpu=use_gpu, proxy=a.proxy,
         enable_occlusion=bool(a.occlusion),
         lang=a.lang,
+        local_contrast_review=rev_on,
+        local_contrast_full_scan=rev_full,
+        local_contrast_max_frames=rev_cap,
+        defer_local_contrast_to_render_tap=bool(rev_on and will_render),
     )
     timeline["subtitle_ass"] = Path(result["ass_path"]).name
     ass_path = Path(result["ass_path"]) if result.get("ass_path") else None
     overlay_fn = None
+    render_tap = None
+    if rev_on and will_render and result.get("use_pixel_renderer"):
+        render_tap = local_readability.LocalContrastRenderTap(
+            result["aligned_cues"],
+            timeline=timeline,
+            width=a.width,
+            height=a.height,
+            font_map=result["font_map"],
+            meta=result.get("video_meta"),
+            enable_occlusion=bool(a.occlusion),
+            out_dir=lyr_dir,
+            render_diagnostic_fn=lyrics_engine.render_kinetic_cue_diagnostic,
+            smootherstep_fn=effects.smootherstep,
+            full_scan=rev_full,
+            max_frames_per_cue=rev_cap,
+        )
+        result["_render_tap"] = render_tap
+    elif rev_on and will_render and not result.get("use_pixel_renderer"):
+        # Fallback if pixel renderer was inactive (e.g. empty cues)
+        result["local_contrast_review"] = local_readability.run_local_contrast_review(
+            result["aligned_cues"],
+            video_path=a.video, timeline=timeline, ffmpeg=ff,
+            width=a.width, height=a.height, font_map=result["font_map"],
+            meta=result.get("video_meta"), enable_occlusion=bool(a.occlusion),
+            out_dir=lyr_dir, render_diagnostic_fn=lyrics_engine.render_kinetic_cue_diagnostic,
+            fg_mask_fn=lyrics_engine.compute_foreground_subject_mask,
+            decode_frame_fn=effects.decode_frames_rgb24, smootherstep_fn=effects.smootherstep,
+            full_scan=rev_full, max_frames_per_cue=rev_cap,
+        )
     if result.get("use_pixel_renderer"):
         overlay_fn = lyrics_engine.create_frame_overlay_compositor(
             result["aligned_cues"],
@@ -725,6 +958,7 @@ def _prepare_v14_lyrics(a, timeline: dict, music_data: dict, out_dir: Path, ff: 
             enable_occlusion=bool(a.occlusion),
             font_map=result["font_map"],
             use_gpu=use_gpu,
+            render_tap=render_tap,
         )
         ass_path = None
     return ass_path, overlay_fn, result
@@ -776,7 +1010,14 @@ def main() -> int:
             "gpu_shader": gpu_svc.info,
             "glsl_shaders_count": 6,
             "transitions_count": len(gpu_shader.GPUShaderService.TRANSITION_MODES),
-            "glsl_validation": {"available": glsl_val["available"], "validated": glsl_val["validated"]},
+            "skill_version": "1.7.0-rc.1",
+            "glsl_validation": {
+                "available": glsl_val["available"], "validated": glsl_val["validated"],
+                "checked_shader_count": len(glsl_val.get("shaders", {})),
+                "checked_shaders": sorted(glsl_val.get("shaders", {})),
+                "optional_shaders": ["highlight_rolloff.frag"],
+                "count_scope": "glsl_shaders_count counts legacy core shaders only",
+            },
             "ffmpeg_hw_decode": hw_pipe["hw_decode"],
             "ffmpeg_hw_encode": hw_pipe["hw_encode"],
             "ffmpeg_hw_encode_pix_fmt": hw_pipe.get("hw_encode_pix_fmt", "yuv420p"),
@@ -890,11 +1131,17 @@ def main() -> int:
                         simulate_interrupt_after=a.simulate_interrupt_after,
                         use_gpu=use_gpu, onnx_flow_backend=flow_backend,
                         lighting_fx=use_lighting_fx, source_audio=a.source_audio, proxy=a.proxy,
+                        bounded_memory=bool(getattr(a, "bounded_memory", False)),
+                        max_decode_chunk_frames=int(getattr(a, "max_decode_chunk_frames", 24)),
                     )
                     p_info["preview_mp4"] = mp4_path.name
                     p_info["render_stats"] = st
                     if lyr_res:
+                        if "_render_tap" in lyr_res:
+                            lyr_res["local_contrast_review"] = lyr_res.pop("_render_tap").finalize()
                         p_info["lyrics_qc"] = lyr_res.get("qc_summary")
+                        if "local_contrast_review" in lyr_res:
+                            p_info["local_contrast_review"] = lyr_res["local_contrast_review"]["report"]["summary"]
                 _atomic_json(out_dir / f"plan-{pid}.json", tl)
                 ex_files = exchange.export_all_exchange(tl, out_dir / "exchange" / pid, str(a.video), str(a.audio),
                                                         width=a.width, height=a.height)
@@ -927,6 +1174,8 @@ def main() -> int:
                 simulate_interrupt_after=a.simulate_interrupt_after,
                 use_gpu=use_gpu, onnx_flow_backend=flow_backend,
                 lighting_fx=use_lighting_fx, source_audio=a.source_audio, proxy=a.proxy,
+                bounded_memory=bool(getattr(a, "bounded_memory", False)),
+                max_decode_chunk_frames=int(getattr(a, "max_decode_chunk_frames", 24)),
             )
             _atomic_json(out_dir / "timeline-rendered.json", tl)
             ex_files = exchange.export_all_exchange(
@@ -934,7 +1183,11 @@ def main() -> int:
             )
             res = {"render_stats": st, "exchange": {k: str(v) for k, v in ex_files.items()}}
             if lyr_res:
+                if "_render_tap" in lyr_res:
+                    lyr_res["local_contrast_review"] = lyr_res.pop("_render_tap").finalize()
                 res["lyrics_qc"] = lyr_res.get("qc_summary")
+                if "local_contrast_review" in lyr_res:
+                    res["local_contrast_review"] = lyr_res["local_contrast_review"]["report"]["summary"]
             print(json.dumps(res, ensure_ascii=False, indent=2))
             return 0
 
@@ -968,6 +1221,8 @@ def main() -> int:
                 simulate_interrupt_after=a.simulate_interrupt_after,
                 use_gpu=use_gpu, onnx_flow_backend=flow_backend,
                 lighting_fx=use_lighting_fx, source_audio=a.source_audio, proxy=a.proxy,
+                bounded_memory=bool(getattr(a, "bounded_memory", False)),
+                max_decode_chunk_frames=int(getattr(a, "max_decode_chunk_frames", 24)),
             )
             _atomic_json(tl_out, new_tl)
             ex_files = exchange.export_all_exchange(
@@ -980,7 +1235,11 @@ def main() -> int:
                 "exchange": {k: str(v) for k, v in ex_files.items()},
             }
             if lyr_res:
+                if "_render_tap" in lyr_res:
+                    lyr_res["local_contrast_review"] = lyr_res.pop("_render_tap").finalize()
                 full_report["lyrics_qc"] = lyr_res.get("qc_summary")
+                if "local_contrast_review" in lyr_res:
+                    full_report["local_contrast_review"] = lyr_res["local_contrast_review"]["report"]["summary"]
             rev_summary = {
                 "window": [new_tl["window_start"], new_tl["window_end"]],
                 "gpu_accel": gpu_meta,

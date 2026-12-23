@@ -1,5 +1,31 @@
 # Changelog · 更新履歴 · 更新日志
 
+## 1.7.0-rc.1 · Pre-release
+
+Changes since the public v1.6.0 release, including the 1.6.1 guidance update, 1.6.2 review candidates and 1.7.0 development work. The 1.6.3 plan was folded into this line. See [release notes](RELEASE.md) and [中文详解](docs/whats-new-1.7.md).
+
+### English
+
+- Build on the existing three-cut preview workflow with a 23-technique index, a nine-part director plan, eleven review checks and separate case notes.
+- Distinguish in-shot action from a cut. Track rational time, local song alignment, explicit drum cuts, locks, exclusions, replacement decisions and rollback.
+- Check caption contrast by glyph, outline, exposure and occlusion. Render alternate layouts and optionally test larger main text at phone width.
+- Audition independent stems, verify audio handles and compare sample-level changes. Preserve clean source audio when requested.
+- Add optional bounded-memory multilayer rendering, aligned split sampling, isolated highlight rolloff and limited Blender VSE readback. Keep the existing project compatibility identifier.
+
+### 日本語
+
+- 従来の 3 案試写に加え、23 の手法、9 項目の演出プランと 11 項目の確認を整理。作例と技法を分離。
+- 動作の接触点とカット点を区別。拍に合わせたカットの保護、指定範囲の差し替え、取り消しに対応。
+- 字幕の細線、縁取り、明るい背景、動く前景を確認。スマホ幅で位置、太さ、拡大の候補を比較可能。
+- 音声の個別試聴、多層映像の分割処理、Blender での限定的なカット編集の再読み込みを追加。
+
+### 中文
+
+- 1.6.1 完善乐句、动作落拍、字幕和声音审查方法。
+- 1.6.2 候选阶段修复字幕覆盖率、源帧映射、跨镜转场与漏测误判。
+- 1.7.0 开发阶段加入分段决策、候选镜头池、原画保护、手机字幕对照、分轨试听、可逆返修及可选分层低内存渲染。
+- RC1 整理版将手法从 14 条扩展到 23 条。学习案例独立归档，制作流程与技术查阅按需展开。详见[验证范围](docs/checks.md)。
+
 ## 1.6.0
 
 - Add phrase-level editing guidance, 16 indexed study examples and targeted review prompts.

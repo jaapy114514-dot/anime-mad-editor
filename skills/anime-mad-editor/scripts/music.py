@@ -1047,3 +1047,278 @@ def analyze(a, cmd, write):
         hop_seconds=STEP,
         score_notes={k: v[lang_idx] for k, v in SCORE_GUIDE.items()},
     )
+
+
+# ---------- Group D (v1.7.0-rc.1): Layered Music Structure, Editable Anchors, Multi-Version Align & HarmonixSet ----------
+
+def build_layered_music_structure(
+    music_report: dict,
+    *,
+    manual_section_anchors: list[dict] | None = None,
+) -> dict:
+    """Build compatible layered music structure on top of music.py output.
+
+    Explicitly separates transients, main_beats, phrases, editable sections (with multiple candidates),
+    vocal entry/exit/breath/space hints, and density/tonal shifts. NEVER converts every onset into a cut.
+    """
+    hits = list(music_report.get("hits") or [])
+    pulse = list(music_report.get("pulse") or [])
+    cuts = list(music_report.get("cut_suggestions") or [])
+    spectrum = list(music_report.get("spectrum") or [])
+    end_s = float(music_report.get("end") or (pulse[-1]["time"] if pulse else (hits[-1]["time"] if hits else 0.0)))
+
+    # 1. Transients (onset candidates — explicitly NOT 1:1 cut points!)
+    transients = [
+        {"time": float(h["time"]), "strength": float(h.get("strength", 0.0)), "candidate": h.get("candidate", "onset")}
+        for h in hits
+    ]
+
+    # 2. Main beats & 4-beat downbeats
+    main_beats = [
+        {"index": i, "time": float(p["time"]), "is_downbeat_est": (i % 4 == 0)}
+        for i, p in enumerate(pulse)
+    ]
+
+    # 3. Phrases (grouped every 8 beats, or 8-second fallback when unmetered)
+    phrases: list[dict] = []
+    if len(main_beats) >= 8:
+        for i in range(0, len(main_beats), 8):
+            p0 = main_beats[i]["time"]
+            p1 = main_beats[min(i + 8, len(main_beats) - 1)]["time"] if i + 8 < len(main_beats) else end_s
+            if p1 > p0:
+                phrases.append({"phrase_index": len(phrases), "start": round(p0, 4), "end": round(p1, 4), "beats": min(8, len(main_beats) - i)})
+    elif end_s > 0:
+        cur = 0.0
+        while cur < end_s - 0.5:
+            nxt = min(end_s, cur + 8.0)
+            phrases.append({"phrase_index": len(phrases), "start": round(cur, 4), "end": round(nxt, 4), "beats": None})
+            cur = nxt
+
+    # 4. Vocal entry/exit, breath candidates, silence/space, and tonal/density shifts from spectrum matrix
+    vocal_events: list[dict] = []
+    density_tonal_shifts: list[dict] = []
+    if spectrum and len(spectrum[0]) >= 7:
+        # Columns: [time, sub, bass, low_mid, mid, presence, high]
+        arr = np.array(spectrum, dtype=np.float64)
+        ts = arr[:, 0]
+        # Presence (3.9kHz) + mid (1.2kHz) proxy for vocal prominence; overall mean for silence/space
+        vocal_proxy = 0.55 * arr[:, 5] + 0.45 * arr[:, 4]
+        full_e = np.mean(arr[:, 1:7], axis=1)
+        thr_v = float(np.percentile(vocal_proxy, 45))
+        in_vocal = False
+        for i in range(len(ts)):
+            if not in_vocal and vocal_proxy[i] >= thr_v + 4.0:
+                in_vocal = True
+                vocal_events.append({"kind": "vocal_entry_hint", "time": round(float(ts[i]), 3), "source": "spectral_presence_proxy"})
+            elif in_vocal and vocal_proxy[i] <= thr_v - 4.0:
+                in_vocal = False
+                vocal_events.append({"kind": "vocal_exit_hint", "time": round(float(ts[i]), 3), "source": "spectral_presence_proxy"})
+            if full_e[i] <= -42.0 and (not vocal_events or vocal_events[-1]["kind"] != "silence_space" or ts[i] - vocal_events[-1]["time"] > 1.0):
+                vocal_events.append({"kind": "silence_space", "time": round(float(ts[i]), 3), "level_db_rel": round(float(full_e[i]), 1)})
+        # Detect spectral tilt / density jumps across 2-second windows
+        win_rows = max(4, int(round(2.0 / max(0.01, float(ts[1] - ts[0]))))) if len(ts) > 1 else 4
+        for i in range(win_rows, len(ts) - win_rows, win_rows):
+            left_spec = np.mean(arr[i - win_rows:i, 1:7], axis=0)
+            right_spec = np.mean(arr[i:i + win_rows, 1:7], axis=0)
+            spec_delta = float(np.linalg.norm(right_spec - left_spec))
+            t_cur = float(ts[i])
+            d_left = sum(1 for h in transients if t_cur - 2.0 <= h["time"] < t_cur)
+            d_right = sum(1 for h in transients if t_cur <= h["time"] < t_cur + 2.0)
+            if spec_delta >= 12.0 or abs(d_right - d_left) >= 4:
+                density_tonal_shifts.append({
+                    "time": round(t_cur, 3),
+                    "spectral_shift_db": round(spec_delta, 2),
+                    "onset_density_delta": int(d_right - d_left),
+                })
+
+    # Include pause/breath holds already flagged in cut_suggestions
+    for c in cuts:
+        if c.get("reason_code") == "pause_hold":
+            vocal_events.append({
+                "kind": "breath_or_pause_hold",
+                "time": float(c["time"]),
+                "end_time": float(c.get("end_time", c["time"])),
+                "source": "music_cut_hold",
+            })
+
+    # 5. Editable section anchors + multiple candidates per boundary (manual overrides take priority!)
+    sections: list[dict] = []
+    if manual_section_anchors:
+        ordered = sorted(manual_section_anchors, key=lambda s: float(s["start"]))
+        for idx, s in enumerate(ordered):
+            t0 = float(s["start"])
+            t1 = float(s.get("end", ordered[idx + 1]["start"] if idx + 1 < len(ordered) else end_s))
+            # Provide nearby beat/shift alternatives as candidates while keeping human anchor primary
+            nearby = sorted({
+                round(b["time"], 3) for b in main_beats if abs(b["time"] - t0) <= 1.2
+            } | {round(t0, 3)})
+            sections.append({
+                "section_id": str(s.get("id") or f"S{idx + 1:02d}"),
+                "label": str(s.get("label") or f"section_{idx + 1}"),
+                "start": round(t0, 4),
+                "end": round(t1, 4),
+                "source": "manual_anchor",
+                "human_editable": True,
+                "boundary_candidates_s": nearby[:5],
+            })
+    else:
+        # Derive coarse multi-candidate sections from density/tonal shifts + tempo segments (never 1:1 with onsets!)
+        cand_times = [0.0]
+        for sh in density_tonal_shifts:
+            if sh["time"] - cand_times[-1] >= 8.0 and end_s - sh["time"] >= 4.0:
+                cand_times.append(sh["time"])
+        if not cand_times or end_s - cand_times[-1] > 0.1:
+            cand_times.append(end_s)
+        for idx, (t0, t1) in enumerate(zip(cand_times, cand_times[1:])):
+            nearby = sorted({
+                round(b["time"], 3) for b in main_beats if abs(b["time"] - t0) <= 1.2
+            } | {round(t0, 3)})
+            sections.append({
+                "section_id": f"A{idx + 1:02d}",
+                "label": f"auto_section_{idx + 1}",
+                "start": round(float(t0), 4),
+                "end": round(float(t1), 4),
+                "source": "auto_shift_candidate",
+                "human_editable": True,
+                "boundary_candidates_s": nearby[:5],
+            })
+
+    return {
+        "schema": "layered_music_structure.v1",
+        "onsets_auto_converted_to_cuts": False,
+        "layers": {
+            "transients": transients,
+            "main_beats": main_beats,
+            "phrases": phrases,
+            "sections": sections,
+            "vocal_events": vocal_events,
+            "density_and_tonal_shifts": density_tonal_shifts,
+        },
+        "counts": {
+            "transients": len(transients),
+            "main_beats": len(main_beats),
+            "phrases": len(phrases),
+            "sections": len(sections),
+            "vocal_events": len(vocal_events),
+            "density_and_tonal_shifts": len(density_tonal_shifts),
+            "suggested_cuts": len(cuts),
+        },
+    }
+
+
+def parse_harmonixset_annotations(seg_path, beat_path=None) -> dict:
+    """Parse HarmonixSet text annotations and validate timing logic only (never claims audio accuracy)."""
+    from pathlib import Path as _P
+    sp_f = _P(seg_path)
+    segments = []
+    for ln in sp_f.read_text("utf-8", errors="replace").splitlines():
+        parts = ln.strip().split()
+        if len(parts) >= 2:
+            segments.append({"time": float(parts[0]), "label": " ".join(parts[1:]).lower()})
+    seg_mono = all(segments[i]["time"] >= segments[i - 1]["time"] for i in range(1, len(segments)))
+
+    beats = []
+    beat_mono = True
+    if beat_path is not None and _P(beat_path).is_file():
+        for ln in _P(beat_path).read_text("utf-8", errors="replace").splitlines():
+            parts = ln.strip().split()
+            if parts:
+                beats.append({
+                    "time": float(parts[0]),
+                    "beat_in_bar": int(float(parts[1])) if len(parts) >= 2 else None,
+                })
+        beat_mono = all(beats[i]["time"] >= beats[i - 1]["time"] for i in range(1, len(beats)))
+
+    return {
+        "schema": "harmonixset_parsed.v1",
+        "track_id": sp_f.stem,
+        "audio_present": False,
+        "observation_mode": "annotations_only",
+        "audio_accuracy_claimed": False,
+        "segments_monotonic": seg_mono,
+        "beats_monotonic": beat_mono,
+        "segment_count": len(segments),
+        "beat_count": len(beats),
+        "segments": segments,
+        "beats": beats,
+    }
+
+
+def align_song_versions(
+    ref_env: np.ndarray,
+    alt_env: np.ndarray,
+    *,
+    hop_s: float = 0.01,
+    win_s: float = 8.0,
+    step_s: float = 4.0,
+    min_ncc: float = 0.45,
+) -> dict:
+    """Align two versions of a song across sliding windows to expose local splices and arrangement diffs.
+
+    Explicitly rejects forcing a single global offset when matched window offsets diverge.
+    """
+    e_ref = np.asarray(ref_env, dtype=np.float64)
+    e_alt = np.asarray(alt_env, dtype=np.float64)
+    if not (hop_s > 0 and win_s > 0 and step_s > 0 and 0 < min_ncc <= 1) or any(
+            arr.ndim != 1 or not np.isfinite(arr).all() for arr in (e_ref, e_alt)):
+        raise ValueError("Invalid alignment input or window")
+    e_ref = e_ref - np.mean(e_ref) if len(e_ref) else e_ref
+    e_alt = e_alt - np.mean(e_alt) if len(e_alt) else e_alt
+    win = max(16, int(round(win_s / hop_s)))
+    step = max(8, int(round(step_s / hop_s)))
+    if len(e_ref) < win or len(e_alt) < win:
+        return {"schema": "song_version_alignment.v1", "single_global_offset_valid": False, "windows": [], "splices_detected": []}
+
+    n_fft = 1 << int(math.ceil(math.log2(len(e_ref) + win)))
+    F_ref = np.fft.rfft(e_ref, n=n_fft)
+    def sums(values):
+        integral = np.r_[0., np.cumsum(values)]
+        return integral[win:] - integral[:-win]
+
+    energy = np.maximum(0., sums(e_ref ** 2) - sums(e_ref) ** 2 / win)
+    windows = []
+    starts = list(range(0, len(e_alt) - win + 1, step))
+    if starts[-1] != len(e_alt) - win:
+        starts.append(len(e_alt) - win)
+    for s_idx in starts:
+        seg = e_alt[s_idx:s_idx + win]
+        seg = seg - np.mean(seg)
+        seg_n = float(np.linalg.norm(seg))
+        corr = np.fft.irfft(F_ref * np.conj(np.fft.rfft(seg, n=n_fft)), n=n_fft)[:len(energy)]
+        denom = np.sqrt(energy) * seg_n
+        ncc = np.clip(np.divide(corr, denom, out=np.zeros_like(corr), where=denom > 1e-10), -1., 1.)
+        best_r = int(np.argmax(ncc))
+        distant = ncc[np.abs(np.arange(len(ncc)) - best_r) * hop_s > .25]
+        ambiguous = bool(seg_n < 1e-10 or (distant.size and ncc[best_r] - distant.max() < .015))
+        windows.append({
+            "ambiguous": ambiguous,
+            "alt_start_s": round(s_idx * hop_s, 3),
+            "ref_start_s": round(best_r * hop_s, 3),
+            "offset_ref_minus_alt_s": round((best_r - s_idx) * hop_s, 3),
+            "ncc": round(float(ncc[best_r]), 4),
+        })
+
+    strong = [w for w in windows if w["ncc"] >= min_ncc and not w["ambiguous"]]
+    splices = []
+    for w0, w1 in zip(strong, strong[1:]):
+        jump = round(w1["offset_ref_minus_alt_s"] - w0["offset_ref_minus_alt_s"], 3)
+        if abs(jump) > 0.25:
+            splices.append({
+                "between_alt_s": [w0["alt_start_s"], w1["alt_start_s"]],
+                "offset_jump_s": jump,
+            })
+    offsets = [w["offset_ref_minus_alt_s"] for w in strong]
+    spread = round(max(offsets) - min(offsets), 3) if offsets else None
+    single_ok = bool(spread is not None and spread <= 0.15 and not splices
+                     and len(strong) >= max(2, math.ceil(len(windows) * 0.6)))
+    return {
+        "schema": "song_version_alignment.v1",
+        "ref_duration_s": round(len(e_ref) * hop_s, 3),
+        "alt_duration_s": round(len(e_alt) * hop_s, 3),
+        "strong_window_count": len(strong),
+        "total_window_count": len(windows),
+        "offset_spread_s": spread,
+        "single_global_offset_valid": single_ok,
+        "splices_detected": splices,
+        "windows": windows,
+    }
