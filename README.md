@@ -2,7 +2,7 @@
 
 [English](#english) · [日本語](#日本語) · [中文](#中文) · [Install / 安装](#install) · [Checks](docs/checks.md) · [License](LICENSE.md)
 
-**[Stable v1.6.0 · 下载稳定版 Skill](https://github.com/jaapy114514-dot/anime-mad-editor/releases/download/v1.6.0/anime-mad-editor-skill-v1.6.0.zip)** · **[Releases · 查看候选包](https://github.com/jaapy114514-dot/anime-mad-editor/releases)** · [1.7.0-rc.1 notes](RELEASE.md)
+**[Download v1.7.0-rc.1 · 下载新版 Skill](https://github.com/jaapy114514-dot/anime-mad-editor/releases/download/v1.7.0-rc.1/anime-mad-editor-skill-v1.7.0-rc.1.zip)** · [SHA-256](https://github.com/jaapy114514-dot/anime-mad-editor/releases/download/v1.7.0-rc.1/SHA256SUMS.txt) · [Stable v1.6.0](https://github.com/jaapy114514-dot/anime-mad-editor/releases/download/v1.6.0/anime-mad-editor-skill-v1.6.0.zip) · [All Releases](https://github.com/jaapy114514-dot/anime-mad-editor/releases) · [1.7.0-rc.1 notes](RELEASE.md)
 
 **同一段副歌，三种剪法。** 先看人物反应、动作落拍和文字构图各自能留下什么，再选择需要细修的版本。
 
@@ -54,7 +54,7 @@ RC1 では 23 の編集手法を参照し、指定したドラムの拍を保護
 
 ## Install
 
-1. [Releases](https://github.com/jaapy114514-dot/anime-mad-editor/releases) → choose a version → download `anime-mad-editor-skill-<version>.zip`. For RC1, look for `v1.7.0-rc.1` **Pre-release**. If absent, use the stable package or the matching source revision. 下载与所需版本相符的 Skill 包。ZIP は展開して使います。
+1. Direct download: [`anime-mad-editor-skill-v1.7.0-rc.1.zip`](https://github.com/jaapy114514-dot/anime-mad-editor/releases/download/v1.7.0-rc.1/anime-mad-editor-skill-v1.7.0-rc.1.zip) + [`SHA256SUMS.txt`](https://github.com/jaapy114514-dot/anime-mad-editor/releases/download/v1.7.0-rc.1/SHA256SUMS.txt) (Pre-release), or browse [Releases](https://github.com/jaapy114514-dot/anime-mad-editor/releases) for [Stable v1.6.0](https://github.com/jaapy114514-dot/anime-mad-editor/releases/download/v1.6.0/anime-mad-editor-skill-v1.6.0.zip). 下载与所需版本相符的 Skill 包。ZIP は展開して使います。
 2. Back up the old folder outside the active skills directory. Copy the inner `anime-mad-editor` folder once. 更新前先备份，避免重复安装。展開後は直下に `SKILL.md` があることを確認してください。
 3. Use a directory recognized by your Codex installation. [Codex Skills documentation](https://developers.openai.com/codex/skills/) lists `$HOME/.agents/skills/anime-mad-editor/SKILL.md` for a user install. 已有可正常识别的安装可沿用原位置。若未识别，请重启 Codex。
 4. Text-only planning needs no media. For local processing, start with Python 3.10+, FFmpeg and FFprobe on PATH. Run the commands below **inside the folder containing SKILL.md**. 处理音视频时先准备本地环境。素材を扱うときだけ依存関係を準備します。

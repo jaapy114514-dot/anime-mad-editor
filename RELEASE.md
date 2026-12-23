@@ -2,7 +2,7 @@
 
 **v1.7.0-rc.1 · Pre-release · リリース候補 · 候选版**
 
-[Stable v1.6.0](https://github.com/jaapy114514-dot/anime-mad-editor/releases/download/v1.6.0/anime-mad-editor-skill-v1.6.0.zip) · [Repository](https://github.com/jaapy114514-dot/anime-mad-editor) · [All releases](https://github.com/jaapy114514-dot/anime-mad-editor/releases)
+**[Download v1.7.0-rc.1 Skill](https://github.com/jaapy114514-dot/anime-mad-editor/releases/download/v1.7.0-rc.1/anime-mad-editor-skill-v1.7.0-rc.1.zip)** · [SHA-256](https://github.com/jaapy114514-dot/anime-mad-editor/releases/download/v1.7.0-rc.1/SHA256SUMS.txt) · [Stable v1.6.0](https://github.com/jaapy114514-dot/anime-mad-editor/releases/download/v1.6.0/anime-mad-editor-skill-v1.6.0.zip) · [Repository](https://github.com/jaapy114514-dot/anime-mad-editor) · [All releases](https://github.com/jaapy114514-dot/anime-mad-editor/releases)
 
 ## 中文
 
