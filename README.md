@@ -76,9 +76,11 @@ The local media scripts need no cloud inference key and do not silently download
 
 解析とレンダリングはローカルで行います。モデルの自動取得はありません。AI 画像生成、AI 補間、画質補正、追加の光効果は初期設定で無効です。スマホの可読性と他の編集ソフトでの再現性は実機でも確認してください。
 
-### Examples · 作例 · 历史样片
+### Examples · 作例 · 样片演示
 
-[Your Name. · 君の名は。· 你的名字](https://www.bilibili.com/video/BV1ftUPzJEJC/) · [The Colors Within · きみの色 · 你的颜色](https://www.bilibili.com/video/BV1RhyTzgEJ2/) · [15 s excerpt](examples/colors-15s.mp4) · [Editing notes](examples/README.md)
+- **[Chainsaw Man: Reze Arc (4K · IRIS OUT) · チェンソーマン レゼ篇 · 电锯人 蕾塞篇（1.6.0 演示）](https://www.bilibili.com/video/BV1ZeUBzVEyx/)** *(Bilibili · Anime MAD Editor 1.6.0)*
+- [Your Name. · 君の名は。· 你的名字](https://www.bilibili.com/video/BV1ftUPzJEJC/) *(Bilibili)*
+- [The Colors Within · きみの色 · 你的颜色](https://www.bilibili.com/video/BV1RhyTzgEJ2/) *(Bilibili)* · [15 s excerpt](examples/colors-15s.mp4) · [Editing notes](examples/README.md)
 
 [![The Colors Within · きみの色 · 你的颜色](examples/three-portraits.jpg)](https://www.bilibili.com/video/BV1RhyTzgEJ2/)
 
