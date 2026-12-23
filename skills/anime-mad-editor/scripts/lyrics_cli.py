@@ -6,6 +6,7 @@ import sys
 
 import editor
 import fonts_license
+import local_readability
 import lyrics_engine
 
 
@@ -29,6 +30,12 @@ def parser() -> argparse.ArgumentParser:
     p_l.add_argument("--style", choices=("minimal_cinema", "kinetic_impact", "kinetic_design"), default="kinetic_design")
     p_l.add_argument("--reserve-bottom", action="store_true", help="Keep the lower subtitle band clear")
     p_l.add_argument("--occlusion", action="store_true", help="Enable offline foreground subject occlusion checks")
+    p_l.add_argument("--local-contrast-review", action="store_true",
+                     help="Export opt-in per-glyph/region local readability diagnostic (local_contrast_review.json/.csv; report-only)")
+    p_l.add_argument("--local-contrast-full-scan", action="store_true",
+                     help="Automatically enables --local-contrast-review and scans every output frame per cue up to --local-contrast-max-frames (gaps beyond budget reported explicitly)")
+    p_l.add_argument("--local-contrast-max-frames", type=int, default=local_readability.DEFAULT_MAX_FRAMES_PER_CUE,
+                     help=f"Per-cue frame budget for local readability review (default {local_readability.DEFAULT_MAX_FRAMES_PER_CUE}; exceeded frames logged in uncovered_frame_gaps)")
     p_l.add_argument("--lang", choices=("en", "ja", "zh"), default="zh")
     p_l.add_argument("--ffmpeg", help="Explicit FFmpeg path")
     p_l.add_argument("--approved", choices=("lyrics",), help="Required when reading media files (--audio/--video)")
@@ -66,6 +73,9 @@ def main() -> int:
         ff = editor.find_ffmpeg(a.ffmpeg) if (a.audio or a.video) else None
         music_data = json.loads(a.music_analysis.read_text(encoding="utf-8"))
         tl = json.loads(a.timeline.read_text(encoding="utf-8")) if a.timeline else None
+        rev_on, rev_full, rev_cap = local_readability.resolve_review_flags(
+            a.local_contrast_review, a.local_contrast_full_scan, a.local_contrast_max_frames,
+        )
         res = lyrics_engine.build_kinetic_lyrics_package(
             lyrics_path=a.lyrics,
             music_data=music_data,
@@ -79,8 +89,18 @@ def main() -> int:
             style_preset=a.style,
             enable_occlusion=bool(a.occlusion),
             lang=a.lang, reserve_bottom=a.reserve_bottom,
+            local_contrast_review=rev_on,
+            local_contrast_full_scan=rev_full,
+            local_contrast_max_frames=rev_cap,
         )
-        print(json.dumps({"ass_path": res["ass_path"], "qc_summary": res["qc_summary"]}, ensure_ascii=False, indent=2))
+        out_payload = {"ass_path": res["ass_path"], "qc_summary": res["qc_summary"]}
+        if "local_contrast_review" in res:
+            out_payload["local_contrast_review"] = {
+                "json_path": res["local_contrast_review"]["json_path"],
+                "csv_path": res["local_contrast_review"]["csv_path"],
+                "summary": res["local_contrast_review"]["report"]["summary"],
+            }
+        print(json.dumps(out_payload, ensure_ascii=False, indent=2))
         return 0
     except Exception as exc:
         print("Lyrics design stopped:", exc, file=sys.stderr)

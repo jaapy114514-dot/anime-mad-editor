@@ -1,0 +1,1648 @@
+{
+  "schema": "craft_knowledge_base.v2",
+  "version": "1.7.0-rc.1",
+  "description": "剪辑、叙事、镜头、光色、字幕与声音。按本次素材和音乐选择，逐项检查适用条件与禁忌。",
+  "maintenance_policy": {
+    "auto_overwrite_active_skill_forbidden": true,
+    "new_lessons_must_stage_as_candidate_first": true
+  },
+  "techniques": [
+    {
+      "id": "in_shot_action_contact_sync",
+      "category": "pacing_and_action",
+      "technique_name": "动作落拍",
+      "applicable_scenes": [
+        "action",
+        "chase",
+        "dance",
+        "impact",
+        "emotional_gesture",
+        "climax",
+        "chorus"
+      ],
+      "music_types_and_moods": [
+        "rock",
+        "pop",
+        "electronic",
+        "orchestral",
+        "energetic",
+        "dramatic",
+        "uplifting",
+        "rhythmic"
+      ],
+      "camera_language": [
+        "medium_shot",
+        "action_tracking",
+        "hold_through_impact",
+        "body_weight_followthrough"
+      ],
+      "motion_direction_and_action_phases": {
+        "motion_directions": [
+          "forward",
+          "downward_landing",
+          "arc_swing",
+          "recoil"
+        ],
+        "action_phases": [
+          "anticipation",
+          "contact",
+          "reaction",
+          "exit"
+        ],
+        "guidance": "Enter the shot slightly before the beat on anticipation, land the physical contact/turn/glance frame on the musical accent, and audition the reaction duration. Honor explicit drum hard cuts."
+      },
+      "subtitle_typography_and_motion": {
+        "style": "Keep lyrics off the limbs/impact trajectory; settle text on phrase anchors rather than jittering on every drum hit.",
+        "motion": "minimal_anchor_settle"
+      },
+      "transitions_and_sound_design": {
+        "transitions": [
+          "hard_cut",
+          "whip_pan",
+          "motion_match"
+        ],
+        "sound": "Optional clean impact SFX or brief pre-accent silence; avoid masking the music transient."
+      },
+      "conditions_counterexamples_and_taboos": {
+        "automation_suitability": "assisted",
+        "applicable_conditions": "Use when source footage has a genuine readable physical impulse (footstep, sword contact, door close, head turn).",
+        "counterexamples": "Cutting right on every detected onset mid-swing strips anticipation and makes accurate beat cuts feel weak and choppy.",
+        "taboos": [
+          "do_not_infer_a_cut_from_every_onset_respect_explicit_drum_cuts",
+          "never_crop_off_anticipation_or_reaction_tail"
+        ]
+      },
+      "style_tags": [
+        "预备",
+        "接触",
+        "反应",
+        "发力",
+        "击打",
+        "冲刺",
+        "扣球",
+        "卡点",
+        "鼓击",
+        "硬切",
+        "重拍",
+        "动作",
+        "卡拍",
+        "打击感",
+        "节奏",
+        "强拍",
+        "击球",
+        "落地"
+      ]
+    },
+    {
+      "id": "pre_chorus_breath_and_contrast",
+      "category": "pacing_and_action",
+      "technique_name": "副歌前的蓄力与动静反差",
+      "applicable_scenes": [
+        "pre_chorus",
+        "bridge",
+        "climax_entry",
+        "emotional_turn",
+        "opening_setup"
+      ],
+      "music_types_and_moods": [
+        "ballad",
+        "pop",
+        "rock",
+        "cinematic",
+        "nostalgic",
+        "melancholic",
+        "cathartic",
+        "bittersweet"
+      ],
+      "camera_language": [
+        "wide_establishing",
+        "sky_reflection_hold",
+        "still_close_up",
+        "slow_dolly"
+      ],
+      "motion_direction_and_action_phases": {
+        "motion_directions": [
+          "still",
+          "slow_drift",
+          "gentle_zoom_out"
+        ],
+        "action_phases": [
+          "anticipation",
+          "reaction"
+        ],
+        "guidance": "Intentionally lengthen ASL and quiet visual motion for 1-2 bars right before the drop so the chorus cut hits harder by contrast."
+      },
+      "subtitle_typography_and_motion": {
+        "style": "Clean minimal single-line or momentary absence of decorative text during the breath.",
+        "motion": "still_hold_fade"
+      },
+      "transitions_and_sound_design": {
+        "transitions": [
+          "hard_cut",
+          "luma_dissolve"
+        ],
+        "sound": "Respect natural vocal breath or musical drop-out; never fill deliberate musical silence with synthetic risers or SFX clutter."
+      },
+      "conditions_counterexamples_and_taboos": {
+        "automation_suitability": "director_led",
+        "applicable_conditions": "Use before major chorus lifts, narrative turning points, or vocal solo drops.",
+        "counterexamples": "Maintaining uniform 0.7s rapid cuts from start to finish erases macro dynamic contrast and induces viewer fatigue.",
+        "taboos": [
+          "never_auto_densify_protected_breath_slots",
+          "never_override_deliberate_silence_with_flashy_transitions"
+        ]
+      },
+      "style_tags": [
+        "蓄力",
+        "起伏",
+        "爆发",
+        "高潮前",
+        "预副歌",
+        "留白",
+        "呼吸",
+        "静下来",
+        "停顿",
+        "铺垫",
+        "突然爆发",
+        "前奏",
+        "喘息",
+        "蓄势"
+      ]
+    },
+    {
+      "id": "same_song_editorial_divergence",
+      "category": "narrative_and_camera",
+      "technique_name": "同曲多案与局部对齐",
+      "applicable_scenes": [
+        "full_mad_planning",
+        "three_proposal_comparison",
+        "tv_size_vs_full_edit",
+        "character_vs_action_choice"
+      ],
+      "music_types_and_moods": [
+        "pop",
+        "jrock",
+        "ballad",
+        "anime_op",
+        "energetic",
+        "nostalgic",
+        "dramatic"
+      ],
+      "camera_language": [
+        "character_eye_closeup",
+        "silhouette_wide",
+        "dynamic_action_burst",
+        "worldbuilding_establish"
+      ],
+      "motion_direction_and_action_phases": {
+        "motion_directions": [
+          "variable_by_intent",
+          "still_vs_high_speed"
+        ],
+        "action_phases": [
+          "anticipation",
+          "contact",
+          "reaction"
+        ],
+        "guidance": "Choose narrative/lyrical restraint vs high-energy kinetic release from the director's theme, not from BPM alone; align edited song versions via sliding-window local splice matching."
+      },
+      "subtitle_typography_and_motion": {
+        "style": "Match subtitle presence to edit intent: clean textless storytelling vs letterboxed bilingual vs kinetic lyric highlight.",
+        "motion": "intent_driven"
+      },
+      "transitions_and_sound_design": {
+        "transitions": [
+          "hard_cut",
+          "match_cut"
+        ],
+        "sound": "Use sliding-window audio alignment when comparing TV-size and full versions; reject forced single global offset."
+      },
+      "conditions_counterexamples_and_taboos": {
+        "automation_suitability": "director_led",
+        "applicable_conditions": "Always apply during initial Director Plan and A/B/C proposal divergence.",
+        "counterexamples": "Assuming a single global offset aligns TV-size and full song versions, or applying one rigid BPM-to-cut formula to every song.",
+        "taboos": [
+          "never_force_global_offset_across_spliced_arrangements",
+          "never_blindly_apply_single_template"
+        ]
+      },
+      "style_tags": [
+        "同曲比较",
+        "同歌",
+        "对齐",
+        "三案",
+        "预告版",
+        "完整版",
+        "试剪",
+        "同曲",
+        "一首歌",
+        "多方案",
+        "三种剪法",
+        "对照"
+      ]
+    },
+    {
+      "id": "motif_return_with_state_delta",
+      "category": "narrative_and_camera",
+      "technique_name": "让反复出现的意象发生变化",
+      "applicable_scenes": [
+        "narrative",
+        "character_arc",
+        "memory",
+        "ending",
+        "stream_of_consciousness",
+        "farewell",
+        "nostalgia"
+      ],
+      "music_types_and_moods": [
+        "lyrical",
+        "ballad",
+        "electronic_emotional",
+        "nostalgic",
+        "melancholic",
+        "bittersweet",
+        "summer",
+        "youth"
+      ],
+      "camera_language": [
+        "matched_framing_callback",
+        "prop_closeup",
+        "lighting_polarity_shift",
+        "posture_change"
+      ],
+      "motion_direction_and_action_phases": {
+        "motion_directions": [
+          "still",
+          "subtle_camera_push",
+          "slow_pullback"
+        ],
+        "action_phases": [
+          "reaction",
+          "exit"
+        ],
+        "guidance": "Establish a distinct prop, gesture, or framing in Act 1, then bring it back in Act 3/Outro with an unmistakable shift in lighting, posture, relationship, or sound."
+      },
+      "subtitle_typography_and_motion": {
+        "style": "Keep callback frames uncluttered so the viewer immediately recognizes the visual echo and what changed.",
+        "motion": "restrained_fade"
+      },
+      "transitions_and_sound_design": {
+        "transitions": [
+          "hard_cut",
+          "luma_dissolve"
+        ],
+        "sound": "Pair visual callback with lyrical refrain or sparser instrumentation to deepen emotional resonance."
+      },
+      "conditions_counterexamples_and_taboos": {
+        "automation_suitability": "assisted",
+        "applicable_conditions": "Essential for narrative, farewell, memory, and light stream-of-consciousness MADs.",
+        "counterexamples": "Re-pasting an identical recycled clip with no change in context, lighting, action, or music feels like filler instead of callback.",
+        "taboos": [
+          "review_repetition_against_intent",
+          "never_clutter_callback_with_heavy_fx"
+        ]
+      },
+      "style_tags": [
+        "意象",
+        "回环",
+        "呼应",
+        "物件",
+        "故地重游",
+        "首尾呼应",
+        "物哀",
+        "似曾相识",
+        "重复意象",
+        "意象回环",
+        "物件回环"
+      ]
+    },
+    {
+      "id": "delayed_revelation_and_restraint",
+      "category": "narrative_and_camera",
+      "technique_name": "延后揭示关键信息",
+      "applicable_scenes": [
+        "narrative",
+        "plot_twist",
+        "memory",
+        "farewell",
+        "bridge",
+        "ending"
+      ],
+      "music_types_and_moods": [
+        "cinematic",
+        "melancholic",
+        "bittersweet",
+        "electronic_emotional",
+        "ballad",
+        "dramatic"
+      ],
+      "camera_language": [
+        "foreground_framing_memory",
+        "pov_monitor_reveal",
+        "wide_isolation",
+        "delayed_reverse_shot"
+      ],
+      "motion_direction_and_action_phases": {
+        "motion_directions": [
+          "slow_reveal",
+          "still_hold"
+        ],
+        "action_phases": [
+          "anticipation",
+          "reaction"
+        ],
+        "guidance": "Hold back the heaviest spoiler or emotional explanation until the bridge or final third; foreshadow with quiet sensory clues first."
+      },
+      "subtitle_typography_and_motion": {
+        "style": "Minimal clean functional text only when lyrics carry the reveal; avoid over-explaining with heavy captions.",
+        "motion": "quiet_fade"
+      },
+      "transitions_and_sound_design": {
+        "transitions": [
+          "hard_cut",
+          "luma_dissolve"
+        ],
+        "sound": "Let emotional peak breathe; avoid premature climax music or loud whooshes before the reveal."
+      },
+      "conditions_counterexamples_and_taboos": {
+        "automation_suitability": "director_led",
+        "applicable_conditions": "Use for story-driven or memory-driven anime films where premature spoiler montage ruins the arc.",
+        "counterexamples": "Front-loading every climactic crying/explosion shot into the first 15 seconds leaves nowhere for Act 3 to climb.",
+        "taboos": [
+          "never_dump_climax_spoilers_in_intro_automatically",
+          "never_let_algorithm_write_plot_twists"
+        ]
+      },
+      "style_tags": [
+        "悬念",
+        "伏笔",
+        "剧透",
+        "反转",
+        "克制",
+        "揭示",
+        "开头钩子",
+        "埋伏笔",
+        "叙事",
+        "信息延迟"
+      ]
+    },
+    {
+      "id": "color_temperature_lighting_arc",
+      "category": "transitions_and_lighting",
+      "technique_name": "冷暖与明暗推进情绪",
+      "applicable_scenes": [
+        "narrative",
+        "atmospheric",
+        "stream_of_consciousness",
+        "summer",
+        "dawn_release",
+        "climax"
+      ],
+      "music_types_and_moods": [
+        "cinematic",
+        "orchestral",
+        "ambient",
+        "lyrical",
+        "nostalgic",
+        "uplifting",
+        "summer",
+        "melancholic"
+      ],
+      "camera_language": [
+        "cold_blue_shadow_wide",
+        "single_warm_light_beacon",
+        "backlit_sunrise_horizon",
+        "natural_source_color_contrast"
+      ],
+      "motion_direction_and_action_phases": {
+        "motion_directions": [
+          "slow_pan",
+          "tilt_up_to_light",
+          "still"
+        ],
+        "action_phases": [
+          "anticipation",
+          "reaction"
+        ],
+        "guidance": "Sequence shots by genuine source color temperature (cold shadow -> warm spark turning point -> bright sunlit release) instead of pasting artificial glow overlays."
+      },
+      "subtitle_typography_and_motion": {
+        "style": "Re-check glyph contrast whenever transitioning from cold dark scenes into bright backlit dawn shots.",
+        "motion": "stable_no_flash"
+      },
+      "transitions_and_sound_design": {
+        "transitions": [
+          "hard_cut",
+          "luma_dissolve"
+        ],
+        "sound": "Pair lighting breakthroughs with harmonic lift or ambient wind/natural room tone where available."
+      },
+      "conditions_counterexamples_and_taboos": {
+        "automation_suitability": "assisted",
+        "applicable_conditions": "Works across all anime films with distinct time-of-day or weather palettes.",
+        "counterexamples": "Slapping uniform bloom/glow filters over dark scenes washes out anime ink lines and hides true lighting progression.",
+        "taboos": [
+          "extra_atmosphere_glow_must_stay_default_off",
+          "never_clip_bright_sunrise_faces_without_explicit_hdr_check"
+        ]
+      },
+      "style_tags": [
+        "光色",
+        "冷暖",
+        "逆光",
+        "晨光",
+        "色温",
+        "明暗",
+        "骤晴",
+        "暖光",
+        "光影",
+        "色调",
+        "光线",
+        "暖色",
+        "冷色",
+        "日出"
+      ]
+    },
+    {
+      "id": "gaze_and_direction_continuity",
+      "category": "narrative_and_camera",
+      "technique_name": "跨镜衔接视线和运动方向",
+      "applicable_scenes": [
+        "dialogue_free_narrative",
+        "running",
+        "action",
+        "emotional_exchange",
+        "chorus"
+      ],
+      "music_types_and_moods": [
+        "pop",
+        "rock",
+        "ballad",
+        "cinematic",
+        "energetic",
+        "lyrical"
+      ],
+      "camera_language": [
+        "eyeline_match",
+        "screen_direction_match",
+        "focal_point_carry",
+        "exit_to_entry_flow"
+      ],
+      "motion_direction_and_action_phases": {
+        "motion_directions": [
+          "left_to_right",
+          "right_to_left",
+          "push_in",
+          "pull_out"
+        ],
+        "action_phases": [
+          "anticipation",
+          "contact",
+          "exit"
+        ],
+        "guidance": "Check silently that the viewer's eye lands near the incoming subject's focal point within 1-2 frames of every cut; keep motion vectors coherent unless intending shock contrast."
+      },
+      "subtitle_typography_and_motion": {
+        "style": "Never park subtitles across the eyeline bridge between two cut subjects.",
+        "motion": "quiet_peripheral_anchor"
+      },
+      "transitions_and_sound_design": {
+        "transitions": [
+          "hard_cut",
+          "whip_pan",
+          "scale_flow"
+        ],
+        "sound": "Use clean cuts first; add directional motion transitions only when outgoing and incoming movement actually align."
+      },
+      "conditions_counterexamples_and_taboos": {
+        "automation_suitability": "assisted",
+        "applicable_conditions": "Required baseline for every MAD cut list; always verify muted before judging speed or effects.",
+        "counterexamples": "Chaining repeated whip-pans between opposite-facing static shots creates motion sickness and gimmick fatigue.",
+        "taboos": [
+          "review_repetitions_preserve_intentional_patterns",
+          "never_skip_muted_gaze_check"
+        ]
+      },
+      "style_tags": [
+        "视线",
+        "视线衔接",
+        "视线落点",
+        "方向",
+        "动势",
+        "跑动",
+        "追逐",
+        "视线接力",
+        "动作衔接",
+        "镜头衔接",
+        "流畅转场"
+      ]
+    },
+    {
+      "id": "no_box_crisp_outline_functional_subtitles",
+      "category": "subtitle_and_typography",
+      "technique_name": "功能字幕的轮廓与阅读位置",
+      "applicable_scenes": [
+        "bright_grass_or_sky",
+        "narrative",
+        "chorus",
+        "bilingual",
+        "ending",
+        "emotional_climax"
+      ],
+      "music_types_and_moods": [
+        "ballad",
+        "pop",
+        "rock",
+        "electronic_emotional",
+        "lyrical",
+        "nostalgic",
+        "uplifting"
+      ],
+      "camera_language": [
+        "full_frame_unobstructed",
+        "bright_daylight_wide",
+        "emotional_closeup"
+      ],
+      "motion_direction_and_action_phases": {
+        "motion_directions": [
+          "any"
+        ],
+        "action_phases": [
+          "reaction",
+          "exit"
+        ],
+        "guidance": "Keep subtitles in a predictable outer reading channel using clean glyph-hugging dark outline + subtle shadow with zero dark oval/box blobs; verify both native and 360w mobile legibility."
+      },
+      "subtitle_typography_and_motion": {
+        "style": "white_fill_crisp_dark_outline_zero_dark_box",
+        "motion": "intra_cue_position_and_color_locked"
+      },
+      "transitions_and_sound_design": {
+        "transitions": [
+          "hard_cut",
+          "luma_dissolve"
+        ],
+        "sound": "Sync cue onset cleanly to vocal phrasing with adequate reading duration."
+      },
+      "conditions_counterexamples_and_taboos": {
+        "automation_suitability": "assisted",
+        "applicable_conditions": "Default safe baseline for all functional reading subtitles and bilingual lyric translations.",
+        "counterexamples": "浅色细字跨过受光墙面、反光衣物或逆光枝叶时，局部笔画可能消失。逐帧核对最亮区域和细描边。",
+        "taboos": [
+          "never_add_muddy_dark_oval_scrim_over_faces",
+          "never_rely_only_on_global_p90_luminance",
+          "never_flash_subtitle_color_frame_by_frame"
+        ]
+      },
+      "style_tags": [
+        "吞字",
+        "亮底",
+        "白字",
+        "描边",
+        "手机",
+        "可读性",
+        "译文",
+        "清晰",
+        "细线",
+        "细笔画",
+        "正文字幕",
+        "可读",
+        "双语字幕",
+        "功能字幕"
+      ]
+    },
+    {
+      "id": "stable_side_rail_tategaki_with_bright_guard",
+      "category": "subtitle_and_typography",
+      "technique_name": "外侧竖排与整句避让",
+      "applicable_scenes": [
+        "lyrical",
+        "japanese_pv",
+        "melancholic",
+        "stream_of_consciousness",
+        "night_or_dark_side_margin"
+      ],
+      "music_types_and_moods": [
+        "jpop",
+        "ballad",
+        "acoustic",
+        "indie",
+        "melancholic",
+        "nostalgic",
+        "summer",
+        "poetic"
+      ],
+      "camera_language": [
+        "asymmetric_negative_space",
+        "center_72pct_clear",
+        "dark_side_column"
+      ],
+      "motion_direction_and_action_phases": {
+        "motion_directions": [
+          "still",
+          "slow_pan"
+        ],
+        "action_phases": [
+          "anticipation",
+          "reaction"
+        ],
+        "guidance": "Place vertical Japanese text on a consistent outer dark rail keeping center 72% clear, sample ALL frames spanning the cue across cuts, and offer 3 cue-locked candidates (keep / opposite rail / reinforced stroke) whenever a bright wing, sky, or wall enters."
+      },
+      "subtitle_typography_and_motion": {
+        "style": "right_or_left_tategaki_serif_with_stroke_weight_check",
+        "motion": "cue_locked_zero_jitter"
+      },
+      "transitions_and_sound_design": {
+        "transitions": [
+          "hard_cut",
+          "luma_dissolve"
+        ],
+        "sound": "Let lyric entrance follow vocal phrasing gently."
+      },
+      "conditions_counterexamples_and_taboos": {
+        "automation_suitability": "assisted",
+        "applicable_conditions": "Use for Japanese vocal tracks with consistent side negative space and verified >= 1.2px stroke survival at 360w.",
+        "counterexamples": "侧边亮斑、衣物与浅色边缘会扫过字芯。整句换到稳定一侧，避免逐帧改色或跳列。",
+        "taboos": [
+          "never_jump_subtitle_rails_mid_cue",
+          "never_place_thin_white_serif_unchecked_over_bright_edge"
+        ]
+      },
+      "style_tags": [
+        "竖排歌词",
+        "侧栏",
+        "日系竖排",
+        "亮斑",
+        "换位",
+        "竖排",
+        "竖排字幕",
+        "竖排文字",
+        "整句避让",
+        "文字避让",
+        "排版避让",
+        "字幕避让",
+        "日系排版"
+      ]
+    },
+    {
+      "id": "section_polarity_and_letterbox_isolation",
+      "category": "subtitle_and_typography",
+      "technique_name": "按段落切换字色与双语分区",
+      "applicable_scenes": [
+        "bilingual_lyrics",
+        "lyric_pv",
+        "cinema_widescreen",
+        "dense_dialogue_avoidance"
+      ],
+      "music_types_and_moods": [
+        "ballad",
+        "pop",
+        "indie",
+        "cinematic",
+        "lyrical",
+        "dramatic"
+      ],
+      "camera_language": [
+        "split_panel_layout",
+        "widescreen_letterbox",
+        "clean_dedicated_reading_band"
+      ],
+      "motion_direction_and_action_phases": {
+        "motion_directions": [
+          "any"
+        ],
+        "action_phases": [
+          "any"
+        ],
+        "guidance": "在乐段或换镜边界统一切换字色。构图允许且已有合适遮幅时才把双语分区，先核对人物和画面比例。"
+      },
+      "subtitle_typography_and_motion": {
+        "style": "dedicated_band_zero_face_occlusion",
+        "motion": "section_level_change_only"
+      },
+      "transitions_and_sound_design": {
+        "transitions": [
+          "hard_cut",
+          "section_polarity_flip"
+        ],
+        "sound": "Align layout polarity shifts strictly to section downbeats."
+      },
+      "conditions_counterexamples_and_taboos": {
+        "automation_suitability": "director_led",
+        "applicable_conditions": "Use when bilingual clarity is top priority and the client/director approves cinema letterbox or lyric-PV split layout.",
+        "counterexamples": "Forcing 40/60 black split panels onto a story-driven anime MAD swallows half the artwork.",
+        "taboos": [
+          "never_force_letterbox_bars_without_artistic_choice",
+          "never_flip_layout_mid_phrase"
+        ]
+      },
+      "style_tags": [
+        "双语",
+        "字色",
+        "极性",
+        "遮幅",
+        "双语歌词",
+        "创意排版",
+        "字幕排版",
+        "双语字幕",
+        "字幕换色",
+        "暗边",
+        "黑边",
+        "动态歌词"
+      ]
+    },
+    {
+      "id": "artistic_foreground_text_occlusion",
+      "category": "subtitle_and_typography",
+      "technique_name": "用前景遮挡装饰性标题",
+      "applicable_scenes": [
+        "custom_title_card",
+        "kinetic_mv_hook",
+        "stylized_pop_chorus"
+      ],
+      "music_types_and_moods": [
+        "hyperpop",
+        "electronic",
+        "fast_pop",
+        "stylized",
+        "playful"
+      ],
+      "camera_language": [
+        "3d_camera_track",
+        "clean_silhouette_separation",
+        "circular_wrap_typography"
+      ],
+      "motion_direction_and_action_phases": {
+        "motion_directions": [
+          "kinetic_camera_spin",
+          "character_walk_past"
+        ],
+        "action_phases": [
+          "contact",
+          "exit"
+        ],
+        "guidance": "Treat occluded typography strictly as intentional non-functional graphic art built with clean depth/roto layers, never as ordinary reading subtitles."
+      },
+      "subtitle_typography_and_motion": {
+        "style": "bold_display_art_typography_behind_foreground",
+        "motion": "3d_tracked_or_circular_wrap"
+      },
+      "transitions_and_sound_design": {
+        "transitions": [
+          "match_cut",
+          "kinetic_wipe"
+        ],
+        "sound": "Locked to bold vocal hooks or musical drops."
+      },
+      "may_reduce_functional_legibility": true,
+      "conditions_counterexamples_and_taboos": {
+        "automation_suitability": "do_not_automate",
+        "applicable_conditions": "Only when explicitly commissioned as custom non-functional title graphics with clean manual/3D alpha mattes.",
+        "counterexamples": "Running heuristic foreground occlusion on normal reading subtitles chews ragged holes in lyrics and destroys comprehension.",
+        "taboos": [
+          "never_auto_occlude_functional_reading_subtitles",
+          "never_use_unstable_heuristic_mattes_on_faces"
+        ]
+      },
+      "style_tags": [
+        "艺术字",
+        "遮字",
+        "前景遮挡",
+        "巨字",
+        "立体标题",
+        "创意字幕",
+        "动态歌词",
+        "动效字",
+        "大字",
+        "遮挡"
+      ]
+    },
+    {
+      "id": "multi_source_roto_compositing",
+      "category": "transitions_and_lighting",
+      "technique_name": "多层画面合成与遮罩复核",
+      "applicable_scenes": [
+        "crossover_amv",
+        "experimental_mashup"
+      ],
+      "music_types_and_moods": [
+        "electronic",
+        "breakbeat",
+        "fast_mashup"
+      ],
+      "camera_language": [
+        "multi_layer_parallax",
+        "masked_crossover_composite"
+      ],
+      "motion_direction_and_action_phases": {
+        "motion_directions": [
+          "multi_layer_complex"
+        ],
+        "action_phases": [
+          "contact"
+        ],
+        "guidance": "按遮挡顺序拆层，逐帧复核发丝、手部、运动模糊和背景污染。对照深浅两底，边缘闪烁时先修遮罩或换镜。"
+      },
+      "subtitle_typography_and_motion": {
+        "style": "Usually textless or bespoke hand-composited graphics.",
+        "motion": "manual_keyframed"
+      },
+      "transitions_and_sound_design": {
+        "transitions": [
+          "manual_roto_wipe",
+          "custom_light_composite"
+        ],
+        "sound": "Tight electronic micro-cuts."
+      },
+      "conditions_counterexamples_and_taboos": {
+        "automation_suitability": "do_not_automate",
+        "applicable_conditions": "Manual VFX/After Effects workflow only; never claim automated scripts can replicate it.",
+        "counterexamples": "Attempting automatic foreground segmentation mashups produces flickering halos and broken edges.",
+        "taboos": [
+          "never_claim_auto_engine_replicates_manual_roto",
+          "never_present_inferred_layer_recipes_as_observed_fact"
+        ]
+      },
+      "style_tags": [
+        "抠图",
+        "遮罩",
+        "边缘",
+        "合成",
+        "多层",
+        "残边",
+        "多作品",
+        "同框",
+        "蒙版",
+        "发丝",
+        "分层"
+      ]
+    },
+    {
+      "id": "original_drawing_cadence_speed_ramp",
+      "category": "pacing_and_action",
+      "technique_name": "按原画拍律变速并保留单帧重音",
+      "applicable_scenes": [
+        "action_acceleration",
+        "emotional_slowdown",
+        "chorus_entry",
+        "running"
+      ],
+      "music_types_and_moods": [
+        "rock",
+        "electronic",
+        "pop",
+        "energetic",
+        "dramatic"
+      ],
+      "camera_language": [
+        "tracking_run",
+        "camera_push_in",
+        "high_motion_action"
+      ],
+      "motion_direction_and_action_phases": {
+        "motion_directions": [
+          "forward",
+          "pan",
+          "zoom"
+        ],
+        "action_phases": [
+          "anticipation",
+          "contact"
+        ],
+        "guidance": "Preserve 100% real source drawings (AI frame interpolation OFF), protect 1-frame accents, recover skipped drawings across on-2s/on-3s holds, and avoid speeding low-drawing static clips."
+      },
+      "subtitle_typography_and_motion": {
+        "style": "Anchor lyrics to timeline time, not warped clip speed.",
+        "motion": "steady_timeline_sync"
+      },
+      "transitions_and_sound_design": {
+        "transitions": [
+          "hard_cut",
+          "scale_flow",
+          "whip_pan"
+        ],
+        "sound": "Let musical phrasing carry perceived acceleration rather than abusing speed spikes."
+      },
+      "conditions_counterexamples_and_taboos": {
+        "automation_suitability": "assisted",
+        "applicable_conditions": "Use moderate ramps only on shots with genuine continuous drawing density; always inspect cadence at real playback speed.",
+        "counterexamples": "Over-accelerating a 2-second running shot or smearing frames destroys 24fps anime timing feel.",
+        "taboos": [
+          "ai_frame_interpolation_must_stay_default_off",
+          "never_blend_frames_on_fast_ramps",
+          "never_ramp_ultra_sparse_holds"
+        ]
+      },
+      "style_tags": [
+        "变速",
+        "一拍二",
+        "一拍三",
+        "抽帧",
+        "原画",
+        "慢放",
+        "加速",
+        "速度曲线",
+        "丝滑",
+        "拍律",
+        "速度感",
+        "速度坡道",
+        "复帧",
+        "顿挫"
+      ]
+    },
+    {
+      "id": "layered_sound_and_jl_bridge",
+      "category": "sound_design",
+      "technique_name": "分轨混音、声音先入与延留",
+      "applicable_scenes": [
+        "scene_transition",
+        "emotional_dialogue_highlight",
+        "impact_accent",
+        "opening",
+        "ending"
+      ],
+      "music_types_and_moods": [
+        "cinematic",
+        "ballad",
+        "rock",
+        "dramatic",
+        "nostalgic",
+        "atmospheric"
+      ],
+      "camera_language": [
+        "cross_scene_bridge",
+        "offscreen_reaction",
+        "dialogue_to_wide_release"
+      ],
+      "motion_direction_and_action_phases": {
+        "motion_directions": [
+          "any"
+        ],
+        "action_phases": [
+          "anticipation",
+          "contact",
+          "reaction"
+        ],
+        "guidance": "Keep music, dialogue, ambience, foley, and ducking on independent tracks; allow J/L-cut bridges only when verified source handles exist; audit stereo, mono fold-down, and 300Hz-4kHz phone band."
+      },
+      "subtitle_typography_and_motion": {
+        "style": "If source dialogue is retained, separate dialogue lines clearly from song lyric channels.",
+        "motion": "clean_channel_separation"
+      },
+      "transitions_and_sound_design": {
+        "transitions": [
+          "j_cut_audio_lead",
+          "l_cut_audio_linger",
+          "hard_cut"
+        ],
+        "sound": "Compare every added sound layer by muting it back out; bridge <0.35s gaps between adjacent ducking windows to avoid pumping."
+      },
+      "requires_clean_source_audio": true,
+      "conditions_counterexamples_and_taboos": {
+        "automation_suitability": "assisted",
+        "applicable_conditions": "Use only when clean source stems or permitted film audio handles exist; otherwise output suggestion positions only.",
+        "counterexamples": "Subtracting differently mastered M+E from full mix yields dirty residual; consecutive sub-0.35s duck dips cause distracting pumping; heavy SFX drowns vocal melody.",
+        "taboos": [
+          "never_fabricate_missing_audio_handles",
+          "never_assume_master_minus_me_is_clean_dialogue",
+          "never_invert_sfx_above_lead_music_unintentionally"
+        ]
+      },
+      "style_tags": [
+        "对白",
+        "混音",
+        "抽吸",
+        "原声",
+        "声音先入",
+        "声音延留",
+        "脚步声",
+        "环境声",
+        "音效",
+        "音桥",
+        "台词",
+        "混响",
+        "对话",
+        "原片声音"
+      ]
+    },
+    {
+      "id": "question_or_answer_open",
+      "category": "narrative_and_camera",
+      "technique_name": "用未完成的动作提问，或先给结果",
+      "applicable_scenes": [
+        "开场",
+        "告别",
+        "opening",
+        "reunion"
+      ],
+      "music_types_and_moods": [
+        "冷开场",
+        "dialogue_intro"
+      ],
+      "camera_language": [
+        "手部",
+        "反打",
+        "wide_isolation",
+        "局部特写",
+        "双人关系"
+      ],
+      "motion_direction_and_action_phases": {
+        "motion_directions": [
+          "松开",
+          "交握",
+          "走远"
+        ],
+        "action_phases": [
+          "setup",
+          "change",
+          "consequence"
+        ],
+        "guidance": "先选全片要解答的问题。保密版先给提问与空景，人物稍后入画。已知结局版先给完整交握，再倒回两人曾经的距离。"
+      },
+      "subtitle_typography_and_motion": {
+        "style": "对白行结束后再出主标题。伸手、交握时把字让开。",
+        "motion": "hold_or_cut"
+      },
+      "transitions_and_sound_design": {
+        "transitions": [
+          "hard_cut"
+        ],
+        "sound": "前奏上试一段能听清的问句，或只留动作声。听首唱换气后决定退出点。另留纯音乐版。"
+      },
+      "conditions_counterexamples_and_taboos": {
+        "automation_suitability": "director_led",
+        "applicable_conditions": "有可辨关系变化，且用户已明确剧透边界。",
+        "counterexamples": "提前交代结局可能破坏悬念。对白若盖住首唱，改用无声动作。",
+        "taboos": [
+          "不擅自启用对白",
+          "不把结局特写当默认钩子"
+        ]
+      },
+      "style_tags": [
+        "冷开场",
+        "离别",
+        "重逢",
+        "伸手",
+        "接住",
+        "结局前置",
+        "悬念开场",
+        "开场",
+        "离开",
+        "开头",
+        "提问",
+        "告别",
+        "握手"
+      ]
+    },
+    {
+      "id": "title_shrink_vocal_release",
+      "category": "typography",
+      "technique_name": "片名定轴缩小，首唱交给人物",
+      "applicable_scenes": [
+        "片名",
+        "留白",
+        "片头",
+        "title_card"
+      ],
+      "music_types_and_moods": [
+        "前奏",
+        "vocal_entry"
+      ],
+      "camera_language": [
+        "中轴",
+        "负空间"
+      ],
+      "motion_direction_and_action_phases": {
+        "motion_directions": [
+          "缩小",
+          "定轴"
+        ],
+        "action_phases": [
+          "setup",
+          "change",
+          "consequence"
+        ],
+        "guidance": "字心不动，只缓慢收窄字面。最后一次可辨换气时停掉装饰，试在首唱附近换到具体动作。"
+      },
+      "subtitle_typography_and_motion": {
+        "style": "仅用短片名。锁定基线，按最终显示尺寸复核细笔画。",
+        "motion": "hold_or_cut"
+      },
+      "transitions_and_sound_design": {
+        "transitions": [
+          "hard_cut"
+        ],
+        "sound": "按版本分别找换气和辅音。画面相同也要核对音轨偏差。"
+      },
+      "conditions_counterexamples_and_taboos": {
+        "automation_suitability": "director_led",
+        "applicable_conditions": "有稳定前奏且观众已知作品。",
+        "counterexamples": "短视频开场若靠人物吸引观众，在片名之前先给一个未完成动作。长歌词缩放会削弱阅读。",
+        "taboos": [
+          "按当前前奏确定时长",
+          "不缩放长句正文"
+        ]
+      },
+      "style_tags": [
+        "片名",
+        "标题",
+        "缩小",
+        "首唱",
+        "人声进入",
+        "片头",
+        "主标题",
+        "唱起",
+        "第一声",
+        "主唱进来",
+        "进歌"
+      ]
+    },
+    {
+      "id": "one_phrase_two_routes",
+      "category": "pacing_and_action",
+      "technique_name": "同一句乐句对照动作与环境",
+      "applicable_scenes": [
+        "动静对照",
+        "预告",
+        "同曲",
+        "chorus"
+      ],
+      "music_types_and_moods": [
+        "副歌",
+        "hook",
+        "动静反差",
+        "乐句再现"
+      ],
+      "camera_language": [
+        "眼神",
+        "手部",
+        "环境"
+      ],
+      "motion_direction_and_action_phases": {
+        "motion_directions": [
+          "冲锋",
+          "转头",
+          "水面"
+        ],
+        "action_phases": [
+          "setup",
+          "change",
+          "consequence"
+        ],
+        "guidance": "锁定同一段歌和同一个收口。动作版追人物动作的因果，环境版用手、回头、风景拉开距离。先比较叙事，再比较卡点。"
+      },
+      "subtitle_typography_and_motion": {
+        "style": "测试版先用同一字号和相同字幕时序，避免排版影响选镜判断。",
+        "motion": "hold_or_cut"
+      },
+      "transitions_and_sound_design": {
+        "transitions": [
+          "hard_cut"
+        ],
+        "sound": "同一母带同电平。单独比较密度时还应锁住色彩、素材和动作相位。"
+      },
+      "conditions_counterexamples_and_taboos": {
+        "automation_suitability": "director_led",
+        "applicable_conditions": "副歌需要抓人，尚未决定走向冲撞还是回忆。",
+        "counterexamples": "切镜数无法说明情绪强弱。鼓击已锁时只调整景别和运动方向。",
+        "taboos": [
+          "不移动已锁鼓击",
+          "不把能量峰当成换镜数"
+        ]
+      },
+      "style_tags": [
+        "两个版本",
+        "动作版",
+        "环境版",
+        "动静对照",
+        "比赛冲刺",
+        "同一段副歌",
+        "动静切换",
+        "动静反差",
+        "两种剪法",
+        "不同剪法"
+      ]
+    },
+    {
+      "id": "memory_shutters",
+      "category": "pacing_and_action",
+      "technique_name": "用短暗隙分隔回忆，或连续靠近",
+      "applicable_scenes": [
+        "记忆",
+        "断续回忆",
+        "意识流",
+        "intimacy",
+        "回忆交错",
+        "碎片叙事"
+      ],
+      "music_types_and_moods": [
+        "回忆",
+        "副歌",
+        "memory"
+      ],
+      "camera_language": [
+        "双人",
+        "眼神",
+        "指尖"
+      ],
+      "motion_direction_and_action_phases": {
+        "motion_directions": [
+          "靠近",
+          "遮断",
+          "复现"
+        ],
+        "action_phases": [
+          "setup",
+          "change",
+          "consequence"
+        ],
+        "guidance": "连续版从双人构图靠近脸、嘴和眼。断续版每次恢复画面要多给一个关系线索。若观众错过关键接触就去掉暗隙。"
+      },
+      "subtitle_typography_and_motion": {
+        "style": "逐帧确认暗段里是否已有字。不要在黑帧间反复重启动画。",
+        "motion": "hold_or_cut"
+      },
+      "transitions_and_sound_design": {
+        "transitions": [
+          "hard_cut"
+        ],
+        "sound": "声线持续，切黑只改变画面。先试听不加音效版。"
+      },
+      "conditions_counterexamples_and_taboos": {
+        "automation_suitability": "director_led",
+        "applicable_conditions": "有可辨的视线和动作接力，或记忆确实断裂。",
+        "counterexamples": "一连串暗隙会打断阅读，也可能造成闪烁不适。优先比较保留连续动作的版本。",
+        "taboos": [
+          "不批量插黑",
+          "不把低均值自动解释为纯黑或静音"
+        ]
+      },
+      "style_tags": [
+        "碎片回忆",
+        "断断续续",
+        "暗隙",
+        "手指",
+        "回忆",
+        "亲密",
+        "回想",
+        "往事",
+        "记忆",
+        "碎片",
+        "蒙太奇",
+        "闪回"
+      ]
+    },
+    {
+      "id": "one_fixed_plane",
+      "category": "compositing_and_motion",
+      "technique_name": "让一个视觉主体在叠化中保持清晰",
+      "applicable_scenes": [
+        "意识流",
+        "反射",
+        "窗影",
+        "叠化",
+        "montage"
+      ],
+      "music_types_and_moods": [
+        "轮唱",
+        "多声部",
+        "overlapping_vocals"
+      ],
+      "camera_language": [
+        "车窗",
+        "固定构图",
+        "脸部"
+      ],
+      "motion_direction_and_action_phases": {
+        "motion_directions": [
+          "横移",
+          "静止",
+          "反射"
+        ],
+        "action_phases": [
+          "setup",
+          "change",
+          "consequence"
+        ],
+        "guidance": "先指定读哪张脸或哪条窗框，让它持续可辨。另层只在歌词语义换向时替换。在情绪落点前撤掉叠层再看表情。"
+      },
+      "subtitle_typography_and_motion": {
+        "style": "正文固定在干净的一侧，避免第二层高亮扫过字芯。",
+        "motion": "hold_or_cut"
+      },
+      "transitions_and_sound_design": {
+        "transitions": [
+          "luma_dissolve",
+          "hard_cut"
+        ],
+        "sound": "和声加密时可以保持空间，别为每个声部配一记切镜或音效。"
+      },
+      "conditions_counterexamples_and_taboos": {
+        "automation_suitability": "director_led",
+        "applicable_conditions": "希望把多个时间放进同一空间，且能说明两层关系。",
+        "counterexamples": "两层亮度接近且眼神被挡时，换成一张脸加环境或单层硬切。",
+        "taboos": [
+          "不把叠影解释成一个未经剪切的原生镜头",
+          "不对高光自动增亮"
+        ]
+      },
+      "style_tags": [
+        "车窗",
+        "窗外",
+        "叠影",
+        "倒影",
+        "反射",
+        "叠化",
+        "稳定主体",
+        "记忆交叠",
+        "意识流",
+        "玻璃",
+        "重叠",
+        "叠印",
+        "双重曝光"
+      ]
+    },
+    {
+      "id": "dropout_three_exits",
+      "category": "narrative_and_camera",
+      "technique_name": "强音撤走后选暗场、空景或物体余动",
+      "applicable_scenes": [
+        "终章",
+        "余韵",
+        "告别",
+        "撤鼓",
+        "ending"
+      ],
+      "music_types_and_moods": [
+        "dropout",
+        "outro",
+        "留白",
+        "尾奏",
+        "收束"
+      ],
+      "camera_language": [
+        "空景",
+        "远景",
+        "物件特写"
+      ],
+      "motion_direction_and_action_phases": {
+        "motion_directions": [
+          "脱手",
+          "滚远",
+          "停驻"
+        ],
+        "action_phases": [
+          "setup",
+          "change",
+          "consequence"
+        ],
+        "guidance": "出点先问谁接走视线。近黑让观众暂时失去对象，空景让世界继续，物体余动让动作完成。三个候选只选一个主动作。"
+      },
+      "subtitle_typography_and_motion": {
+        "style": "最后一句功能字幕读完才能撤掉。片尾题字避开第一次画面恢复。",
+        "motion": "hold_or_cut"
+      },
+      "transitions_and_sound_design": {
+        "transitions": [
+          "hard_cut",
+          "luma_dissolve"
+        ],
+        "sound": "让原音尾韵继续，听到尾部还有人声或和声时先不加拟音。"
+      },
+      "conditions_counterexamples_and_taboos": {
+        "automation_suitability": "director_led",
+        "applicable_conditions": "高潮后总体声压明显回落。以实际母带复核。",
+        "counterexamples": "如果只是底鼓退下而人声仍在讲关键句，保留表情。不能把每次抽鼓都切成黑场。",
+        "taboos": [
+          "不把每次撤鼓都做成黑场",
+          "不为制造结束感截掉混响"
+        ]
+      },
+      "style_tags": [
+        "撤鼓",
+        "鼓撤",
+        "余动",
+        "滚远",
+        "尾音",
+        "收束",
+        "混响",
+        "余韵",
+        "尾奏",
+        "空镜",
+        "空景",
+        "滑落",
+        "安静下来",
+        "减弱",
+        "渐弱"
+      ]
+    },
+    {
+      "id": "return_by_subtraction",
+      "category": "narrative_and_camera",
+      "technique_name": "重访同一空间，用缺席表现时间",
+      "applicable_scenes": [
+        "缺席",
+        "重逢",
+        "关系变化",
+        "物哀",
+        "farewell"
+      ],
+      "music_types_and_moods": [
+        "再现",
+        "reprise",
+        "尾奏"
+      ],
+      "camera_language": [
+        "同机位",
+        "座位",
+        "舞台",
+        "长椅"
+      ],
+      "motion_direction_and_action_phases": {
+        "motion_directions": [
+          "手伸出",
+          "人离开",
+          "物留下"
+        ],
+        "action_phases": [
+          "setup",
+          "change",
+          "consequence"
+        ],
+        "guidance": "初次先建立人与环境的固定关系。回返时保留地平线、桌沿或长椅方向，只改变回应者或留下的东西。切回看见这个变化的人。"
+      },
+      "subtitle_typography_and_motion": {
+        "style": "最先读到的应该是人或物的变化。含义明确时撤掉解释性标题，保留已要求的译文。",
+        "motion": "hold_or_cut"
+      },
+      "transitions_and_sound_design": {
+        "transitions": [
+          "hard_cut",
+          "luma_dissolve"
+        ],
+        "sound": "可以让相同画面配不同声音，第一次有拨弦，回返只剩尾音。"
+      },
+      "conditions_counterexamples_and_taboos": {
+        "automation_suitability": "director_led",
+        "applicable_conditions": "观众已认出地点或动作。",
+        "counterexamples": "地点未建立时，空镜容易被当成普通风景。没有明确的缺席关系就用动作变化。",
+        "taboos": [
+          "不机械复用同一构图",
+          "未建立空间时不靠空镜表达缺席"
+        ]
+      },
+      "style_tags": [
+        "同桌",
+        "空座位",
+        "缺席",
+        "重返",
+        "旧地",
+        "故地",
+        "同一个位置",
+        "相同机位",
+        "人去楼空",
+        "不在了",
+        "重回",
+        "空椅子",
+        "重访"
+      ]
+    },
+    {
+      "id": "attention_relay",
+      "category": "camera_and_staging",
+      "technique_name": "沿动作余势把视线交给环境",
+      "applicable_scenes": [
+        "意识流",
+        "留白",
+        "感官转场",
+        "呼吸",
+        "镜头语言"
+      ],
+      "music_types_and_moods": [
+        "间奏",
+        "叙事",
+        "ballad"
+      ],
+      "camera_language": [
+        "脚步",
+        "裙摆",
+        "乐谱",
+        "前景",
+        "焦点"
+      ],
+      "motion_direction_and_action_phases": {
+        "motion_directions": [
+          "掠过",
+          "停下",
+          "转焦"
+        ],
+        "action_phases": [
+          "setup",
+          "change",
+          "consequence"
+        ],
+        "guidance": "沿着刚完成的动作找仍在动的一小块。上一镜的边缘运动或人物朝向要能把眼睛带到下一镜。若原片已有前后景转换，先试不切。"
+      },
+      "subtitle_typography_and_motion": {
+        "style": "换焦时保持字幕锚点稳定，避免与焦点同时移动。",
+        "motion": "hold_or_cut"
+      },
+      "transitions_and_sound_design": {
+        "transitions": [
+          "hard_cut"
+        ],
+        "sound": "将最后一声脚步或琴音留到物件镜。若源声未经许可，只在纸剪上标位置。"
+      },
+      "conditions_counterexamples_and_taboos": {
+        "automation_suitability": "director_led",
+        "applicable_conditions": "镜头外的信息可由物的反应补全。",
+        "counterexamples": "与动作无关的花、海、列车即使好看也会切断因果。把过渡镜抽掉，若关系更清楚就删。",
+        "taboos": [
+          "不伪造原片转焦",
+          "不自行开启环境音"
+        ]
+      },
+      "style_tags": [
+        "脚步",
+        "前景",
+        "转焦",
+        "晃动",
+        "余势",
+        "焦点",
+        "视线转移",
+        "空镜头",
+        "焦点变化",
+        "环境转场",
+        "声音接力",
+        "视线接力",
+        "转移注意力"
+      ]
+    },
+    {
+      "id": "text_pause_return",
+      "category": "typography",
+      "technique_name": "短字卡停顿后切回人物反应",
+      "applicable_scenes": [
+        "竖排",
+        "字卡",
+        "反打",
+        "对白",
+        "意识流"
+      ],
+      "music_types_and_moods": [
+        "间奏",
+        "独白",
+        "vocal_pause"
+      ],
+      "camera_language": [
+        "居中",
+        "字距",
+        "侧栏"
+      ],
+      "motion_direction_and_action_phases": {
+        "motion_directions": [
+          "短停",
+          "回看"
+        ],
+        "action_phases": [
+          "setup",
+          "change",
+          "consequence"
+        ],
+        "guidance": "先确定这行字由谁说、谁接。短句可以独立成卡，下一镜让人物回应。阅读时间不足时改回稳定侧栏。过渡期间把同一语义只写一次。"
+      },
+      "subtitle_typography_and_motion": {
+        "style": "检查极性变化和实际手机尺寸，字卡可承接段落，不能代替连续功能字幕。",
+        "motion": "hold_or_cut"
+      },
+      "transitions_and_sound_design": {
+        "transitions": [
+          "hard_cut"
+        ],
+        "sound": "在发音、和声与换气之间挑一个主事件。留一版无字卡对照。"
+      },
+      "conditions_counterexamples_and_taboos": {
+        "automation_suitability": "director_led",
+        "applicable_conditions": "一句话能构成前后镜头的关系。",
+        "counterexamples": "短白卡在手机端可能只剩一次闪光。大段双语解释与快速反打叠在一起很难读清。",
+        "taboos": [
+          "不把叙事标题冒充逐字歌词",
+          "不自动删改用户要求的字幕"
+        ]
+      },
+      "style_tags": [
+        "字卡",
+        "短对白",
+        "反打",
+        "独白",
+        "反应镜",
+        "人物反应",
+        "短句",
+        "文字停顿",
+        "停一拍",
+        "问答",
+        "文字转场"
+      ]
+    }
+  ]
+}

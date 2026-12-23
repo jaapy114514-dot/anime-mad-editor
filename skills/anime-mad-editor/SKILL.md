@@ -1,25 +1,35 @@
 ---
 name: anime-mad-editor
-description: Plan, analyze, edit and review offline anime MAD or AMV projects. Use for 音乐卡点、分镜筛选、镜头语言、原片字幕、动态歌词、创意排版、三案试剪、局部返修、GPU 自检与时间线导出, or アニメMAD・歌詞演出. Support text-only planning without opening media.
+description: Plan, edit and review offline anime MAD or AMV projects. Use for 音乐卡点、鼓点硬切、分镜选镜、镜头语言、意识流、含蓄告别、动作混剪、创意排版、动态歌词、审片返修和工程交换, or アニメMAD・歌詞演出. Support text-only planning without opening media.
 ---
 
-# Anime MAD Editor 1.6.0
+# Anime MAD Editor 1.7.0-rc.1
 
-用委托人的语言工作。先读现有要求和已确认的选择，只补问会影响本次交付的缺口。客户要文字就交文字，不擅自打开文件或试剪。已授权完整制作时直接做到约定阶段。记录每一步的版本、禁用项和待改项，参考 [需求表](templates/client-brief.txt) 与 [审片记录](templates/review.md)。
+先确认本次委托范围。文字方案只用已提供信息，不打开媒体。保留用户明确指定的鼓点硬切、剧透边界、锁镜、声音与字幕选择。原工程格式保持兼容，新增渲染与诊断选项默认关闭。
 
-## 先明确素材与选择
+用委托人的语言工作。先读现有要求和已确认的选择，只补问会影响本次交付的缺口。客户要文字就交文字，不擅自打开文件或试剪。**用户已授权自行判断时直接执行至约定阶段，不反复打断追问。** 记录每一步的版本、禁用项和待改项，参考 [需求表](templates/client-brief.txt) 与 [审片记录](templates/review.md)。
 
-- 确认用途、时长、横竖比、帧率、交付规格、优先角色和情绪、可用片段、剧透或镜头禁区、想要或排斥的剪法。把具体项目的规则留在该项目。
-- 区分片源对白字幕与新增歌词 / 译文。先确认去掉、保留或只留几句。选轨与外挂不等于压制字幕。按 [字幕指南](references/subtitles.md) 用 `scripts/subtitles.py check` 查轨。经同意才以 `strip` 输出新的 MKV。硬字幕优先索取同版本无字源。保留字幕必须检查最终成片，自动渲染不会把原字幕轨烧入。
-- 默认使用获准的原画、原帧和音乐。禁用 AI 生图、补帧、生成式修复与自动增强。缺镜先改剪或索取素材。画质处理、光效和加入片源声音各自按明确选择执行。只授权封面不延伸到正片。见 [画质指南](references/quality.md)。
+- 默认使用获准的原画、原帧和音乐。**默认关闭 AI 生图、AI 补帧、画质增强与额外氛围光效**。缺镜先改剪或索取素材。画质处理、光效和加入片源声音各自按明确选择执行。只授权封面不延伸到正片。见 [画质指南](references/quality.md)。
 - 音乐分析、影片分析、可选本地模型、自动剪辑按已有授权分别执行。脚本的 approved 参数用于记录已获得的授权。不得自行下载权重、联网推理、索要云端密钥或上传素材。模型只用用户明确提供的本地文件，见 [视觉接口](references/vision.md)。
 
-## 按交付范围制作
+## 每次创作先读手法
 
-1. 按约定给单案或多案。需要对比时用 [提案模板](templates/proposal.txt)，在同一乐段比较叙事、动作与歌词排版。做 PV、卡点或文字设计时读 [乐句与画面](references/phrase_design.md) 的对应小节。每个关键乐句写清先看哪里、哪个动作或词承接重音、哪一段需要留住。
-2. 已许可分析时，按 [基础分析](references/analysis.md) 设置源区间、排除项、目标帧率和标签。音乐与镜头分别写入新目录。先听人声和停顿，再静音看视线与接触帧。短鼓可以由镜内动作、字落稳或静默承接。不要把起音直接当切点。
-3. 已许可试剪时，从同一段音乐开始，每案默认做 15 秒有声预览，或遵从指定长度。需要保住表情或落地过程时，新计划用 `--keep-ranges`，复核 `review_keep` 和实际选中的源动作。按 [引擎用法](references/editing_engine.md) 运行 `scripts/editor.py check-gpu` 和 `propose`。给出审片台、各方案差别和可定位的时间码。续作复用未改缓存，报告返修实际扩展的切点。
-4. 新计划默认保留单帧重音。复查 `review_motion` 标记的切点。按 [剪辑与混音](references/editing.md) 调整选镜、动势、停顿与原声。按 [歌词指南](references/kinetic_lyrics.md) 核准文本、语种、字体来源、对齐和留白。整句先定一个可预测的阅读位置，检查脸、手、字幕和译文。核查 `review_layout`、`review_alignment` 和漏采镜头。缺词不要编造。
-5. 按 [审片记录](templates/review.md) 静音看视线、原速听落点、缩小读字、去掉一处装饰再比。从原片复核交付，记录帧数、分辨率、声道、音峰、色域与映射、重复帧、字幕和片头尾。默认预览是 SDR。代理仅用于试剪。工程交换需回链并复核速度、合成和混音。保留原片、旧版和可回退的工程。
-6. 列出实际查阅的作品、作者、链接与借鉴点，区分抽帧、通看和只读资料。标明实际依赖、授权范围和未验证项。历史 [来源](references/sources.md) 不代表本次均已查阅。没有用外部资料就如实说明。未经另行授权不对外发送或发布。
+1. 制作、策划、审片或局部返修时，从本 Skill 根目录运行 `python scripts/director_craft.py read-craft`，逐条看完所有手法的做法、适用条件和失效情形。若输出截断或没有 Python，分段读完[手法库](references/craft_knowledge_base.json)。本次委托已读且内容未变可复用，单纯安装、查轨、转码或设备排查只读相关操作。
+2. 按当前乐句、表情、动作相位、运动方向、文字用途与声音权限选候选。用 `read-craft --ids 手法ID …` 展开有关条目的字幕、声音和禁忌。命中为空也要从完整手法中人工选择。没有合适方法时保留原剪。只做候选对照，不擅自加入对白、黑帧或效果。
+3. 在方案里写清要改变哪段、支持判断的可见或可听细节、备用剪法和撤回条件。先看实际素材，避免把标签命中当成素材事实。只登记已经阅读的文件。
 
+**明确剪法优先。** 用户指定根据鼓点硬切时，在需求中记录 constraints.drum_hard_cut，按指定范围选鼓击与切口并用 bind-drums 保护。按 [导演工作流](references/director_workflow.md) 操作。未获自主执行授权时只给方案。知识库加载声明必须与实际阅读相符。
+
+## 按任务阅读
+
+先按委托范围查[制作流程与交付检查](references/production.md)。局部任务只读对应小节和下列相关指南。完整 MAD 或完整方案须通读制作流程、[导演工作流](references/director_workflow.md)、上方手法库与表中五份核心文档及下方学习参考目录。运行 `check-kb --brief` 核对实读清单，缺项只出草案。剪前完成九项方案，剪后逐项做十一项自审。授权范围内局部返修，保留原版、对比依据和回滚快照。
+
+| 任务 | 核心文档 | 按需补读 |
+|---|---|---|
+| 选镜、节奏、动作与混音 | [剪辑与混音](references/editing.md)、[强拍与声音](references/impact_editing.md) | [基础分析](references/analysis.md)、[视觉接口](references/vision.md) |
+| 动态排版、字幕与手机检查 | [乐句与画面](references/phrase_design.md)、[动态歌词](references/kinetic_lyrics.md) | [原片字幕](references/subtitles.md)、[试剪与返修](references/rehearsal.md) |
+| 分段剪辑、渲染与工程交换 | [引擎用法](references/editing_engine.md) | [试剪与返修](references/rehearsal.md)、[画质指南](references/quality.md) |
+
+## 学习参考
+
+[学习参考目录](references/sources.md)将作品、作者、链接、时码与观察单独归档。按题材或用户点名的风格读相关笔记，需核实时用 `query-refs` 查证。只把可迁移的动作、构图、光色和声音关系用于本片。片名、作者和原时间码仅写在学习参考栏。历史观察不能算作本次看片。

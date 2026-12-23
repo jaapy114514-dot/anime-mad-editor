@@ -1,0 +1,535 @@
+{
+  "schema": "learning_cases.v1",
+  "by_technique": {
+    "in_shot_action_contact_sync": [
+      {
+        "work_id": "B08_A05",
+        "title": "Blender Open Movie Spring & Shot 06_030_A Breakdown",
+        "timecodes": [
+          "B08 00:11.67-00:14.26 (Blocking anticipation)",
+          "B08 00:19.45-00:24.63 (paw/hand contact & weight recoil)",
+          "A05 04:26.708-04:31.958 (verified sample span vs B08 25.5-30.75, crop title bars first)"
+        ],
+        "observation_scope": "zoomed_frame_and_ncc_verified",
+        "evidence_note": "Demonstrates separation of anticipation pose from physical contact and weight rebound inside one unbroken shot."
+      },
+      {
+        "work_id": "HIST_IRIS_OUT",
+        "title": "Historical study reference: IRIS OUT (phrase_design.md / impact_editing.md)",
+        "timecodes": [
+          "00:08-00:18",
+          "00:54-01:12"
+        ],
+        "observation_scope": "verified_historical_reference",
+        "evidence_note": "Action completion lands on main accent while cut stays clean instead of chopping every sub-beat."
+      }
+    ],
+    "pre_chorus_breath_and_contrast": [
+      {
+        "work_id": "B04",
+        "title": "Shukufuku TV-Size OP (Witch from Mercury)",
+        "timecodes": [
+          "00:51.0 (wide sky-water reflection breath hold)",
+          "01:20.0 (climax title lockup)"
+        ],
+        "observation_scope": "zoomed_frame_and_contact_sheet",
+        "evidence_note": "Wide calm horizon breath directly amplifies the subsequent climax burst and title hold."
+      },
+      {
+        "work_id": "B01",
+        "title": "Yorushika - Haru Official MV",
+        "timecodes": [
+          "01:20.8 (warm dusk silhouette hold during chorus 1)"
+        ],
+        "observation_scope": "zoomed_frame_and_audio_aligned",
+        "evidence_note": "Proves a lyrical chorus can deliberately hold still warmth instead of forcing rapid action cuts."
+      }
+    ],
+    "same_song_editorial_divergence": [
+      {
+        "work_id": "B01_B02",
+        "title": "Haru Official MV (B01) vs Frieren Special MV (B02)",
+        "timecodes": [
+          "B01 00:35.4 vs B02 00:34.6 (+0.84s matched)",
+          "B01 01:20.8 vs B02 01:20.0",
+          "B01 03:38.838 vs B02 03:38.000 (audio), B01 03:38.867 (picture cut)"
+        ],
+        "observation_scope": "parallel_zoomed_frame_and_waveform_aligned",
+        "evidence_note": "Identical music downbeats support completely opposite valid directorial treatments (intimate dusk restraint vs magical combat burst)."
+      },
+      {
+        "work_id": "B03_B04",
+        "title": "Shukufuku Full MV (B03) vs TV-Size OP (B04)",
+        "timecodes": [
+          "B03 00:08.9 vs B04 00:08.0 (+0.85s)",
+          "offset estimates +6.50s and +103.91s in different windows, not splice positions"
+        ],
+        "observation_scope": "parallel_zoomed_frame_and_waveform_aligned",
+        "evidence_note": "TV-size rearrangement splices sections non-linearly and compresses opening exposition."
+      }
+    ],
+    "motif_return_with_state_delta": [
+      {
+        "work_id": "B07",
+        "title": "Porter Robinson & Madeon - Shelter",
+        "timecodes": [
+          "01:16.3 (bright bedroom tablet setup)",
+          "03:18.5 (dim cold bedroom, tablet set aside, hugging knees)"
+        ],
+        "observation_scope": "zoomed_frame_and_contact_sheet",
+        "evidence_note": "Same room and tablet prop transform from playful creation to quiet isolation via lighting and posture delta."
+      },
+      {
+        "work_id": "B01",
+        "title": "Yorushika - Haru Official MV",
+        "timecodes": [
+          "00:35.4 (opening boy upward gaze)",
+          "03:38.867 (B01 frame 6566, return to upward gaze)"
+        ],
+        "observation_scope": "parallel_zoomed_frame",
+        "evidence_note": "Matched portrait framing closes the emotional loop across the whole song arc."
+      }
+    ],
+    "delayed_revelation_and_restraint": [
+      {
+        "work_id": "B07",
+        "title": "Porter Robinson & Madeon - Shelter",
+        "timecodes": [
+          "03:49.0 (childhood sandbox memory framed by red swing)",
+          "04:19.5 (delayed Mirai Satellite disaster reveal)",
+          "05:20.6 (emotional release in bright meadow)"
+        ],
+        "observation_scope": "zoomed_frame_and_contact_sheet",
+        "evidence_note": "Withholding the planetary crisis until the final third maximizes emotional payoff of the earlier quiet world."
+      }
+    ],
+    "color_temperature_lighting_arc": [
+      {
+        "work_id": "A05",
+        "title": "Blender Open Movie - Spring",
+        "timecodes": [
+          "03:32.7 (cold misty blue spirit scale contrast)",
+          "04:11.4 (warm orange staff spark inside cold forest)",
+          "06:07.4 (golden backlit sunrise release)"
+        ],
+        "observation_scope": "zoomed_frame_and_contact_sheet",
+        "evidence_note": "Full non-dialogue emotional arc carried purely by natural lighting progression and scale contrast."
+      },
+      {
+        "work_id": "B01",
+        "title": "Yorushika - Haru Official MV",
+        "timecodes": [
+          "00:11-01:20 (warm dusk)",
+          "01:43-02:52 (cold rain)",
+          "03:15-04:02 (clear sunlit blue sky)"
+        ],
+        "observation_scope": "contact_sheet_and_zoomed_frame",
+        "evidence_note": "Three-act weather and lighting palette tracks song emotional resolution cleanly."
+      }
+    ],
+    "gaze_and_direction_continuity": [
+      {
+        "work_id": "HIST_LILAS_BLUEBOX",
+        "title": "Historical study references: LilaS / Blue Box / STUDY ME (editing.md & phrase_design.md)",
+        "timecodes": [
+          "phrase_design.md indexed study windows",
+          "editing.md silent gaze pass"
+        ],
+        "observation_scope": "verified_historical_reference",
+        "evidence_note": "Silent watch verifies whether each cut carries eye trace smoothly without disorientation."
+      }
+    ],
+    "no_box_crisp_outline_functional_subtitles": [
+      {
+        "work_id": "B07",
+        "title": "Porter Robinson & Madeon - Shelter",
+        "timecodes": [
+          "05:20.6 ('because of you.' white text with crisp black outline over bright saturated grass)"
+        ],
+        "observation_scope": "zoomed_frame_verified",
+        "evidence_note": "Remains instantly readable over bright daylight grass without adding any murky box or obscuring the crying subject."
+      },
+      {
+        "work_id": "B03",
+        "title": "YOASOBI - Shukufuku Official MV (failure counterexample)",
+        "timecodes": [
+          "00:24.7 (bright sky washout)",
+          "00:57.5 (white text swallowed by giant bright eye sclera)"
+        ],
+        "observation_scope": "zoomed_frame_verified",
+        "evidence_note": "Thin unoutlined white subtitles fail immediately when an incoming cut places bright sclera or sky behind the text."
+      }
+    ],
+    "stable_side_rail_tategaki_with_bright_guard": [
+      {
+        "work_id": "A06",
+        "title": "Eve - Hanaarashi (4K Official MV)",
+        "timecodes": [
+          "01:26.7 (clean right-rail dark blue)",
+          "02:05.3 (FAIL over white wing)",
+          "03:22.4 (FAIL over bright backlit leaves)"
+        ],
+        "observation_scope": "zoomed_frame_verified",
+        "evidence_note": "Same thin right-rail tategaki looks refined on dark blue but breaks completely when bright foreground elements sweep through the right rail."
+      },
+      {
+        "work_id": "A01",
+        "title": "RADWIMPS - Suzume",
+        "timecodes": [
+          "02:22.0 (clean over darker wall)",
+          "00:49.0 (stroke-thinning risk over sunlit stone)"
+        ],
+        "observation_scope": "zoomed_frame_verified",
+        "evidence_note": "Thin serif strokes collapse at 360w mobile downscale whenever sunlight hits the vertical text rail."
+      }
+    ],
+    "section_polarity_and_letterbox_isolation": [
+      {
+        "work_id": "A02",
+        "title": "Sodagreen - Applause Falling (Official Lyric MV)",
+        "timecodes": [
+          "00:42.0 (40/60 dark right lyric rail)",
+          "01:36.2 (layout crossfade in progress)"
+        ],
+        "observation_scope": "zoomed_frame_verified",
+        "evidence_note": "Zero intra-phrase flicker; achieves maximum contrast via deliberate layout composition."
+      },
+      {
+        "work_id": "B02",
+        "title": "Haru - Frieren Special MV",
+        "timecodes": [
+          "00:34.6",
+          "01:20.0",
+          "03:38.0 (clean JP+EN bilingual subtitles locked inside bottom letterbox bar)"
+        ],
+        "observation_scope": "parallel_zoomed_frame",
+        "evidence_note": "100% eliminates eye/face occlusion for bilingual lyrics at the explicit cost of ~12% vertical picture area."
+      }
+    ],
+    "artistic_foreground_text_occlusion": [
+      {
+        "work_id": "A04",
+        "title": "Ado - Fleeting Lullaby (4K 30fps Official MV)",
+        "timecodes": [
+          "00:24.1 (bold display text behind walking legs)",
+          "01:44.5 (behind silhouette)",
+          "02:16.7 (circular wrap kinetic title)"
+        ],
+        "observation_scope": "zoomed_frame_verified",
+        "evidence_note": "Observed overlap suggests depth. Actual layer construction is unknown. Keep functional captions clear."
+      }
+    ],
+    "multi_source_roto_compositing": [
+      {
+        "work_id": "B05_B06",
+        "title": "Nostromo - Magic Pad (B05) & Making Of (B06)",
+        "timecodes": [
+          "B05 02:44.2 (finished multi-source masked composite)",
+          "B06 02:58.4 (explicit AMAZING NUTS + JIGOKU SHOUJO layer monitors)"
+        ],
+        "observation_scope": "zoomed_frame_and_making_of_verified",
+        "evidence_note": "Making Of proves finished frames cannot reliably reveal layer count by inspection alone; far outside safe automated editing."
+      }
+    ],
+    "original_drawing_cadence_speed_ramp": [
+      {
+        "work_id": "HIST_IMPACT_CADENCE",
+        "title": "Anime MAD Editor cadence & impact studies (editing.md / impact_editing.md / editing_engine.md)",
+        "timecodes": [
+          "impact_editing.md cadence & 1-frame accent guidelines"
+        ],
+        "observation_scope": "verified_historical_reference",
+        "evidence_note": "Extreme ramps (>2x) on sparse 24fps on-3s anime cause ugly judder and drop key drawings."
+      }
+    ],
+    "layered_sound_and_jl_bridge": [
+      {
+        "work_id": "T01_T02_T03",
+        "title": "Sintel Master vs M+E (T01), Spring No-Music Mix (T02), Gooseberry 23 SFX Stems (T03)",
+        "timecodes": [
+          "T01 00:00-00:30 (Master -16.1 LUFS vs M+E -13.1 LUFS residual -5.06 dBFS)",
+          "T02 430.36s no-music bed",
+          "T03 23 multitrack stems"
+        ],
+        "observation_scope": "waveform_and_loudness_measured",
+        "evidence_note": "Proves Master-minus-M+E is NOT clean dialogue; independent multitrack composition guarantees exact zero residue outside active unions."
+      }
+    ],
+    "question_or_answer_open": [
+      {
+        "work_id": "M1",
+        "title": "感谢你曾来过我的世界:│▌ One Last Kiss",
+        "timecodes": [
+          "00:04.0–00:18.4"
+        ],
+        "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+        "evidence_note": "先听问答，游乐设施与空旷远景逐渐显出人物，随后出现字卡。",
+        "source_url": "https://www.bilibili.com/video/BV1254y187SE/",
+        "creator": "阿虚子KYONKO / Bilibili"
+      },
+      {
+        "work_id": "M4",
+        "title": "再见了，所有的 EVA",
+        "timecodes": [
+          "00:00.2–00:15.6"
+        ],
+        "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+        "evidence_note": "取下颈圈、递手、交握、背向离开。先交代离开的结果。",
+        "source_url": "https://www.bilibili.com/video/BV13L411K7ht/",
+        "creator": "LOLO的奇妙冒险 / Bilibili"
+      }
+    ],
+    "title_shrink_vocal_release": [
+      {
+        "work_id": "E02",
+        "title": "『シン・エヴァンゲリオン劇場版』本予告【公式】",
+        "timecodes": [
+          "00:06.0–00:26.1"
+        ],
+        "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+        "evidence_note": "160 像素宽代理上，白色片名在 6、12、18、25 秒的水平跨度约 138、130、122、112 像素。",
+        "source_url": "https://www.youtube.com/watch?v=10ict3GCxGY",
+        "creator": "株式会社カラー khara inc.official"
+      },
+      {
+        "work_id": "E03",
+        "title": "『シン・エヴァンゲリオン劇場版』本予告・改２",
+        "timecodes": [
+          "00:06.0–00:26.1"
+        ],
+        "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+        "evidence_note": "复核同一视觉设计。两版音乐的本地偏移相差约 37 毫秒。",
+        "source_url": "https://www.youtube.com/watch?v=d8mf0qDD3Qg",
+        "creator": "株式会社カラー khara inc.official"
+      }
+    ],
+    "one_phrase_two_routes": [
+      {
+        "work_id": "E04",
+        "title": "Khara 15秒 TV SPOT",
+        "timecodes": [
+          "00:00.0–00:10.5"
+        ],
+        "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+        "evidence_note": "红色、机械和冲撞连续出现，结尾收至片名。",
+        "source_url": "https://www.youtube.com/watch?v=Giq8AZQFIGo",
+        "creator": "株式会社カラー khara inc.official"
+      },
+      {
+        "work_id": "E05",
+        "title": "TV SPOT B 15秒『シン・エヴァンゲリオン劇場版』",
+        "timecodes": [
+          "00:00.0–00:10.5"
+        ],
+        "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+        "evidence_note": "近似同一乐句，从钓竿和转头走到树影与草地。",
+        "source_url": "https://www.youtube.com/watch?v=nMxgkG3ENjI",
+        "creator": "株式会社カラー khara inc.official"
+      }
+    ],
+    "memory_shutters": [
+      {
+        "work_id": "M1",
+        "title": "感谢你曾来过我的世界:│▌ One Last Kiss",
+        "timecodes": [
+          "01:48.3–01:54.8"
+        ],
+        "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+        "evidence_note": "从表情、面对面到局部细节和动作结果。",
+        "source_url": "https://www.bilibili.com/video/BV1254y187SE/",
+        "creator": "阿虚子KYONKO / Bilibili"
+      },
+      {
+        "work_id": "M2",
+        "title": "【EVA】One Last Kiss城市剪影｜庵野秀明风格",
+        "timecodes": [
+          "01:41.0–01:46.0",
+          "02:44.2–02:48.2"
+        ],
+        "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+        "evidence_note": "第一窗近黑片段之间有室内、眼睛和手。第二窗主画面近黑时仍有短字卡。",
+        "source_url": "https://www.bilibili.com/video/BV1uf4y1Z7WM/",
+        "creator": "耶耶耶ayyy(片尾wyq.) / Bilibili"
+      },
+      {
+        "work_id": "M3",
+        "title": "[孤独摇滚/MAD] One Last Kiss 再见了，所有的小孤独",
+        "timecodes": [
+          "01:49.0–01:53.9"
+        ],
+        "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+        "evidence_note": "同段可用延续的双人构图和靠近动作承重，不必切黑。",
+        "source_url": "https://www.bilibili.com/video/BV1Pe4y137fw/",
+        "creator": "LordPratt / Bilibili"
+      }
+    ],
+    "one_fixed_plane": [
+      {
+        "work_id": "M3",
+        "title": "[孤独摇滚/MAD] One Last Kiss 再见了，所有的小孤独",
+        "timecodes": [
+          "03:29.0–03:47.1"
+        ],
+        "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+        "evidence_note": "人物与窗框构图反复可辨，叠入街景和其他人物，视觉变化可以发生在内部。",
+        "source_url": "https://www.bilibili.com/video/BV1Pe4y137fw/",
+        "creator": "LordPratt / Bilibili"
+      },
+      {
+        "work_id": "M1",
+        "title": "感谢你曾来过我的世界:│▌ One Last Kiss",
+        "timecodes": [
+          "02:54.3–02:57.5"
+        ],
+        "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+        "evidence_note": "站台空间中短暂叠出人物，作为较短对照。",
+        "source_url": "https://www.bilibili.com/video/BV1254y187SE/",
+        "creator": "阿虚子KYONKO / Bilibili"
+      }
+    ],
+    "dropout_three_exits": [
+      {
+        "work_id": "M1",
+        "title": "感谢你曾来过我的世界:│▌ One Last Kiss",
+        "timecodes": [
+          "03:45.8–03:54.0"
+        ],
+        "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+        "evidence_note": "笑脸之后主画面近黑，随后亮起海浪与天空。",
+        "source_url": "https://www.bilibili.com/video/BV1254y187SE/",
+        "creator": "阿虚子KYONKO / Bilibili"
+      },
+      {
+        "work_id": "M4",
+        "title": "再见了，所有的 EVA",
+        "timecodes": [
+          "03:37.8–03:52.3"
+        ],
+        "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+        "evidence_note": "由人物转向绿意包围的轨道和流水。",
+        "source_url": "https://www.bilibili.com/video/BV13L411K7ht/",
+        "creator": "LOLO的奇妙冒险 / Bilibili"
+      },
+      {
+        "work_id": "M5",
+        "title": "AYANAMI (60FPS)",
+        "timecodes": [
+          "03:37.6–03:42.9"
+        ],
+        "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+        "evidence_note": "随身听滚远，接倾斜的建筑与天空。",
+        "source_url": "https://www.youtube.com/watch?v=0gQVnKifM_8",
+        "creator": "caliburn / YouTube"
+      },
+      {
+        "work_id": "E01",
+        "title": "宇多田ヒカル『One Last Kiss』官方MV",
+        "timecodes": [
+          "03:42.4–03:52.0"
+        ],
+        "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+        "evidence_note": "巷中动作转到水边侧脸，长音渐退时保留人物和环境光。",
+        "source_url": "https://www.youtube.com/watch?v=0Uhh62MUEic",
+        "creator": "Hikaru Utada / 庵野秀明"
+      }
+    ],
+    "return_by_subtraction": [
+      {
+        "work_id": "S2",
+        "title": "【芙莉莲/静止系MAD】想不想看花海盛开",
+        "timecodes": [
+          "01:35.0–01:37.8"
+        ],
+        "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+        "evidence_note": "桌边群像逐渐减少，视线落到留下的人。",
+        "source_url": "https://www.bilibili.com/video/BV1c3411K7Mt/",
+        "creator": "折木Lz / Bilibili"
+      },
+      {
+        "work_id": "M3",
+        "title": "[孤独摇滚/MAD] One Last Kiss 再见了，所有的小孤独",
+        "timecodes": [
+          "03:55.0–03:59.0"
+        ],
+        "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+        "evidence_note": "舞台群像、空舞台，随后回到人物。",
+        "source_url": "https://www.bilibili.com/video/BV1Pe4y137fw/",
+        "creator": "LordPratt / Bilibili"
+      },
+      {
+        "work_id": "S3",
+        "title": "ヨルシカ - ノーチラス (OFFICIAL VIDEO)",
+        "timecodes": [
+          "01:08.4–01:14.1",
+          "03:55.3–04:03.9"
+        ],
+        "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+        "evidence_note": "两次夕空远景在拨弦和尾音中承担不同作用。",
+        "source_url": "https://www.youtube.com/watch?v=j83OVgv6woA",
+        "creator": "ヨルシカ / n-buna Official (导演Kohta Morie)"
+      },
+      {
+        "work_id": "S4",
+        "title": "ヨルシカ - 春泥棒（OFFICIAL VIDEO）",
+        "timecodes": [
+          "00:29.8–00:46.0",
+          "01:57.6–02:13.4",
+          "04:26.2–04:41.8"
+        ],
+        "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+        "evidence_note": "狗、伸手、长椅与书在不同光线下回返。",
+        "source_url": "https://www.youtube.com/watch?v=Sw1Flgub9s8",
+        "creator": "ヨルシカ / n-buna Official (导演Kohta Morie)"
+      }
+    ],
+    "attention_relay": [
+      {
+        "work_id": "S1",
+        "title": "【AMV】Songbirds - 利兹与青鸟",
+        "timecodes": [
+          "04:23.4–04:44.0"
+        ],
+        "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+        "evidence_note": "脚步、裙摆、谱页、窗边人物与教室形成由动到静的链条。",
+        "source_url": "https://www.bilibili.com/video/BV1yN411d73A/",
+        "creator": "Brethland / Bilibili"
+      },
+      {
+        "work_id": "S5",
+        "title": "『言の葉の庭』予告篇",
+        "timecodes": [
+          "01:10.1–01:17.0"
+        ],
+        "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+        "evidence_note": "雨亭人物逐渐退到背景，带水滴的枝条成为可读前景。",
+        "source_url": "https://www.youtube.com/watch?v=udDIkl6z8X0",
+        "creator": "新海诚 / CoMix Wave Films"
+      }
+    ],
+    "text_pause_return": [
+      {
+        "work_id": "S2",
+        "title": "【芙莉莲/静止系MAD】想不想看花海盛开",
+        "timecodes": [
+          "01:06.3–01:10.3",
+          "02:44.4–02:49.0"
+        ],
+        "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+        "evidence_note": "短暂白底竖排与后续人物旁文字承担不同阅读任务。",
+        "source_url": "https://www.bilibili.com/video/BV1c3411K7Mt/",
+        "creator": "折木Lz / Bilibili"
+      },
+      {
+        "work_id": "M2",
+        "title": "【EVA】One Last Kiss城市剪影｜庵野秀明风格",
+        "timecodes": [
+          "02:47.4–02:49.0"
+        ],
+        "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+        "evidence_note": "近黑中先出现一行细字，随后恢复车窗与落日，文字仍在。",
+        "source_url": "https://www.bilibili.com/video/BV1uf4y1Z7WM/",
+        "creator": "耶耶耶ayyy(片尾wyq.) / Bilibili"
+      }
+    ]
+  }
+}

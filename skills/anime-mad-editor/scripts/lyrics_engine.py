@@ -18,6 +18,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 import effects
 import fonts_license
 import gpu_shader
+import local_readability
 
 
 # Authentic vertical punctuation mapping for Japanese/Chinese Tategaki (縦書き)
@@ -91,8 +92,18 @@ def parse_lyrics_file(path: Path) -> list[dict]:
             primary_lang = it.get("primary_lang") or next((k for k in ("ja", "zh", "en") if k in langs), "zh")
             if primary_lang not in langs:
                 raise ValueError(f"Missing primary language at cue {idx}")
+            overrides = {}
+            for field, lo, hi in (("font_weight", 100, 900), ("stroke_width", 1, 8), ("font_scale_pct", 100, 135)):
+                if field in it:
+                    if type(it[field]) is not int or not lo <= it[field] <= hi:
+                        raise ValueError(f"Invalid {field} for cue {idx}")
+                    overrides[field] = it[field]
+            for field in ("locked", "user_locked", "artistic_expression_protected", "intentional_negative_space"):
+                if it.get(field):
+                    overrides[field] = True
             cues.append({
-                "id": idx,
+                **overrides,
+                "id": it.get("id", idx),
                 "start": round(start, 4),
                 "end": round(end, 4),
                 "langs": langs,
@@ -103,6 +114,8 @@ def parse_lyrics_file(path: Path) -> list[dict]:
                 "layout": str(it.get("layout", "auto")),
                 "role": str(it.get("role", "lyric")),
             })
+        if any(type(c["id"]) not in (str, int) or not str(c["id"]).strip() for c in cues) or len({str(c["id"]) for c in cues}) != len(cues):
+            raise ValueError("Missing or duplicate cue ID")
         return sorted(cues, key=lambda c: c["start"])
 
     if ext == ".srt":
@@ -307,6 +320,7 @@ def align_and_modulate_cues(cues: list[dict], music_data: dict, audio_path: Path
                 token["end"] = edge
         cue_rms = sample_rms(a, b)
         cue_size_scale = round(0.86 + 0.34 * cue_rms, 3)  # refined [0.86x .. 1.20x]
+        font_factor = cue.get("font_scale_pct", 100) / 100.
         cue_drum_count = 0
 
         enriched_tokens = []
@@ -314,7 +328,7 @@ def align_and_modulate_cues(cues: list[dict], music_data: dict, audio_path: Path
             t0, t1 = float(tk["start"]), float(tk["end"])
             t_rms = sample_rms(t0, t1)
             v_scale = round(0.85 + 0.36 * (0.55 * t_rms + 0.45 * cue_rms), 3)
-            font_px = max(24, int(round(base_font_px * v_scale)))
+            font_px = max(24, int(round(base_font_px * v_scale * font_factor)))
             drum_hit, drum_str, drum_kind = nearest_drum(t0, t1)
             if drum_hit:
                 cue_drum_count += 1
@@ -330,7 +344,7 @@ def align_and_modulate_cues(cues: list[dict], music_data: dict, audio_path: Path
         item["review_alignment"] = not bool(cue.get("words"))
         item["cue_rms"] = round(cue_rms, 3)
         item["size_scale"] = cue_size_scale
-        item["font_px"] = max(26, int(round(base_font_px * cue_size_scale)))
+        item["font_px"] = max(26, int(round(base_font_px * cue_size_scale * font_factor)))
         item["drum_accent_count"] = cue_drum_count
         item["cue_weight"] = 740 if cue_drum_count >= max(1, len(enriched_tokens) // 3) else 500
         item["tokens"] = enriched_tokens
@@ -627,7 +641,7 @@ def _polarity_colors(cue: dict) -> tuple[tuple[int, int, int], tuple[int, int, i
 
 def _draw_layered_glyph(sp_shadow: Image.Image, sp_contour: Image.Image, sp_glow: Image.Image, sp_core: Image.Image,
                         pos: tuple[int, int], ch: str, fnt, core_rgb, contour_rgb, accent_rgb,
-                        al: int, heavy: bool, is_active: bool, scale_res: float, contour_boost: float):
+                        al: int, heavy: bool, is_active: bool, scale_res: float, contour_boost: float, stroke_1080=None):
     """Draw one character across 3 crisp glyph-hugging no-box layers (shadow, crisp contour, luminous core).
 
     Draws the core at clean full saturation relative to the contour so semi-transparent fade/unsung glyphs
@@ -636,6 +650,8 @@ def _draw_layered_glyph(sp_shadow: Image.Image, sp_contour: Image.Image, sp_glow
     x, y = pos
     sh_dx, sh_dy = max(1, int(round(1.5 * scale_res))), max(1, int(round(2.0 * scale_res)))
     sw_c = max(1, int(round((2.2 if heavy else 1.7) * scale_res * contour_boost)))
+    if stroke_1080 is not None:
+        sw_c = max(1, int(round(stroke_1080 * scale_res)))
     sw_sh = max(2, int(round(2.6 * scale_res * contour_boost)))
     sh_a = min(255, int(round(al * min(0.88, 0.68 * contour_boost))))
     c_a = min(255, int(round(al * min(0.96, 0.88 * contour_boost))))
@@ -697,7 +713,8 @@ def vertical_cells(tokens):
 
 
 def _render_tategaki_rgba(cue: dict, t_abs: float, width: int, height: int,
-                          font_map: dict[str, str], env_alpha: float) -> tuple[Image.Image, tuple[int, int, int, int]]:
+                          font_map: dict[str, str], env_alpha: float,
+                          _diag_out: dict | None = None) -> tuple[Image.Image, tuple[int, int, int, int]]:
     """Outer-margin vertical text, subject to review at the delivery aspect ratio."""
     overlay = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     scale_res = height / 1080.0
@@ -728,7 +745,7 @@ def _render_tategaki_rgba(cue: dict, t_abs: float, width: int, height: int,
         fkey = f"{prim_lang}_bold" if heavy else f"{prim_lang}_serif"
         fpath = font_map.get(fkey) or font_map.get(f"{prim_lang}_sans") or font_map.get("zh_sans")
         cell_px = round(.76*fpx) if len(tk["text"]) == 2 else fpx
-        fnt = _load_pil_font(fpath, cell_px, weight=760 if heavy else 520)
+        fnt = _load_pil_font(fpath, cell_px, weight=cue.get("font_weight", 760 if heavy else 520))
         ch = VERTICAL_PUNCT_MAP.get(tk["text"], tk["text"])
         step_y = min(max_step, round(fpx * 1.12))
         cells.append((tk, ch, fnt, fpx, heavy, is_active, step_y))
@@ -741,12 +758,35 @@ def _render_tategaki_rgba(cue: dict, t_abs: float, width: int, height: int,
     l_co = Image.new("RGBA", (width, height), (0, 0, 0, 0))
 
     cur_y = start_y
-    for tk, ch, fnt, fpx, heavy, is_active, step_y in cells:
+    diag_regions = [] if _diag_out is not None else None
+    prim_pol = ("light_on_dark" if float(local_readability.sdr_relative_luminance(np.array(core_rgb, dtype=np.float32))) >= 0.45 else "dark_on_light") if _diag_out is not None else None
+    for c_idx, (tk, ch, fnt, fpx, heavy, is_active, step_y) in enumerate(cells):
         t0 = float(tk["start"])
         ch_a = 0.84 if t_abs < t0 else (0.84 + 0.16 * min(1.0, (t_abs - t0) / 0.10))
         al = int(round(255 * env_alpha * ch_a))
         _draw_layered_glyph(l_sh, l_ct, l_gl, l_co, (col_x, cur_y + step_y // 2), ch, fnt,
-                            core_rgb, contour_rgb, accent_rgb, al, heavy, is_active, scale_res, contour_boost)
+                            core_rgb, contour_rgb, accent_rgb, al, heavy, is_active, scale_res, contour_boost, cue.get("stroke_width"))
+        if diag_regions is not None:
+            pad_g = max(8, fpx)
+            gx0, gy0 = max(0, col_x - pad_g), max(0, cur_y + step_y // 2 - pad_g)
+            gx1, gy1 = min(width, col_x + pad_g), min(height, cur_y + step_y // 2 + pad_g)
+            cm_im = Image.new("L", (max(1, gx1 - gx0), max(1, gy1 - gy0)), 0)
+            ImageDraw.Draw(cm_im).text((col_x - gx0, cur_y + step_y // 2 - gy0), ch, font=fnt, anchor="mm", fill=255)
+            lbb = cm_im.getbbox()
+            if lbb:
+                cbb = (gx0 + lbb[0], gy0 + lbb[1], gx0 + lbb[2], gy0 + lbb[3])
+                diag_regions.append({
+                    "region_kind": "grapheme_cluster",
+                    "region_id": f"P{c_idx}",
+                    "cluster_index": c_idx,
+                    "text_span": tk["text"],
+                    "lang": prim_lang,
+                    "line_role": "primary",
+                    "ink_polarity": prim_pol,
+                    "bbox": cbb,
+                    "mask_space": "bbox_local",
+                    "core_mask": np.asarray(cm_im.crop(lbb), dtype=np.uint8) >= 96,
+                })
         cur_y += step_y
 
     # Thin vertical scene-accent hairline & secondary vertical ZH/JA column (RTL: to the left of right rail!)
@@ -765,7 +805,7 @@ def _render_tategaki_rgba(cue: dict, t_abs: float, width: int, height: int,
         if sec_chars:
             sfpx = min(int(avail_h / len(sec_chars) / 1.12), max(13, round(31*scale_res*cu_scale)))
             sfpath = font_map.get(f"{sec_cjk}_serif") or font_map.get(f"{sec_cjk}_sans") or font_map.get("zh_sans")
-            sfnt = _load_pil_font(sfpath, sfpx, weight=560)
+            sfnt = _load_pil_font(sfpath, sfpx, weight=cue.get("font_weight", 560))
             s_step = int(round(sfpx * 1.12))
             sy0 = max(margin_y, min(start_y + round(12*scale_res), int(height*.87)-len(sec_chars)*s_step))
             al_s = int(round(240 * env_alpha))
@@ -774,13 +814,34 @@ def _render_tategaki_rgba(cue: dict, t_abs: float, width: int, height: int,
                 if py > height - margin_y:
                     break
                 _draw_layered_glyph(l_sh, l_ct, l_gl, l_co, (sec_x, py), sc, sfnt,
-                                    core_rgb, contour_rgb, accent_rgb, al_s, False, True, scale_res, contour_boost)
+                                    core_rgb, contour_rgb, accent_rgb, al_s, False, True, scale_res, contour_boost, cue.get("stroke_width"))
+                if diag_regions is not None:
+                    pad_s = max(8, sfpx)
+                    sx0_g, sy0_g = max(0, sec_x - pad_s), max(0, py - pad_s)
+                    sx1_g, sy1_g = min(width, sec_x + pad_s), min(height, py + pad_s)
+                    cm_im = Image.new("L", (max(1, sx1_g - sx0_g), max(1, sy1_g - sy0_g)), 0)
+                    ImageDraw.Draw(cm_im).text((sec_x - sx0_g, py - sy0_g), sc, font=sfnt, anchor="mm", fill=255)
+                    lbb = cm_im.getbbox()
+                    if lbb:
+                        cbb = (sx0_g + lbb[0], sy0_g + lbb[1], sx0_g + lbb[2], sy0_g + lbb[3])
+                        diag_regions.append({
+                            "region_kind": "grapheme_cluster",
+                            "region_id": f"S_{sec_cjk}_{si}",
+                            "cluster_index": si,
+                            "text_span": sc,
+                            "lang": sec_cjk,
+                            "line_role": "secondary",
+                            "ink_polarity": prim_pol,
+                            "bbox": cbb,
+                            "mask_space": "bbox_local",
+                            "core_mask": np.asarray(cm_im.crop(lbb), dtype=np.uint8) >= 96,
+                        })
 
     # Optional English translation tucked cleanly horizontally in matching bottom corner (strictly inside safe margin!)
     en_txt = cue["langs"].get("en") if prim_lang != "en" else None
     if en_txt:
         efpx = max(14, int(round(21 * scale_res * cu_scale)))
-        efnt = _load_pil_font(font_map.get("en_sans") or font_map.get("zh_sans"), efpx, weight=540)
+        efnt = _load_pil_font(font_map.get("en_sans") or font_map.get("zh_sans"), efpx, weight=cue.get("font_weight", 540))
         bb_e = efnt.getbbox(en_txt)
         ew = int(bb_e[2] - bb_e[0])
         pad_edge = max(24, int(round(width * 0.045)))
@@ -790,7 +851,29 @@ def _render_tategaki_rgba(cue: dict, t_abs: float, width: int, height: int,
             ex = min(width - pad_edge - ew // 2, pad_edge + ew // 2)
         ey = int(round(height * (0.075 if cue.get("reserve_bottom") else 0.925)))
         _draw_layered_glyph(l_sh, l_ct, l_gl, l_co, (ex, ey), en_txt, efnt,
-                            core_rgb, contour_rgb, accent_rgb, int(238 * env_alpha), False, True, scale_res, contour_boost)
+                            core_rgb, contour_rgb, accent_rgb, int(238 * env_alpha), False, True, scale_res, contour_boost, cue.get("stroke_width"))
+        if diag_regions is not None:
+            ew_pad = max(ew // 2 + efpx + 8, efpx * 2)
+            eh_pad = max(efpx + 8, 24)
+            ex0, ey0 = max(0, ex - ew_pad), max(0, ey - eh_pad)
+            ex1, ey1 = min(width, ex + ew_pad), min(height, ey + eh_pad)
+            cm_im = Image.new("L", (max(1, ex1 - ex0), max(1, ey1 - ey0)), 0)
+            ImageDraw.Draw(cm_im).text((ex - ex0, ey - ey0), en_txt, font=efnt, anchor="mm", fill=255)
+            lbb = cm_im.getbbox()
+            if lbb:
+                cbb = (ex0 + lbb[0], ey0 + lbb[1], ex0 + lbb[2], ey0 + lbb[3])
+                diag_regions.append({
+                    "region_kind": "local_region",
+                    "region_id": "S_en_line",
+                    "cluster_index": None,
+                    "text_span": en_txt,
+                    "lang": "en",
+                    "line_role": "secondary",
+                    "ink_polarity": prim_pol,
+                    "bbox": cbb,
+                    "mask_space": "bbox_local",
+                    "core_mask": np.asarray(cm_im.crop(lbb), dtype=np.uint8) >= 96,
+                })
 
     l_sh = _blur_roi_in_place(l_sh, max(1.5, 3.0 * scale_res))
     l_gl = _blur_roi_in_place(l_gl, max(1.2, 2.4 * scale_res))
@@ -798,10 +881,16 @@ def _render_tategaki_rgba(cue: dict, t_abs: float, width: int, height: int,
     overlay.alpha_composite(l_ct)
     overlay.alpha_composite(l_gl)
     overlay.alpha_composite(l_co)
-    return overlay, (overlay.getbbox() or (0, 0, 0, 0))
+    bbox = overlay.getbbox() or (0, 0, 0, 0)
+    if _diag_out is not None:
+        _diag_out.update(
+            core_rgba=l_co, outline_rgba=l_ct, shadow_rgba=l_sh, glow_rgba=l_gl,
+            composed_rgba=overlay, bbox=bbox, regions=diag_regions,
+        )
+    return overlay, bbox
 
 
-def _accent_card(cue, t_abs, width, height, font_map, alpha):
+def _accent_card(cue, t_abs, width, height, font_map, alpha, _diag_out: dict | None = None):
     """Short editorial title. Keep the reading column fixed across a cut."""
     info = cue["layout_info"]
     side = 1 if info["layout_zone"] == "left_tategaki" else -1
@@ -813,7 +902,11 @@ def _accent_card(cue, t_abs, width, height, font_map, alpha):
     core, edge, accent = _polarity_colors(cue)
     overlay = Image.new("RGBA",(width,height))
     draw = ImageDraw.Draw(overlay)
-    stroke = max(1, round(height / 480))
+    stroke = max(1, round(height / 480)) if "stroke_width" not in cue else max(1,round(height * cue["stroke_width"]/1080))
+    diag_regions = [] if _diag_out is not None else None
+    l_co = Image.new("RGBA", (width, height)) if _diag_out is not None else None
+    l_ct = Image.new("RGBA", (width, height)) if _diag_out is not None else None
+    prim_pol = ("light_on_dark" if float(local_readability.sdr_relative_luminance(np.array(core, dtype=np.float32))) >= 0.45 else "dark_on_light") if _diag_out is not None else None
     for i, cell in enumerate(cells):
         active = t_abs >= cell["start"]
         size = round(px * (.76 if len(cell["text"]) == 2 else 1.0))
@@ -827,6 +920,35 @@ def _accent_card(cue, t_abs, width, height, font_map, alpha):
         else:
             draw.text((x,cy),ch,font=font,anchor="mm",fill=(*core,0),
                       stroke_width=stroke,stroke_fill=(*core,round(205*alpha)))
+        if diag_regions is not None:
+            pad_a = max(12, size + stroke * 2)
+            ax0, ay0 = max(0, x - pad_a), max(0, cy - pad_a)
+            ax1, ay1 = min(width, x + pad_a), min(height, cy + pad_a)
+            cm_im = Image.new("L", (max(1, ax1 - ax0), max(1, ay1 - ay0)), 0)
+            if active:
+                ImageDraw.Draw(cm_im).text((x - ax0, cy - ay0), ch, font=font, anchor="mm", fill=255)
+                ImageDraw.Draw(l_co).text((x, cy), ch, font=font, anchor="mm", fill=(*core, round(255 * alpha)))
+                ImageDraw.Draw(l_ct).text((x, cy), ch, font=font, anchor="mm", fill=(*edge, round(188 * alpha)),
+                                          stroke_width=stroke, stroke_fill=(*edge, round(188 * alpha)))
+            else:
+                ImageDraw.Draw(cm_im).text((x - ax0, cy - ay0), ch, font=font, anchor="mm", fill=0, stroke_width=stroke, stroke_fill=255)
+                ImageDraw.Draw(l_co).text((x, cy), ch, font=font, anchor="mm", fill=(*core, 0),
+                                          stroke_width=stroke, stroke_fill=(*core, round(205 * alpha)))
+            lbb = cm_im.getbbox()
+            if lbb:
+                cbb = (ax0 + lbb[0], ay0 + lbb[1], ax0 + lbb[2], ay0 + lbb[3])
+                diag_regions.append({
+                    "region_kind": "grapheme_cluster",
+                    "region_id": f"A{i}",
+                    "cluster_index": i,
+                    "text_span": cell["text"],
+                    "lang": lang,
+                    "line_role": "accent",
+                    "ink_polarity": prim_pol,
+                    "bbox": cbb,
+                    "mask_space": "bbox_local",
+                    "core_mask": np.asarray(cm_im.crop(lbb), dtype=np.uint8) >= 96,
+                })
     bar_x = x + round(side * .72*px)
     draw.line((bar_x,y-px*.44,bar_x,y+px*(1.1*len(cells)-.62)),
               fill=(*accent,round(220*alpha)),width=stroke)
@@ -836,21 +958,58 @@ def _accent_card(cue, t_abs, width, height, font_map, alpha):
         font = _load_pil_font(font_map.get(key+"_sans"),size)
         if font.getlength(txt) > .65*width:
             raise ValueError("Shorten the accent translation or use a reading cue")
-        draw.text((round(width*(.075 if side>0 else .925)), round(height*(.84+i*.05))),
-                  txt,font=font,anchor="lm" if side>0 else "rm",fill=(*core,round(245*alpha)),
-                  stroke_width=stroke,stroke_fill=(*edge,round(200*alpha)))
-    return overlay, overlay.getbbox() or (0,0,0,0)
+        pos = (round(width*(.075 if side>0 else .925)), round(height*(.84+i*.05)))
+        anch = "lm" if side>0 else "rm"
+        draw.text(pos, txt, font=font, anchor=anch, fill=(*core,round(245*alpha)),
+                  stroke_width=stroke, stroke_fill=(*edge,round(200*alpha)))
+        if diag_regions is not None:
+            tw_est = int(math.ceil(font.getlength(txt))) + size + 16
+            th_est = size * 2 + 16
+            tx0 = max(0, pos[0] - 8) if side > 0 else max(0, pos[0] - tw_est)
+            tx1 = min(width, pos[0] + tw_est) if side > 0 else min(width, pos[0] + 8)
+            ty0, ty1 = max(0, pos[1] - th_est // 2), min(height, pos[1] + th_est // 2)
+            cm_im = Image.new("L", (max(1, tx1 - tx0), max(1, ty1 - ty0)), 0)
+            ImageDraw.Draw(cm_im).text((pos[0] - tx0, pos[1] - ty0), txt, font=font, anchor=anch, fill=255)
+            ImageDraw.Draw(l_co).text(pos, txt, font=font, anchor=anch, fill=(*core, round(245 * alpha)))
+            ImageDraw.Draw(l_ct).text(pos, txt, font=font, anchor=anch, fill=(*edge, round(200 * alpha)),
+                                      stroke_width=stroke, stroke_fill=(*edge, round(200 * alpha)))
+            lbb = cm_im.getbbox()
+            if lbb:
+                cbb = (tx0 + lbb[0], ty0 + lbb[1], tx0 + lbb[2], ty0 + lbb[3])
+                diag_regions.append({
+                    "region_kind": "local_region",
+                    "region_id": f"AS_{key}_{i}",
+                    "cluster_index": None,
+                    "text_span": txt,
+                    "lang": key,
+                    "line_role": "secondary",
+                    "ink_polarity": prim_pol,
+                    "bbox": cbb,
+                    "mask_space": "bbox_local",
+                    "core_mask": np.asarray(cm_im.crop(lbb), dtype=np.uint8) >= 96,
+                })
+    bbox = overlay.getbbox() or (0,0,0,0)
+    if _diag_out is not None:
+        _diag_out.update(
+            core_rgba=l_co, outline_rgba=l_ct, shadow_rgba=Image.new("RGBA", (width, height)),
+            glow_rgba=Image.new("RGBA", (width, height)), composed_rgba=overlay, bbox=bbox, regions=diag_regions,
+        )
+    return overlay, bbox
 
 
 def render_kinetic_cue_rgba(cue: dict, t_abs: float, width: int, height: int,
                             font_map: dict[str, str],
-                            override_env_alpha: float | None = None) -> tuple[Image.Image, tuple[int, int, int, int]]:
+                            override_env_alpha: float | None = None,
+                            _diag_out: dict | None = None) -> tuple[Image.Image, tuple[int, int, int, int]]:
     """Render one non-blocking kinetic lyric cue (horizontal cinema OR authentic Japanese vertical tategaki).
     ZERO dark boxes or dark ovals — pure 3-layer glyph-hugging contour & adaptive ink polarity!
     """
     overlay = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     a, b = float(cue["start"]), float(cue["end"])
     if not (a <= t_abs <= b):
+        if _diag_out is not None:
+            _diag_out.update(core_rgba=overlay, outline_rgba=overlay, shadow_rgba=overlay,
+                             glow_rgba=overlay, composed_rgba=overlay, bbox=(0, 0, 0, 0), regions=[])
         return overlay, (0, 0, 0, 0)
 
     if override_env_alpha is not None:
@@ -860,15 +1019,18 @@ def render_kinetic_cue_rgba(cue: dict, t_abs: float, width: int, height: int,
         fade_out = min(1.0, max(0.0, (b - t_abs) / 0.22))
         env_alpha = effects.smootherstep(fade_in) * effects.smootherstep(fade_out)
     if env_alpha <= 0.01:
+        if _diag_out is not None:
+            _diag_out.update(core_rgba=overlay, outline_rgba=overlay, shadow_rgba=overlay,
+                             glow_rgba=overlay, composed_rgba=overlay, bbox=(0, 0, 0, 0), regions=[])
         return overlay, (0, 0, 0, 0)
 
     # Dispatch to authentic Japanese vertical Tategaki renderer when assigned to left/right vertical rails!
     if cue.get("role") == "accent":
-        return _accent_card(cue, t_abs, width, height, font_map, env_alpha)
+        return _accent_card(cue, t_abs, width, height, font_map, env_alpha, _diag_out=_diag_out)
     orient = cue.get("layout_info", {}).get("orientation", "horizontal")
     transform = str(cue.get("transform", "none"))
     if orient == "vertical" and transform in ("none", "auto", "tategaki"):
-        return _render_tategaki_rgba(cue, t_abs, width, height, font_map, env_alpha)
+        return _render_tategaki_rgba(cue, t_abs, width, height, font_map, env_alpha, _diag_out=_diag_out)
 
     tokens = cue.get("tokens") or []
     prim_lang = cue.get("primary_lang", "zh")
@@ -894,7 +1056,7 @@ def render_kinetic_cue_rgba(cue: dict, t_abs: float, width: int, height: int,
         heavy = bool(tk.get("drum_hit") or int(tk.get("weight", 500)) >= 700)
         fkey = f"{prim_lang}_bold" if heavy else f"{prim_lang}_serif"
         fpath = font_map.get(fkey) or font_map.get(f"{prim_lang}_sans") or font_map.get("zh_sans")
-        fnt = _load_pil_font(fpath, fpx, weight=820 if heavy else 540)
+        fnt = _load_pil_font(fpath, fpx, weight=cue.get("font_weight", 820 if heavy else 540))
         txt = tk["text"]
         bb = fnt.getbbox(txt)
         tw = max(4.0, float(bb[2] - bb[0]) + max(2.0, fpx * 0.06))
@@ -917,8 +1079,10 @@ def render_kinetic_cue_rgba(cue: dict, t_abs: float, width: int, height: int,
     start_x = (lw - total_w) * 0.5
     base_y = lh * 0.5
     cur_x = start_x
+    prim_tok_masks = [] if _diag_out is not None else None
+    prim_pol = ("light_on_dark" if float(local_readability.sdr_relative_luminance(np.array(core_rgb, dtype=np.float32))) >= 0.45 else "dark_on_light") if _diag_out is not None else None
 
-    for tk, fnt, fpx, heavy, is_active, tw, th in tok_metrics:
+    for tk_idx, (tk, fnt, fpx, heavy, is_active, tw, th) in enumerate(tok_metrics):
         u = ((cur_x + tw * 0.5) - start_x) / max(1.0, total_w) - 0.5
         angle, dy = 0.0, 0.0
         if transform == "arc_up":
@@ -942,7 +1106,7 @@ def render_kinetic_cue_rgba(cue: dict, t_abs: float, width: int, height: int,
         sp_gl = Image.new("RGBA", (cw, ch_h), (0, 0, 0, 0))
         sp_co = Image.new("RGBA", (cw, ch_h), (0, 0, 0, 0))
         _draw_layered_glyph(sp_sh, sp_ct, sp_gl, sp_co, (cw // 2, ch_h // 2), tk["text"], fnt,
-                            core_rgb, contour_rgb, accent_rgb, al, heavy, is_active, scale_res, contour_boost)
+                            core_rgb, contour_rgb, accent_rgb, al, heavy, is_active, scale_res, contour_boost, cue.get("stroke_width"))
 
         if abs(angle) > 0.3:
             sp_sh = sp_sh.rotate(angle, resample=Image.Resampling.BICUBIC, expand=True)
@@ -956,6 +1120,11 @@ def render_kinetic_cue_rgba(cue: dict, t_abs: float, width: int, height: int,
         l_ct.alpha_composite(sp_ct, (px, py))
         l_gl.alpha_composite(sp_gl, (px, py))
         l_co.alpha_composite(sp_co, (px, py))
+        if prim_tok_masks is not None and tk["text"].strip():
+            # Track this token's exact core silhouette on the pre-warp (lw, lh) canvas
+            tm_im = Image.new("L", (lw, lh), 0)
+            tm_im.paste(sp_co.split()[3], (px, py))
+            prim_tok_masks.append((tk_idx, tk["text"], tm_im))
         cur_x += tw
 
     l_sh = _blur_roi_in_place(l_sh, max(1.5, 3.2 * scale_res))
@@ -966,6 +1135,14 @@ def render_kinetic_cue_rgba(cue: dict, t_abs: float, width: int, height: int,
     composed.alpha_composite(l_gl)
     composed.alpha_composite(l_co)
 
+    def _warp_img(im: Image.Image, coeffs_p=None) -> Image.Image:
+        if transform == "rotate":
+            return im.rotate(-7.5, resample=Image.Resampling.BICUBIC, expand=True)
+        if coeffs_p is not None:
+            return im.transform(im.size, Image.Transform.PERSPECTIVE, coeffs_p, resample=Image.Resampling.BICUBIC)
+        return im
+
+    persp_coeffs = None
     if transform == "rotate":
         composed = composed.rotate(-7.5, resample=Image.Resampling.BICUBIC, expand=True)
     elif transform in ("perspective_left", "perspective_right", "perspective_tilt"):
@@ -977,8 +1154,8 @@ def render_kinetic_cue_rgba(cue: dict, t_abs: float, width: int, height: int,
             dst_quad = [(cw_p * 0.04, ch_p * 0.02), (cw_p * 0.96, ch_p * 0.13), (cw_p * 0.96, ch_p * 0.87), (cw_p * 0.04, ch_p * 0.98)]
         else:
             dst_quad = [(cw_p * 0.09, ch_p * 0.10), (cw_p * 0.91, ch_p * 0.10), (cw_p * 0.98, ch_p * 0.94), (cw_p * 0.02, ch_p * 0.94)]
-        coeffs = _perspective_coeffs(src_quad, dst_quad)
-        composed = composed.transform((cw_p, ch_p), Image.Transform.PERSPECTIVE, coeffs, resample=Image.Resampling.BICUBIC)
+        persp_coeffs = _perspective_coeffs(src_quad, dst_quad)
+        composed = composed.transform((cw_p, ch_p), Image.Transform.PERSPECTIVE, persp_coeffs, resample=Image.Resampling.BICUBIC)
 
     sec_langs = [lk for lk in ("zh", "en", "ja") if lk != prim_lang and cue["langs"].get(lk)]
     # Pre-measure exact secondary line heights so ZH + EN NEVER collide or clamp onto the same y!
@@ -988,7 +1165,7 @@ def render_kinetic_cue_rgba(cue: dict, t_abs: float, width: int, height: int,
         stxt = cue["langs"][lk]
         sfpx = max(15, int(round((30 if s_idx == 0 else 22) * scale_res * cu_scale)))
         sfpath = font_map.get(f"{lk}_serif") or font_map.get(f"{lk}_sans") or font_map.get("zh_sans")
-        sfnt = _load_pil_font(sfpath, sfpx, weight=580 if s_idx == 0 else 540)
+        sfnt = _load_pil_font(sfpath, sfpx, weight=cue.get("font_weight",580 if s_idx == 0 else 540))
         bb = sfnt.getbbox(stxt)
         stw = int(bb[2] - bb[0] + 28)
         sth = max(sfpx + 8, int(bb[3] - bb[1] + 14))
@@ -1002,16 +1179,64 @@ def render_kinetic_cue_rgba(cue: dict, t_abs: float, width: int, height: int,
     tight = composed.getbbox()
     if tight:
         composed = composed.crop(tight)
+    resized_size = None
     if composed.width > width - 2*margin_x:
         target = max(1, width - 2*margin_x)
-        composed = composed.resize((target, max(1, round(composed.height*target/composed.width))),
-                                   Image.Resampling.LANCZOS)
+        resized_size = (target, max(1, round(composed.height*target/composed.width)))
+        composed = composed.resize(resized_size, Image.Resampling.LANCZOS)
     ox = max(margin_x, min(width - margin_x - composed.width, cx - composed.width // 2))
     oy = max(margin_y, min(height - margin_y - composed.height - sec_reserve_h, cy - composed.height // 2))
     prim_cx = ox + composed.width // 2
 
     # ZERO DARK BOX / ZERO DARK OVAL! Paste pure crisp glyph layers directly onto transparent overlay!
     overlay.alpha_composite(composed, (ox, oy))
+
+    diag_core = Image.new("RGBA", (width, height), (0, 0, 0, 0)) if _diag_out is not None else None
+    diag_outline = Image.new("RGBA", (width, height), (0, 0, 0, 0)) if _diag_out is not None else None
+    diag_shadow = Image.new("RGBA", (width, height), (0, 0, 0, 0)) if _diag_out is not None else None
+    diag_glow = Image.new("RGBA", (width, height), (0, 0, 0, 0)) if _diag_out is not None else None
+    diag_regions = [] if _diag_out is not None else None
+
+    if _diag_out is not None:
+        def _map_primary_layer(im: Image.Image) -> Image.Image:
+            w_im = _warp_img(im, persp_coeffs)
+            if tight:
+                w_im = w_im.crop(tight)
+            if resized_size is not None:
+                w_im = w_im.resize(resized_size, Image.Resampling.LANCZOS)
+            return w_im
+
+        diag_shadow.alpha_composite(_map_primary_layer(l_sh), (ox, oy))
+        diag_outline.alpha_composite(_map_primary_layer(l_ct), (ox, oy))
+        diag_glow.alpha_composite(_map_primary_layer(l_gl), (ox, oy))
+        diag_core.alpha_composite(_map_primary_layer(l_co), (ox, oy))
+        for tk_idx, tk_txt, tm_im in (prim_tok_masks or []):
+            mapped = _map_primary_layer(tm_im)
+            mbb = mapped.getbbox()
+            if mbb:
+                # Clip token bbox to canvas bounds and store compact bbox-local mask (never full 4K array!)
+                cx0 = max(0, ox + mbb[0])
+                cy0 = max(0, oy + mbb[1])
+                cx1 = min(width, ox + mbb[2])
+                cy1 = min(height, oy + mbb[3])
+                if cx1 > cx0 and cy1 > cy0:
+                    crop_im = mapped.crop((cx0 - ox, cy0 - oy, cx1 - ox, cy1 - oy))
+                    m_sub = np.asarray(crop_im, dtype=np.uint8) >= 96
+                    ys, xs = np.nonzero(m_sub)
+                    if len(ys) > 0:
+                        lx0, ly0, lx1, ly1 = int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
+                        diag_regions.append({
+                            "region_kind": "grapheme_cluster",
+                            "region_id": f"P{tk_idx}",
+                            "cluster_index": tk_idx,
+                            "text_span": tk_txt,
+                            "lang": prim_lang,
+                            "line_role": "primary",
+                            "ink_polarity": prim_pol,
+                            "bbox": (cx0 + lx0, cy0 + ly0, cx0 + lx1, cy0 + ly1),
+                            "mask_space": "bbox_local",
+                            "core_mask": np.ascontiguousarray(m_sub[ly0:ly1, lx0:lx1]),
+                        })
 
     sec_y = oy + composed.height + int(round(8 * scale_res))
     al_sec = int(round(248 * env_alpha))
@@ -1033,16 +1258,76 @@ def render_kinetic_cue_rgba(cue: dict, t_abs: float, width: int, height: int,
         s_co = Image.new("RGBA", (stw, sth), (0, 0, 0, 0))
         c_fill = core_rgb if s_idx == 0 else tuple(int(v * 0.94 + 12) if core_rgb[0] < 100 else int(v * 0.95) for v in core_rgb)
         _draw_layered_glyph(s_sh, s_ct, s_gl, s_co, (stw // 2, sth // 2), stxt, sfnt,
-                            c_fill, contour_rgb, accent_rgb, al_sec, False, True, scale_res, contour_boost)
+                            c_fill, contour_rgb, accent_rgb, al_sec, False, True, scale_res, contour_boost, cue.get("stroke_width"))
         s_sh = s_sh.filter(ImageFilter.GaussianBlur(radius=max(1.2, 2.4 * scale_res)))
         sx = max(margin_x, min(width - margin_x - stw, prim_cx - stw // 2))
         sy = sec_y  # Exact non-overlapping vertical progression guaranteed by pre-measured sec_reserve_h!
         overlay.alpha_composite(s_sh, (sx, sy))
         overlay.alpha_composite(s_ct, (sx, sy))
         overlay.alpha_composite(s_co, (sx, sy))
+        if _diag_out is not None:
+            diag_shadow.alpha_composite(s_sh, (sx, sy))
+            diag_outline.alpha_composite(s_ct, (sx, sy))
+            diag_core.alpha_composite(s_co, (sx, sy))
+            sec_pol = "light_on_dark" if float(local_readability.sdr_relative_luminance(np.array(c_fill, dtype=np.float32))) >= 0.45 else "dark_on_light"
+            # Slice secondary line into per-grapheme horizontal spans using exact prefix advances (compact bbox-local masks!)
+            clusters = local_readability.split_grapheme_clusters(stxt)
+            sec_local = np.asarray(s_co.split()[3], dtype=np.uint8) >= 96
+            ys_s, xs_s = np.nonzero(sec_local)
+            if len(ys_s) > 0:
+                x_left_s, x_right_s = int(xs_s.min()), int(xs_s.max()) + 1
+                total_adv = max(1.0, float(sfnt.getlength(stxt)))
+                span_w = float(x_right_s - x_left_s)
+                pref = ""
+                prev_px = x_left_s
+                for g_i, cl in enumerate(clusters):
+                    pref += cl
+                    cur_px = x_left_s + int(round(span_w * min(1.0, float(sfnt.getlength(pref)) / total_adv)))
+                    if cl.strip() and cur_px > prev_px:
+                        sl = sec_local[:, prev_px:cur_px]
+                        y_sub, x_sub = np.nonzero(sl)
+                        if len(y_sub) > 0:
+                            ly0, ly1 = int(y_sub.min()), int(y_sub.max()) + 1
+                            lx0, lx1 = int(x_sub.min()), int(x_sub.max()) + 1
+                            gx0 = max(0, sx + prev_px + lx0)
+                            gy0 = max(0, sy + ly0)
+                            gx1 = min(width, sx + prev_px + lx1)
+                            gy1 = min(height, sy + ly1)
+                            if gx1 > gx0 and gy1 > gy0:
+                                sub_m = sl[gy0 - sy:gy1 - sy, gx0 - (sx + prev_px):gx1 - (sx + prev_px)]
+                                if np.any(sub_m):
+                                    diag_regions.append({
+                                        "region_kind": "grapheme_cluster",
+                                        "region_id": f"S_{lk}_{s_idx}_{g_i}",
+                                        "cluster_index": g_i,
+                                        "text_span": cl,
+                                        "lang": lk,
+                                        "line_role": "secondary",
+                                        "ink_polarity": sec_pol,
+                                        "bbox": (gx0, gy0, gx1, gy1),
+                                        "mask_space": "bbox_local",
+                                        "core_mask": np.ascontiguousarray(sub_m),
+                                    })
+                    prev_px = cur_px
         sec_y = sy + sth + sec_gap
 
-    return overlay, (overlay.getbbox() or (0, 0, 0, 0))
+    bbox = overlay.getbbox() or (0, 0, 0, 0)
+    if _diag_out is not None:
+        _diag_out.update(
+            core_rgba=diag_core, outline_rgba=diag_outline, shadow_rgba=diag_shadow,
+            glow_rgba=diag_glow, composed_rgba=overlay, bbox=bbox, regions=diag_regions,
+        )
+    return overlay, bbox
+
+
+def render_kinetic_cue_diagnostic(cue: dict, t_abs: float, width: int, height: int,
+                                  font_map: dict[str, str],
+                                  override_env_alpha: float | None = 1.0) -> dict:
+    """Render cue with separated core/outline/shadow layers and layout-tracked cluster masks (diagnostic-only)."""
+    pack: dict = {}
+    render_kinetic_cue_rgba(cue, t_abs, width, height, font_map,
+                            override_env_alpha=override_env_alpha, _diag_out=pack)
+    return pack
 
 
 # ---------- 5. Stroke-Perimeter WCAG 2.1 Readability QC (No-Box Aware!) ----------
@@ -1313,7 +1598,11 @@ def build_kinetic_lyrics_package(lyrics_path: Path, music_data: dict, audio_path
                                  ffmpeg: str | None = None, width: int = 1280, height: int = 720,
                                  style_preset: str = "kinetic_design", enable_occlusion: bool = False,
                                  lang: str = "zh", extra_font_dirs: list[Path] | None = None,
-                                 reserve_bottom: bool = False, use_gpu: bool = True, proxy=None) -> dict:
+                                 reserve_bottom: bool = False, use_gpu: bool = True, proxy=None,
+                                 local_contrast_review: bool = False,
+                                 local_contrast_full_scan: bool = False,
+                                 local_contrast_max_frames: int = 240,
+                                 defer_local_contrast_to_render_tap: bool = False) -> dict:
     """Run complete v1.4.1 non-blocking kinetic typography pipeline."""
     out_dir.mkdir(parents=True, exist_ok=True)
     cues = parse_lyrics_file(lyrics_path)
@@ -1334,6 +1623,9 @@ def build_kinetic_lyrics_package(lyrics_path: Path, music_data: dict, audio_path
     if meta:
         meta["allow_hw"] = use_gpu
         meta["proxy"] = proxy
+        # effects.decode_frames_rgb24 explicitly tonemaps HDR streams via zscale/tonemap to BT.709 SDR
+        if meta.get("is_hdr"):
+            meta["hdr_tonemapped"] = True
     qc_rows = []
     use_pixel_renderer = bool(aligned)
     remediated_count = 0
@@ -1483,14 +1775,42 @@ def build_kinetic_lyrics_package(lyrics_path: Path, music_data: dict, audio_path
     }
     (out_dir / "lyrics_qc_summary.json").write_text(json.dumps(qc_summary, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    return {
+    result = {
         "ass_path": str(ass_path),
         "aligned_cues": aligned,
         "font_map": font_map,
         "font_audit": font_audit,
         "qc_summary": qc_summary,
         "use_pixel_renderer": use_pixel_renderer,
+        "video_meta": meta,
     }
+    rev_on, rev_full, rev_cap = local_readability.resolve_review_flags(
+        local_contrast_review, local_contrast_full_scan, local_contrast_max_frames,
+    )
+    if rev_on and not defer_local_contrast_to_render_tap:
+        result["local_contrast_review"] = local_readability.run_local_contrast_review(
+            aligned,
+            video_path=video_path,
+            timeline=timeline,
+            ffmpeg=ffmpeg,
+            width=width,
+            height=height,
+            font_map=font_map,
+            meta=meta,
+            enable_occlusion=enable_occlusion,
+            out_dir=out_dir,
+            render_diagnostic_fn=render_kinetic_cue_diagnostic,
+            fg_mask_fn=compute_foreground_subject_mask,
+            decode_frame_fn=effects.decode_frames_rgb24,
+            smootherstep_fn=effects.smootherstep,
+            full_scan=rev_full,
+            max_frames_per_cue=rev_cap,
+        )
+    elif not rev_on:
+        # Prevent stale opt-in diagnostic reports from surviving when toggling ON -> OFF on same out_dir
+        for stale in ("local_contrast_review.json", "local_contrast_review.csv"):
+            (out_dir / stale).unlink(missing_ok=True)
+    return result
 
 
 def _cue_visual_state_key(cue: dict, t_abs: float, frame_idx: int):
@@ -1521,7 +1841,7 @@ def _cue_visual_state_key(cue: dict, t_abs: float, frame_idx: int):
 
 def create_frame_overlay_compositor(aligned_cues: list[dict], width: int, height: int,
                                     enable_occlusion: bool, font_map: dict[str, str],
-                                    use_gpu: bool = True):
+                                    use_gpu: bool = True, render_tap=None):
     """Per-frame GPU-Shader-accelerated non-blocking kinetic lyric compositor with sticky texture caching
     and GPU-side `u_opacity` fade modulation (zero Pillow re-renders during fade-in/fade-out!)."""
     cues = sorted(aligned_cues, key=lambda c: float(c["start"]))
@@ -1533,12 +1853,15 @@ def create_frame_overlay_compositor(aligned_cues: list[dict], width: int, height
     def composite_frame(frame_rgb: np.ndarray, prev_rgb: np.ndarray, t_abs: float, frame_idx: int) -> np.ndarray:
         active = [c for c in cues if float(c["start"]) <= t_abs <= float(c["end"])]
         if not active:
+            if render_tap is not None:
+                render_tap.observe_frame(frame_idx, frame_rgb, frame_rgb, t_abs, None)
             return frame_rgb
 
         cur_rgb = frame_rgb
         fg_matte_f: np.ndarray | None = None
         fg_matte_u8: np.ndarray | None = None
         fg_checked = False
+        rt_state = {} if render_tap is not None else None
 
         for cue in active:
             a, b = float(cue["start"]), float(cue["end"])
@@ -1586,6 +1909,8 @@ def create_frame_overlay_compositor(aligned_cues: list[dict], width: int, height
             dy = drift - height * .0025 * phase
             if abs(dy) < .01:
                 dy = 0.
+            if rt_state is not None:
+                rt_state[id(cue)] = {"dy": dy, "fg_matte": fg_matte_f if want_occ else None}
             if gpu is not None and gpu.available:
                 blended = gpu.blend_lyric(
                     cur_rgb, ov_u8,
@@ -1621,6 +1946,8 @@ def create_frame_overlay_compositor(aligned_cues: list[dict], width: int, height
             out_rgb[y0:y1, x0:x1] = np.clip(roi_bg * (1.0 - roi_a) + roi_ov[:, :, :3] * roi_a, 0.0, 255.0).astype(np.uint8)
             cur_rgb = out_rgb
 
+        if render_tap is not None:
+            render_tap.observe_frame(frame_idx, frame_rgb, cur_rgb, t_abs, rt_state)
         return cur_rgb
 
     return composite_frame

@@ -732,6 +732,197 @@ def self_test_directory(directory: Path, page: str = "preview_report.html") -> d
         httpd.server_close()
 
 
+def build_readability_reviewer_html(
+    out_dir: Path,
+    review_report: dict,
+    *,
+    crop_thumbnails: dict[str, dict[str, str]] | None = None,
+    filename: str = "readability_reviewer.html",
+) -> Path:
+    """Write a 100% offline, keyboard-accessible HTML5 subtitle readability reviewer (v1.7.0-rc.1).
+
+    Features:
+      - Native vs 360px mobile toggle (`M` key or button).
+      - Embedded problem-glyph crop thumbnails (native + 360w).
+      - Explicit missing-frame / uncovered-gap callouts.
+      - Prev / Next issue jump buttons (`J`/`K` or ArrowLeft/ArrowRight), full ARIA keyboard focus.
+      - Strictly NEVER displays green 'PASS' styling for unknown, sampled_no_risk_found, or missing-frame cues.
+    """
+    out_dir.mkdir(parents=True, exist_ok=True)
+    thumbs = crop_thumbnails or {}
+
+    def _badge_class(st: str, has_gaps: bool) -> tuple[str, str]:
+        if st == "review":
+            return "badge-review", "REVIEW (需复核)"
+        if st == "unknown" or has_gaps:
+            return "badge-unknown", "UNKNOWN / 缺测 (不可绿灯)"
+        if st == "sampled_no_risk_found":
+            return "badge-sampled", "SAMPLED (仅抽样未见风险)"
+        if st == "primary_only_restricted":
+            return "badge-sampled", "PRIMARY ONLY (受限观测)"
+        if st == "not_applicable":
+            return "badge-na", "N/A"
+        if st == "pass":
+            return "badge-pass", "PASS (全帧完整核验通过)"
+        return "badge-unknown", html.escape(str(st))
+
+    cards_html = []
+    issue_indices = []
+    cues = review_report.get("cues") or []
+    for idx, c in enumerate(cues):
+        cid = str(c.get("cue_id", idx))
+        st_nat = str(c.get("status_native", "unknown"))
+        st_mob = str(c.get("status_mobile_360w", "unknown"))
+        gaps_rt = c.get("runtime_unobserved_frame_gaps") or []
+        gaps_uc = c.get("uncovered_frame_gaps") or []
+        gaps_tl = c.get("timeline_missing_gaps") or []
+        has_missing = bool(gaps_rt or gaps_uc or gaps_tl or not c.get("full_frame_traversal_complete"))
+        is_problem = (st_nat != "pass") or (st_mob != "pass") or has_missing
+        if is_problem:
+            issue_indices.append(idx)
+
+        cls_n, lbl_n = _badge_class(st_nat, has_missing)
+        cls_m, lbl_m = _badge_class(st_mob, has_missing)
+        rtr = c.get("reading_time_risk") or {}
+        rtr_html = ""
+        if rtr.get("status") == "review":
+            rtr_html = (
+                f'<span class="badge badge-review">阅读时长风险: {html.escape(",".join(rtr.get("reasons", [])))} '
+                f'({rtr.get("cue_duration_s")}s / {rtr.get("chars_per_sec")}字/秒)</span>'
+            )
+        th_entry = thumbs.get(cid) or {}
+        img_nat = (
+            f'<img class="crop-img view-native" src="{html.escape(th_entry["native"])}" alt="Native problem crop {html.escape(cid)}">'
+            if th_entry.get("native") else '<div class="crop-placeholder view-native">无内嵌原尺寸裁区</div>'
+        )
+        img_mob = (
+            f'<img class="crop-img view-mobile" src="{html.escape(th_entry["mobile_360w"])}" alt="360w mobile crop {html.escape(cid)}">'
+            if th_entry.get("mobile_360w") else '<div class="crop-placeholder view-mobile">无内嵌 360px 裁区</div>'
+        )
+        gap_str = f"runtime_gaps={gaps_rt} | uncovered={gaps_uc} | timeline_missing={gaps_tl}" if has_missing else "无缺测帧"
+        wf_n = html.escape(json.dumps(c.get("worst_frame_native"), ensure_ascii=False))
+        wr_n = html.escape(json.dumps(c.get("worst_region_native"), ensure_ascii=False))
+        wf_m = html.escape(json.dumps(c.get("worst_frame_mobile_360w"), ensure_ascii=False))
+        wr_m = html.escape(json.dumps(c.get("worst_region_mobile_360w"), ensure_ascii=False))
+        cards_html.append(
+            f'<article class="cue-card{" is-issue" if is_problem else ""}" id="cue-card-{idx}" '
+            f'data-idx="{idx}" data-issue="{"1" if is_problem else "0"}" tabindex="0" '
+            f'aria-label="Cue {html.escape(cid)}">'
+            f'<div class="cue-head">'
+            f'<strong>#{idx + 1} · {html.escape(cid)}</strong> '
+            f'<span class="time-pill">{c.get("start")}s – {c.get("end")}s</span> '
+            f'<span class="badge {cls_n} view-native">{lbl_n}</span>'
+            f'<span class="badge {cls_m} view-mobile">{lbl_m}</span>'
+            f'{rtr_html}'
+            f'</div>'
+            f'<div class="cue-meta">'
+            f'<span>观测口径: {html.escape(str(c.get("observation_scope")))} / {html.escape(str(c.get("sampling_mode")))}</span> · '
+            f'<span>缺测帧: <code>{html.escape(gap_str)}</code></span>'
+            f'</div>'
+            f'<div class="cue-body">'
+            f'<div class="crop-wrap">{img_nat}{img_mob}</div>'
+            f'<div class="detail-wrap">'
+            f'<div class="view-native"><div><b>原尺寸最差对比度:</b> {c.get("worst_contrast_native")} | <b>原因:</b> {html.escape(", ".join(c.get("reasons") or ["无"]))}</div>'
+            f'<div class="mono">最差帧: {wf_n} | 问题字区: {wr_n}</div></div>'
+            f'<div class="view-mobile"><div><b>360w 手机最差对比度:</b> {c.get("worst_contrast_mobile_360w")} | <b>原因:</b> {html.escape(", ".join(c.get("reasons_mobile_360w") or ["无"]))}</div>'
+            f'<div class="mono">最差帧: {wf_m} | 问题字区: {wr_m}</div></div>'
+            f'</div></div></article>'
+        )
+
+    page_html = f"""<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anime MAD Editor v1.7.0-rc.1 · 离线字幕与手机端可读性审片台</title>
+<style>
+:root {{ color-scheme: dark; --bg:#0f1117; --card:#171a23; --bd:#2b3142; --fg:#e8ecf4; --muted:#9aa4b8; }}
+* {{ box-sizing:border-box; }}
+body {{ margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--fg); padding:16px; }}
+header {{ position:sticky; top:0; z-index:20; background:#141824; border:1px solid var(--bd); border-radius:10px; padding:12px 16px; margin-bottom:16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }}
+.controls {{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; }}
+button {{ background:#263047; color:var(--fg); border:1px solid #3c4a6b; border-radius:6px; padding:6px 12px; cursor:pointer; font-size:13px; }}
+button:hover, button:focus-visible {{ outline:2px solid #7ab8ff; background:#314062; }}
+button.active {{ background:#3b6ea5; border-color:#7ab8ff; }}
+.badge {{ display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; font-weight:600; }}
+.badge-pass {{ background:#184a2c; color:#8ef0b0; border:1px solid #2b7a4b; }}
+.badge-review {{ background:#5c1f24; color:#ff9ea6; border:1px solid #a8323c; }}
+.badge-unknown {{ background:#4a3918; color:#ffd479; border:1px solid #9e7724; }}
+.badge-sampled {{ background:#2f3647; color:#b8c7e0; border:1px solid #596785; }}
+.badge-na {{ background:#262933; color:#9aa4b8; border:1px solid #444a5c; }}
+.cue-card {{ background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:12px; margin-bottom:12px; }}
+.cue-card.focused {{ border-color:#7ab8ff; box-shadow:0 0 0 2px rgba(122,184,255,0.35); }}
+.cue-head {{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:6px; }}
+.cue-meta {{ font-size:12px; color:var(--muted); margin-bottom:8px; }}
+.cue-body {{ display:grid; grid-template-columns:220px 1fr; gap:12px; align-items:start; }}
+.crop-img {{ max-width:210px; max-height:120px; border:1px solid var(--bd); border-radius:6px; background:#000; display:block; }}
+.crop-placeholder {{ width:210px; height:72px; display:flex; align-items:center; justify-content:center; border:1px dashed var(--bd); border-radius:6px; color:var(--muted); font-size:12px; }}
+.mono {{ font-family:ui-monospace,Consolas,monospace; font-size:12px; color:#c8d3e6; margin-top:6px; word-break:break-all; }}
+body.mode-native .view-mobile {{ display:none !important; }}
+body.mode-mobile .view-native {{ display:none !important; }}
+@media (max-width:720px) {{ .cue-body {{ grid-template-columns:1fr; }} }}
+</style>
+</head>
+<body class="mode-mobile">
+<header role="banner">
+  <div>
+    <strong>字幕与手机端可读性离线审片台</strong>
+    <span style="color:var(--muted);font-size:12px;margin-left:8px;">共 {len(cues)} 句 · 需关注/缺测 {len(issue_indices)} 处 · 快捷键: M 切换尺寸 · J/K 或 ←/→ 跳转问题</span>
+  </div>
+  <div class="controls" role="toolbar" aria-label="审片控制栏">
+    <button id="btn-native" type="button" aria-pressed="false" onclick="setScaleMode('native')">原尺寸 (Native)</button>
+    <button id="btn-mobile" type="button" class="active" aria-pressed="true" onclick="setScaleMode('mobile')">360px 手机端</button>
+    <button id="btn-prev" type="button" onclick="jumpIssue(-1)">← 上一处问题 (K)</button>
+    <button id="btn-next" type="button" onclick="jumpIssue(1)">下一处问题 (J) →</button>
+    <span id="issue-counter" aria-live="polite" style="font-size:12px;color:var(--muted);">0 / {len(issue_indices)}</span>
+  </div>
+</header>
+<main role="main">
+{"".join(cards_html) or '<p style="color:var(--muted)">暂无字幕诊断记录。</p>'}
+</main>
+<script>
+const ISSUE_IDS = {json.dumps(issue_indices)};
+let issueCursor = -1;
+function setScaleMode(m) {{
+  document.body.classList.toggle('mode-native', m === 'native');
+  document.body.classList.toggle('mode-mobile', m === 'mobile');
+  document.getElementById('btn-native').classList.toggle('active', m === 'native');
+  document.getElementById('btn-native').setAttribute('aria-pressed', String(m === 'native'));
+  document.getElementById('btn-mobile').classList.toggle('active', m === 'mobile');
+  document.getElementById('btn-mobile').setAttribute('aria-pressed', String(m === 'mobile'));
+}}
+function jumpIssue(delta) {{
+  if (!ISSUE_IDS.length) return;
+  issueCursor = (issueCursor + delta + ISSUE_IDS.length) % ISSUE_IDS.length;
+  const targetId = 'cue-card-' + ISSUE_IDS[issueCursor];
+  document.querySelectorAll('.cue-card.focused').forEach(el => el.classList.remove('focused'));
+  const el = document.getElementById(targetId);
+  if (el) {{
+    el.classList.add('focused');
+    el.focus();
+    el.scrollIntoView({{ behavior: 'smooth', block: 'center' }});
+  }}
+  document.getElementById('issue-counter').textContent = (issueCursor + 1) + ' / ' + ISSUE_IDS.length;
+}}
+document.addEventListener('keydown', (e) => {{
+  if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+  if (e.key === 'm' || e.key === 'M') {{
+    setScaleMode(document.body.classList.contains('mode-mobile') ? 'native' : 'mobile');
+  }} else if (e.key === 'j' || e.key === 'J' || e.key === 'ArrowRight') {{
+    e.preventDefault(); jumpIssue(1);
+  }} else if (e.key === 'k' || e.key === 'K' || e.key === 'ArrowLeft') {{
+    e.preventDefault(); jumpIssue(-1);
+  }}
+}});
+</script>
+</body>
+</html>
+"""
+    out_path = out_dir / filename
+    out_path.write_text(page_html, encoding="utf-8")
+    return out_path
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description="Offline HTTP 206 Local Server for Anime MAD Editor Preview Dashboard")
     p.add_argument("--dir", required=True, help="Directory containing preview_report.html and MP4 files")
@@ -739,7 +930,15 @@ def main() -> int:
     p.add_argument("--port", type=int, default=0, help="Localhost port (0 = auto free port)")
     p.add_argument("--no-browser", action="store_true", help="Do not launch default browser")
     p.add_argument("--self-test", action="store_true", help="Verify HTTP 200 + HTTP 206 then exit cleanly")
+    p.add_argument("--build-readability-html", type=Path, default=None,
+                   help="Optional local_contrast_review.json path to emit offline readability_reviewer.html and exit")
     a = p.parse_args()
+
+    if a.build_readability_html:
+        rep = json.loads(a.build_readability_html.read_text(encoding="utf-8"))
+        out_html = build_readability_reviewer_html(Path(a.dir), rep)
+        print(json.dumps({"ok": True, "html": str(out_html)}, ensure_ascii=False))
+        return 0
 
     if a.self_test:
         try:

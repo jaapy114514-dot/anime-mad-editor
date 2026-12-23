@@ -845,3 +845,222 @@ def analyze(a, cmd, write):
         matches=matches,
         review_queue=review_queue,
     )
+
+
+# ---------- Group D (v1.7.0-rc.1): Shot Action Phases, Separate Sync Metrics & Frame Cadence Anomaly Classifier ----------
+
+def analyze_shot_action_phases(
+    frames_or_energy,
+    *,
+    fps: float = 24.0,
+    shot_start_s: float = 0.0,
+    manual_phases: dict | None = None,
+) -> dict:
+    """Label in-shot action phases: anticipation -> contact -> reaction -> exit (or unknown if flat)."""
+    if manual_phases:
+        return {
+            "schema": "shot_action_phases.v1",
+            "status": "ok",
+            "source": "manual_annotation",
+            "fps": float(fps),
+            "shot_start_s": float(shot_start_s),
+            "phases": dict(manual_phases),
+        }
+    arr = np.asarray(frames_or_energy, dtype=np.float32)
+    if arr.ndim >= 3:
+        # Compute per-frame mean absolute inter-frame motion energy
+        if arr.ndim == 4:
+            gray = 0.2126 * arr[:, :, :, 0] + 0.7152 * arr[:, :, :, 1] + 0.0722 * arr[:, :, :, 2]
+        else:
+            gray = arr
+        if len(gray) < 4:
+            return {"schema": "shot_action_phases.v1", "status": "unknown", "reasons": ["shot_too_short"], "phases": None}
+        energy = np.concatenate([[0.0], np.mean(np.abs(np.diff(gray, axis=0)), axis=(1, 2))])
+    else:
+        energy = arr.ravel()
+        if len(energy) < 4:
+            return {"schema": "shot_action_phases.v1", "status": "unknown", "reasons": ["shot_too_short"], "phases": None}
+
+    peak_val = float(np.max(energy))
+    med_val = float(np.median(energy))
+    if peak_val < 1.5 or (peak_val - med_val) < 1.0:
+        return {
+            "schema": "shot_action_phases.v1",
+            "status": "unknown",
+            "reasons": ["insufficient_motion_peak"],
+            "peak_energy": round(peak_val, 3),
+            "phases": None,
+        }
+    contact_f = int(np.argmax(energy))
+    # Anticipation: rising lead-in before contact; Reaction: decay right after contact; Exit: tail settling
+    thr = med_val + 0.25 * (peak_val - med_val)
+    ant_start = contact_f
+    while ant_start > 0 and energy[ant_start - 1] >= thr * 0.5:
+        ant_start -= 1
+    react_end = min(len(energy) - 1, contact_f + 1)
+    while react_end < len(energy) - 1 and energy[react_end] >= thr * 0.4:
+        react_end += 1
+
+    def _f2t(fi: int) -> float:
+        return round(float(shot_start_s) + fi / max(1.0, float(fps)), 4)
+
+    return {
+        "schema": "shot_action_phases.v1",
+        "status": "ok",
+        "source": "motion_energy_heuristic",
+        "fps": float(fps),
+        "shot_start_s": float(shot_start_s),
+        "peak_energy": round(peak_val, 3),
+        "phases": {
+            "anticipation": {"start_frame": ant_start, "end_frame_excl": contact_f, "start_s": _f2t(ant_start), "end_s": _f2t(contact_f)},
+            "contact": {"frame": contact_f, "time_s": _f2t(contact_f)},
+            "reaction": {"start_frame": contact_f + 1, "end_frame_excl": react_end + 1, "start_s": _f2t(contact_f + 1), "end_s": _f2t(react_end + 1)},
+            "exit": {"start_frame": react_end + 1, "end_frame_excl": len(energy), "start_s": _f2t(react_end + 1), "end_s": _f2t(len(energy))},
+        },
+    }
+
+
+def score_action_vs_cut_sync(
+    in_shot_contact_times_s: list[float],
+    cut_times_s: list[float],
+    beat_times_s: list[float],
+    *,
+    tolerance_s: float = 0.060,
+) -> dict:
+    """Separately compute in-shot contact-to-beat hit rate vs cut-to-beat hit rate (never conflated)."""
+    beats = np.asarray(sorted(float(b) for b in beat_times_s), dtype=np.float64)
+
+    if not (0 <= tolerance_s < float("inf")) or not np.isfinite(beats).all():
+        raise ValueError("Invalid beat grid or tolerance")
+
+    def _rate(ev_times: list[float]) -> dict:
+        if not np.isfinite(ev_times).all():
+            raise ValueError("Expected finite event times")
+        if len(ev_times) == 0 or len(beats) == 0:
+            return {"count": len(ev_times), "hits": 0, "hit_rate": None, "median_abs_err_ms": None}
+        errs = [float(np.min(np.abs(beats - float(t)))) for t in ev_times]
+        hits = sum(1 for e in errs if e <= tolerance_s + 1e-12)
+        return {
+            "count": len(ev_times),
+            "hits": hits,
+            "hit_rate": round(hits / float(len(ev_times)), 4),
+            "median_abs_err_ms": round(float(np.median(errs) * 1000.0), 2),
+        }
+
+    return {
+        "schema": "action_vs_cut_sync.v1",
+        "tolerance_s": float(tolerance_s),
+        "in_shot_contact_sync": _rate(in_shot_contact_times_s),
+        "cut_on_beat_sync": _rate(cut_times_s),
+        "metrics_strictly_separated": True,
+    }
+
+
+def classify_frame_cadence_and_anomalies(
+    frames_or_diffs,
+    *,
+    src_fps: float = 24.0,
+    out_fps: float = 60.0,
+    dup_eps: float = 0.25,
+) -> dict:
+    """Distinguish normal cadence repeats (e.g. 24->60 3-2-3-2), boundary duplicates, bad/frozen frames, and motion discontinuities."""
+    arr = np.asarray(frames_or_diffs, dtype=np.float32)
+    if arr.ndim >= 3:
+        if arr.ndim == 4:
+            gray = 0.2126 * arr[:, :, :, 0] + 0.7152 * arr[:, :, :, 1] + 0.0722 * arr[:, :, :, 2]
+        else:
+            gray = arr
+        n_frames = len(gray)
+        diffs = np.mean(np.abs(np.diff(gray, axis=0)), axis=(1, 2)) if n_frames > 1 else np.array([], dtype=np.float32)
+        stds = np.std(gray, axis=(1, 2))
+    else:
+        diffs = arr.ravel()
+        n_frames = len(diffs) + 1
+        stds = np.full(n_frames, 20.0, dtype=np.float32)
+
+    max_normal_run = max(1, int(math.ceil(float(out_fps) / max(1.0, float(src_fps)))))
+    normal_repeats: list[int] = []
+    boundary_dups: list[int] = []
+    bad_frames: list[dict] = []
+    discontinuities: list[dict] = []
+
+    # Check corrupt flat/black frames (std near 0 surrounded by textured frames)
+    med_std = float(np.median(stds)) if len(stds) else 0.0
+    for i in range(n_frames):
+        if med_std >= 5.0 and stds[i] < 0.2:
+            bad_frames.append({"frame": i, "kind": "corrupt_flat_or_black_frame"})
+
+    # Walk consecutive duplicate runs (diff <= dup_eps)
+    i = 0
+    while i < len(diffs):
+        if diffs[i] <= dup_eps:
+            run_start = i
+            while i < len(diffs) and diffs[i] <= dup_eps:
+                i += 1
+            run_len = (i - run_start) + 1  # total identical frames in run
+            if run_start == 0 or i == len(diffs):
+                if run_len > max_normal_run:
+                    boundary_dups.extend(range(run_start, run_start + run_len))
+                else:
+                    normal_repeats.extend(range(run_start + 1, run_start + run_len))
+            elif run_len <= max_normal_run:
+                normal_repeats.extend(range(run_start + 1, run_start + run_len))
+            else:
+                bad_frames.append({
+                    "frame_start": run_start, "frame_end_excl": run_start + run_len,
+                    "run_len": run_len, "max_expected_cadence_run": max_normal_run,
+                    "kind": "abnormal_freeze_exceeds_cadence",
+                })
+        else:
+            i += 1
+
+    # Detect sudden motion discontinuity spikes on active (non-duplicate) transitions
+    active_d = diffs[diffs > dup_eps]
+    if len(active_d) >= 4:
+        med_d = float(np.median(active_d))
+        mad_d = float(np.median(np.abs(active_d - med_d))) + 1e-4
+        spike_thr = max(med_d * 4.5, med_d + 8.0 * mad_d, 18.0)
+        for idx, d in enumerate(diffs):
+            if d >= spike_thr:
+                discontinuities.append({"between_frames": [idx, idx + 1], "mae": round(float(d), 3), "threshold": round(spike_thr, 3)})
+
+    return {
+        "schema": "frame_cadence_anomaly.v1",
+        "frame_count": n_frames,
+        "src_fps": float(src_fps),
+        "out_fps": float(out_fps),
+        "max_expected_cadence_run": max_normal_run,
+        "normal_cadence_repeat_frames": normal_repeats,
+        "boundary_duplicate_frames": boundary_dups,
+        "bad_or_frozen_frames": bad_frames,
+        "motion_discontinuities": discontinuities,
+    }
+
+
+def evaluate_audio_shift_sensitivity(
+    contact_frame: int,
+    base_sfx_frame: int,
+    *,
+    fps: float = 24.0,
+    shifts_frames: tuple[int, ...] = (-2, 0, 2, 4),
+) -> dict:
+    """Build fixed-picture audio-shift comparison plan (-2f, 0f, +2f, +4f) without guessing perceptual preference."""
+    variants = []
+    for sh in shifts_frames:
+        sfx_f = int(base_sfx_frame) + int(sh)
+        delta_f = sfx_f - int(contact_frame)
+        variants.append({
+            "shift_frames": int(sh),
+            "shift_ms": round(int(sh) * 1000.0 / max(1.0, float(fps)), 3),
+            "picture_contact_frame_fixed": int(contact_frame),
+            "sfx_peak_frame": sfx_f,
+            "sfx_minus_contact_frames": delta_f,
+            "sfx_minus_contact_ms": round(delta_f * 1000.0 / max(1.0, float(fps)), 3),
+            "human_rating": "pending_audition",
+        })
+    return {
+        "schema": "audio_shift_sensitivity.v1",
+        "fps": float(fps),
+        "picture_locked_identical": True,
+        "variants": variants,
+    }

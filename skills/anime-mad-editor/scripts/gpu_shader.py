@@ -305,7 +305,19 @@ void main() {
     vec3 divCol = vec3(238.0 / 255.0, 244.0 / 255.0, 252.0 / 255.0);
     vec3 col = texture(u_tex0, v_uv).rgb;
 
-    if (u_mode == 0) {
+    if ((u_mode == 0 || u_mode == 1) && u_stage < 0) {
+        // An opt-in integer cut has the same centre crop and half-open divider as CPU.
+        ivec2 q = ivec2(gl_FragCoord.xy);
+        int extent = int(u_mode == 0 ? u_res.y : u_res.x);
+        int split = -u_stage-1;
+        int coord = u_mode == 0 ? q.y : q.x;
+        int width = int(round(u_divider*float(extent)));
+        int line = max(0, split-width/2);
+        int j = coord < split ? coord+(extent-split)/2 : coord-split+(extent/2)/2;
+        if (u_mode == 0) q.y = j; else q.x = j;
+        col = coord < split ? texelFetch(u_tex0,q,0).rgb : texelFetch(u_tex1,q,0).rgb;
+        if (split < extent && coord >= line && coord < line+width) col = divCol;
+    } else if (u_mode == 0) {
         float splitY = 1.0 - 0.5 * ease;
         if (v_uv.y < splitY) {
             col = sampleFit(u_tex0, vec2(v_uv.x, v_uv.y / splitY), aspect / splitY);
@@ -531,9 +543,65 @@ void main() {
 }
 """
 
+# 7th Shader (NEW v1.7.0-rc.1, opt-in isolated): Highlight Soft-Rolloff (exact 0/1 endpoint passthrough)
+HIGHLIGHT_ROLLOFF_FRAG_GLSL = """#version 330 core
+in vec2 v_uv;
+out vec4 fragColor;
+
+uniform sampler2D u_frame;
+uniform float u_knee;      // e.g. 0.72
+uniform float u_beta;      // e.g. 0.55 (0..1.2); 0 = identity
+uniform int u_domain;      // 0 = display_domain, 1 = sRGB, 2 = BT.709
+
+float srgbToLinear(float c) {
+    if (u_domain == 2) return c < 0.081 ? c/4.5 : pow((c+0.099)/1.099, 1.0/0.45);
+    return (c <= 0.04045) ? (c / 12.92) : pow((c + 0.055) / 1.055, 2.4);
+}
+float linearToSrgb(float c) {
+    if (u_domain == 2) return c < 0.018 ? c*4.5 : 1.099*pow(c, 0.45)-0.099;
+    float x = clamp(c, 0.0, 1.0);
+    return (x <= 0.0031308) ? (x * 12.92) : (1.055 * pow(x, 1.0 / 2.4) - 0.055);
+}
+
+float rolloffCurve(float v, float k, float beta) {
+    if (v <= k || v >= 1.0 || beta <= 0.0) {
+        return v;
+    }
+    float span = max(1e-6, 1.0 - k);
+    float t = clamp((v - k) / span, 0.0, 1.0);
+    float h = t - beta * t * t * (1.0 - t);
+    return k + span * h;
+}
+
+void main() {
+    vec3 col = texture(u_frame, v_uv).rgb;
+    if (u_beta <= 0.0) {
+        fragColor = vec4(col, 1.0);
+        return;
+    }
+    if (u_domain != 0) {
+        vec3 lin = vec3(srgbToLinear(col.r), srgbToLinear(col.g), srgbToLinear(col.b));
+        float peak = max(lin.r, max(lin.g, lin.b));
+        if (peak > u_knee && peak < 1.0) {
+            float newPeak = rolloffCurve(peak, u_knee, u_beta);
+            lin = lin * (newPeak / max(peak, 1e-6));
+        } else { fragColor = vec4(col, 1.0); return; }
+        vec3 outC = vec3(linearToSrgb(lin.r), linearToSrgb(lin.g), linearToSrgb(lin.b));
+        fragColor = vec4(clamp(outC, 0.0, 1.0), 1.0);
+    } else {
+        float peak = max(col.r, max(col.g, col.b));
+        if (peak > u_knee && peak < 1.0) {
+            float newPeak = rolloffCurve(peak, u_knee, u_beta);
+            col = col * (newPeak / max(peak, 1e-6));
+        }
+        fragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+    }
+}
+"""
+
 
 def validate_glsl_with_glslang(glslang_path: str | None = None) -> dict:
-    """Optionally validate all 6 bundled GLSL 330 shaders with Khronos `glslangValidator`."""
+    """Optionally validate all bundled GLSL 330 shaders, including optional highlight rolloff, with Khronos `glslangValidator`."""
     exe = glslang_path or os.environ.get("MAD_GLSLANG_BIN") or shutil.which("glslangValidator")
     if not exe:
         vk = os.environ.get("VULKAN_SDK")
@@ -553,6 +621,7 @@ def validate_glsl_with_glslang(glslang_path: str | None = None) -> dict:
             ("lyric_blend.frag", LYRIC_BLEND_FRAG_GLSL),
             ("optical_flow_lk.frag", OPTICAL_FLOW_LK_FRAG_GLSL),
             ("atmosphere_light.frag", ATMOSPHERE_LIGHT_FRAG_GLSL),
+            ("highlight_rolloff.frag", HIGHLIGHT_ROLLOFF_FRAG_GLSL),
         ]
         for fname, src in specs:
             p = Path(td) / fname
@@ -640,6 +709,7 @@ class _BaseNativeGLPipeline:
         self.prog_lyric = self._build_program(VERTEX_GLSL, LYRIC_BLEND_FRAG_GLSL, "lyric_blend")
         self.prog_flow_lk = self._build_program(VERTEX_GLSL, OPTICAL_FLOW_LK_FRAG_GLSL, "optical_flow_lk")
         self.prog_atmo = self._build_program(VERTEX_GLSL, ATMOSPHERE_LIGHT_FRAG_GLSL, "atmosphere_light")
+        self.prog_rolloff = self._build_program(VERTEX_GLSL, HIGHLIGHT_ROLLOFF_FRAG_GLSL, "highlight_rolloff")
 
         fbos = (c_uint * 2)()
         self.glGenFramebuffers(2, fbos)
@@ -880,6 +950,20 @@ class _BaseNativeGLPipeline:
         self.glUniform1f(self.glGetUniformLocation(prog, b"u_halation"), float(halation))
         self.glUniform1f(self.glGetUniformLocation(prog, b"u_vignette"), float(vignette))
         self.glUniform1f(self.glGetUniformLocation(prog, b"u_warmth"), float(warmth))
+        return self._draw_and_read(w, h)
+
+    def render_highlight_rolloff_frame(self, frame_rgb: np.ndarray, knee: float = 0.72,
+                                       beta: float = 0.55, domain_mode: int = 1) -> np.ndarray:
+        """Opt-in isolated highlight soft-rolloff shader (v1.7.0-rc.1, never called by default)."""
+        h, w = frame_rgb.shape[:2]
+        self._ensure_size(w, h)
+        self._upload_rgb(0, self.in_tex[0], frame_rgb)
+        prog = self.prog_rolloff
+        self.glUseProgram(prog)
+        self.glUniform1i(self.glGetUniformLocation(prog, b"u_frame"), 0)
+        self.glUniform1f(self.glGetUniformLocation(prog, b"u_knee"), float(knee))
+        self.glUniform1f(self.glGetUniformLocation(prog, b"u_beta"), float(beta))
+        self.glUniform1i(self.glGetUniformLocation(prog, b"u_domain"), int(domain_mode))
         return self._draw_and_read(w, h)
 
     def run_flow_lk_step(self, gray_a_u8: np.ndarray, gray_b_u8: np.ndarray,
@@ -1178,11 +1262,13 @@ class _ModernGLContext:
         self.prog_lyric = self.ctx.program(vertex_shader=VERTEX_GLSL, fragment_shader=LYRIC_BLEND_FRAG_GLSL)
         self.prog_flow_lk = self.ctx.program(vertex_shader=VERTEX_GLSL, fragment_shader=OPTICAL_FLOW_LK_FRAG_GLSL)
         self.prog_atmo = self.ctx.program(vertex_shader=VERTEX_GLSL, fragment_shader=ATMOSPHERE_LIGHT_FRAG_GLSL)
+        self.prog_rolloff = self.ctx.program(vertex_shader=VERTEX_GLSL, fragment_shader=HIGHLIGHT_ROLLOFF_FRAG_GLSL)
         self.vao_tr = self.ctx.vertex_array(self.prog_transition, [])
         self.vao_cp = self.ctx.vertex_array(self.prog_composite, [])
         self.vao_ly = self.ctx.vertex_array(self.prog_lyric, [])
         self.vao_fl = self.ctx.vertex_array(self.prog_flow_lk, [])
         self.vao_at = self.ctx.vertex_array(self.prog_atmo, [])
+        self.vao_ro = self.ctx.vertex_array(self.prog_rolloff, [])
 
         self._cur_size = (0, 0)
         self._flow_size = (0, 0)
@@ -1299,6 +1385,19 @@ class _ModernGLContext:
         self.vao_at.render(self._mgl.TRIANGLES, vertices=3)
         return np.frombuffer(self.fbo.read(components=3), dtype=np.uint8).reshape(h, w, 3).copy()
 
+    def render_highlight_rolloff_frame(self, frame_rgb: np.ndarray, knee: float = 0.72,
+                                       beta: float = 0.55, domain_mode: int = 1) -> np.ndarray:
+        h, w = frame_rgb.shape[:2]
+        self._ensure_size(w, h)
+        self._tex["in0"].write(np.ascontiguousarray(frame_rgb, dtype=np.uint8))
+        self._tex["in0"].use(0)
+        p = self.prog_rolloff
+        p["u_frame"].value = 0
+        p["u_knee"].value, p["u_beta"].value, p["u_domain"].value = float(knee), float(beta), int(domain_mode)
+        self.fbo.use()
+        self.vao_ro.render(self._mgl.TRIANGLES, vertices=3)
+        return np.frombuffer(self.fbo.read(components=3), dtype=np.uint8).reshape(h, w, 3).copy()
+
     def run_flow_lk_step(self, gray_a_u8: np.ndarray, gray_b_u8: np.ndarray,
                          prev_uv: np.ndarray, reg: float = 160.0,
                          gamma: float = 0.45) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -1409,6 +1508,8 @@ class GPUShaderService:
                     res_box["val"] = ctx.blend_lyric_frame(*args)
                 elif op == "atmosphere":
                     res_box["val"] = ctx.render_atmosphere_frame(*args)
+                elif op == "highlight_rolloff":
+                    res_box["val"] = ctx.render_highlight_rolloff_frame(*args)
                 elif op == "flow_lk":
                     res_box["val"] = ctx.run_flow_lk_step(*args)
             except Exception as exc:
@@ -1431,7 +1532,7 @@ class GPUShaderService:
         self.frames_processed += 1
         return res_box.get("val")
 
-    def render_transition_seam(self, tail_a: np.ndarray, head_b: np.ndarray, tr_type: str, direction: str) -> np.ndarray | None:
+    def render_transition_seam(self, tail_a: np.ndarray, head_b: np.ndarray, tr_type: str, direction: str, *, phase_start=0, phase_count=None) -> np.ndarray | None:
         if not self.available or tr_type not in self.TRANSITION_MODES:
             return None
         m = min(len(tail_a), len(head_b))
@@ -1440,17 +1541,19 @@ class GPUShaderService:
         h, w = tail_a.shape[1], tail_a.shape[2]
         out = np.empty((m, h, w, 3), dtype=np.uint8)
         for i in range(m):
-            u = (i + 1) / float(m + 1)
-            frame = self._call("transition", (tail_a[i], head_b[i], mode_id, u, dir_id, 1.0/(m+1)))
+            duration = m if phase_count is None else phase_count
+            u = (phase_start + i + 1) / float(duration + 1)
+            frame = self._call("transition", (tail_a[i], head_b[i], mode_id, u, dir_id, 1.0/(duration+1)))
             if frame is None:
                 return None
             out[i] = frame
         return out
 
     def render_composite(self, primary: np.ndarray, extras: list[np.ndarray], comp_type: str,
-                         divider_px: int = 4, animate: bool = True) -> np.ndarray | None:
+                         divider_px: int = 4, animate: bool = True, *, offset: int = 0, span: int | None = None, pixel_aligned: bool = False) -> np.ndarray | None:
         if not self.available or comp_type not in self.COMPOSITE_MODES:
             return None
+        total = len(primary) if span is None else span
         mode_id = self.COMPOSITE_MODES[comp_type]
         if mode_id in (0, 1, 3) and not extras:
             return None
@@ -1460,10 +1563,14 @@ class GPUShaderService:
         out = np.empty((n, h, w, 3), dtype=np.uint8)
         dur_anim = 10 if mode_id == 4 else (6 if mode_id == 5 else 8)
         for i in range(n):
-            p = min(1.0, i / max(1, min(dur_anim, n - 1))) if animate else 1.0
+            p = min(1.0, (i + offset) / max(1, min(dur_anim, total - 1))) if animate else 1.0
             f1 = extras[0][min(i, len(extras[0]) - 1)] if extras else None
             f2 = extras[1][min(i, len(extras[1]) - 1)] if len(extras) >= 2 else None
-            stage = split_stage(i, n, animate)
+            stage = split_stage(i + offset, total, animate)
+            if pixel_aligned and mode_id in (0,1):
+                size = h if mode_id == 0 else w
+                ease = p*p*p*(10.+p*(6.*p-15.))
+                stage = -round(size-ease*(size//2))-1
             frame = self._call("composite", (primary[i], f1, f2, mode_id, p, divider_px, stage))
             if frame is None:
                 return None
@@ -1482,6 +1589,12 @@ class GPUShaderService:
         if not self.available:
             return None
         return self._call("atmosphere", (frame_rgb, halation, vignette, warmth))
+
+    def render_highlight_rolloff(self, frame_rgb: np.ndarray, knee: float = 0.72,
+                                 beta: float = 0.55, domain_mode: int = 1) -> np.ndarray | None:
+        if not self.available:
+            return None
+        return self._call("highlight_rolloff", (frame_rgb, knee, beta, domain_mode))
 
     def run_flow_lk_step(self, gray_a_u8: np.ndarray, gray_b_u8: np.ndarray,
                          prev_uv: np.ndarray, reg: float = 160.0,

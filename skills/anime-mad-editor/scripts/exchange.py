@@ -46,6 +46,15 @@ def _file_uri(path_str: str | None) -> str:
         return str(path_str)
 
 
+def _event_uri(event, original):
+    if event.get("mode") != "stem":
+        return original
+    uri = event.get("media_uri","")
+    if not uri.startswith("file:///"):
+        raise ValueError("Missing local stem reference. Use the rendered rehearsal timeline")
+    return uri
+
+
 def _lanes(timeline):
     """Partition overlapping split edits so clip start times survive sequential OTIO tracks."""
     lanes = []
@@ -181,7 +190,12 @@ def export_otio(timeline: dict, out_path: Path, video_source: str = "", audio_so
     })
     for lane, events in enumerate(_lanes(timeline), 2):
         entries = [(e["start"], e["frames"], e["source"], e["kind"], e) for e in events]
-        tracks.append(_timed_track(f"A{lane} Original sound", "Audio", entries, fps, v_uri))
+        track = _timed_track(f"A{lane} Original sound", "Audio", entries, fps, v_uri)
+        for event,child in zip(events,(k for k in track["children"] if k.get("OTIO_SCHEMA")=="Clip.1")):
+            if event.get("mode") == "stem":
+                track["name"] = f"A{lane} Rehearsal sound"
+                child["media_reference"]["target_url"] = _event_uri(event,v_uri)
+        tracks.append(track)
 
     doc = {
         "OTIO_SCHEMA": "Timeline.1",
@@ -304,7 +318,12 @@ def export_fcp7_xml(timeline: dict, out_path: Path, video_source: str = "", audi
             for key, val in (("name",e["kind"]), ("duration",e["frames"]), ("start",e["start"]),
                              ("end",e["start"]+e["frames"]), ("in",src), ("out",src+e["frames"])):
                 ET.SubElement(ci,key).text = str(val)
-            ET.SubElement(ci,"file",id="file-video-1")
+            if e.get("mode") == "stem":
+                ref = ET.SubElement(ci,"file",id=f"stem-{lane}-{i}")
+                ET.SubElement(ref,"name").text = str(e["stem"])
+                ET.SubElement(ref,"pathurl").text = _event_uri(e,v_uri)
+            else:
+                ET.SubElement(ci,"file",id="file-video-1")
             source = ET.SubElement(ci, "sourcetrack")
             ET.SubElement(source, "mediatype").text = "audio"
             ET.SubElement(source, "trackindex").text = "1"

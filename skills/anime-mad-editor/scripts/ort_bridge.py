@@ -139,7 +139,7 @@ def probe_onnx_runtime() -> dict:
         try:
             r = sp.run(
                 [node, "-e", "const o=require('onnxruntime-node');console.log('OK'+JSON.stringify(o.listSupportedBackends?.().map(x=>x.name)||[]))"],
-                env=env, capture_output=True, text=True, timeout=6,
+                env=env, capture_output=True, text=True, timeout=20,
             )
             if r.returncode == 0 and "OK" in r.stdout:
                 provs = json.loads(r.stdout.split("OK")[-1].strip()) or ["cpu"]

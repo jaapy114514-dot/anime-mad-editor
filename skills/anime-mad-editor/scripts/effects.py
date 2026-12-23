@@ -479,9 +479,12 @@ def _fit_panel(frame: np.ndarray, pw: int, ph: int) -> np.ndarray:
 
 
 def apply_composite(primary: np.ndarray, extras: list[np.ndarray], comp_type: str,
-                    params: dict | None = None, use_gpu: bool = True) -> np.ndarray:
+                    params: dict | None = None, use_gpu: bool = True, *, offset: int = 0, span: int | None = None) -> np.ndarray:
     """Compose multi-source split-screens and geometric masks (GPU GLSL Shader default-ON, clean CPU fallback)."""
     params = params or {}
+    total = len(primary) if span is None else span
+    if offset < 0 or offset + len(primary) > total:
+        raise ValueError("Invalid composite frame range")
     if comp_type == "single":
         return primary.copy()
     divider = int(params.get("divider_px", 4))
@@ -497,7 +500,8 @@ def apply_composite(primary: np.ndarray, extras: list[np.ndarray], comp_type: st
     if use_gpu:
         gpu = gpu_shader.get_gpu_service()
         if gpu.available:
-            gpu_res = gpu.render_composite(primary, extras, comp_type, divider_px=divider, animate=animate)
+            gpu_res = gpu.render_composite(primary, extras, comp_type, divider_px=divider, animate=animate, offset=offset, span=total,
+                                           pixel_aligned=bool(params.get("pixel_aligned", False)))
             if gpu_res is not None:
                 return gpu_res
 
@@ -511,7 +515,7 @@ def apply_composite(primary: np.ndarray, extras: list[np.ndarray], comp_type: st
         sec = extras[0]
         half_h = h // 2
         for i in range(n):
-            p = min(1.0, (i / max(1, min(8, n - 1)))) if animate else 1.0
+            p = min(1.0, ((i + offset) / max(1, min(8, total - 1)))) if animate else 1.0
             ease = smootherstep(p)
             split_y = int(round(h - ease * half_h))
             out[i, :split_y] = _fit_panel(primary[i], w, split_y)
@@ -526,7 +530,7 @@ def apply_composite(primary: np.ndarray, extras: list[np.ndarray], comp_type: st
         sec = extras[0]
         half_w = w // 2
         for i in range(n):
-            p = min(1.0, (i / max(1, min(8, n - 1)))) if animate else 1.0
+            p = min(1.0, ((i + offset) / max(1, min(8, total - 1)))) if animate else 1.0
             ease = smootherstep(p)
             split_x = int(round(w - ease * half_w))
             out[i, :, :split_x] = _fit_panel(primary[i], split_x, h)
@@ -544,7 +548,7 @@ def apply_composite(primary: np.ndarray, extras: list[np.ndarray], comp_type: st
         p3_w = w - p1_w - p2_w
         sec1, sec2 = extras[0], extras[1]
         for i in range(n):
-            stage = gpu_shader.split_stage(i, n, animate)
+            stage = gpu_shader.split_stage(i + offset, total, animate)
             if stage == 0:
                 out[i] = primary[i]
             elif stage == 1:
@@ -565,7 +569,7 @@ def apply_composite(primary: np.ndarray, extras: list[np.ndarray], comp_type: st
         sec = extras[0]
         diag_field = xx + (yy - 0.5) * 0.34
         for i in range(n):
-            p = min(1.0, i / max(1, min(8, n - 1))) if animate else 1.0
+            p = min(1.0, (i + offset) / max(1, min(8, total - 1))) if animate else 1.0
             ease = smootherstep(p)
             thresh = 1.15 - ease * 0.65
             alpha = np.clip((diag_field - thresh) / 0.008 + 0.5, 0.0, 1.0)[:, :, None]
@@ -579,7 +583,7 @@ def apply_composite(primary: np.ndarray, extras: list[np.ndarray], comp_type: st
         dist = np.sqrt(((xx - 0.5) * aspect) ** 2 + (yy - 0.5) ** 2)
         max_r = math.hypot(0.5 * aspect, 0.5) * 1.05
         for i in range(n):
-            p = min(1.0, i / max(1, min(10, n - 1))) if animate else 1.0
+            p = min(1.0, (i + offset) / max(1, min(10, total - 1))) if animate else 1.0
             ease = smootherstep(p)
             rad = 0.16 + ease * (max_r - 0.16)
             mask = np.clip((rad - dist) / 0.015 + 0.5, 0.0, 1.0)[:, :, None]
@@ -591,7 +595,7 @@ def apply_composite(primary: np.ndarray, extras: list[np.ndarray], comp_type: st
     if comp_type == "mask_letterbox":
         bar_h = max(4, int(round(h * 0.11)))
         for i in range(n):
-            p = min(1.0, i / max(1, min(6, n - 1))) if animate else 1.0
+            p = min(1.0, (i + offset) / max(1, min(6, total - 1))) if animate else 1.0
             bh = int(round(bar_h * (smootherstep(p))))
             if bh > 0:
                 out[i, :bh] = 0
@@ -666,10 +670,13 @@ def _radial_zoom_blur(frame: np.ndarray, base_scale: float, spread: float) -> np
 
 def apply_transition_seam(tail_a: np.ndarray, head_b: np.ndarray, tr_type: str,
                           direction: str = "left", use_gpu: bool = True,
-                          onnx_flow_backend=None) -> np.ndarray:
+                          onnx_flow_backend=None, *, phase_start=0, phase_count=None) -> np.ndarray:
     """Blend `tail_a` (M frames) and `head_b` (M frames) into M seamless pro AMV transition frames.
     Runs via default-ON OpenGL GLSL Shaders when GPU is available, with automatic CPU fallback."""
     m = min(len(tail_a), len(head_b))
+    duration = phase_count if phase_count is not None else m
+    if phase_start < 0 or phase_start + m > duration:
+        raise ValueError("Invalid transition phase")
     if m <= 0 or tr_type == "hard_cut":
         return head_b[:m].copy()
 
@@ -696,7 +703,8 @@ def apply_transition_seam(tail_a: np.ndarray, head_b: np.ndarray, tr_type: str,
     if use_gpu:
         gpu = gpu_shader.get_gpu_service()
         if gpu.available:
-            gpu_res = gpu.render_transition_seam(tail_a[:m], head_b[:m], eff_tr, eff_dir)
+            gpu_res = gpu.render_transition_seam(tail_a[:m], head_b[:m], eff_tr, eff_dir,
+                                                  phase_start=phase_start, phase_count=duration)
             if gpu_res is not None:
                 return gpu_res
 
@@ -707,7 +715,7 @@ def apply_transition_seam(tail_a: np.ndarray, head_b: np.ndarray, tr_type: str,
     xx = np.linspace(0.0, 1.0, w, dtype=np.float32)[None, :]
 
     for i in range(m):
-        u = (i + 1) / float(m + 1)
+        u = (phase_start + i + 1) / float(duration + 1)
         s = smootherstep(u)
 
         if eff_tr == "whip_pan":
@@ -715,7 +723,7 @@ def apply_transition_seam(tail_a: np.ndarray, head_b: np.ndarray, tr_type: str,
             sign = -1 if eff_dir in ("left", "up", "diag") else 1
             span = w if axis == 1 else h
             # Half of a 180-degree shutter interval, capped to protect fine ink.
-            radius = 0.25 * 30 * (u * (1-u)) ** 2 / (m + 1)
+            radius = 0.25 * 30 * (u * (1-u)) ** 2 / (duration + 1)
             blur_r = round(min(34., span * min(.032, radius)))
             shift_a = round(sign * span * s)
             shift_b = round(-sign * span * (1. - s))
@@ -730,7 +738,7 @@ def apply_transition_seam(tail_a: np.ndarray, head_b: np.ndarray, tr_type: str,
             zoom_out = (eff_dir == "out")
             sc_a = (1.0 / (1.0 + 0.24 * (u ** 1.7))) if zoom_out else (1.0 + 0.28 * (u ** 1.7))
             sc_b = (1.0 + 0.22 * ((1.0 - u) ** 1.7)) if zoom_out else (1.0 + 0.24 * ((1.0 - u) ** 1.7))
-            spread = min(0.085, 0.25 * 1.7 * .28 / (m + 1)) * bell
+            spread = min(0.085, 0.25 * 1.7 * .28 / (duration + 1)) * bell
             fa = _radial_zoom_blur(tail_a[i], max(1.0, sc_a), spread)
             fb = _radial_zoom_blur(head_b[i], max(1.0, sc_b), spread)
             blend = max(0.0, min(1.0, (u - 0.30) / 0.40))
@@ -891,7 +899,7 @@ def encode_rgb_clip_atomic(ff: str, frames: np.ndarray, out_path: Path, fps: flo
         assert proc.stdin is not None
         try:
             for i in range(n):
-                proc.stdin.write(frames[i].tobytes())
+                proc.stdin.write(memoryview(np.ascontiguousarray(frames[i])).cast("B"))
         except BrokenPipeError:
             pass
         finally:
