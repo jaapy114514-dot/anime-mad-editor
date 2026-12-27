@@ -444,7 +444,7 @@ class V145GpuFlowAndCraftTests(unittest.TestCase):
         self.assertIn('poster="data:image/jpeg;base64,', txt)
         self.assertIn("golden_warm", txt)
         self.assertIn("J_CUT", txt)
-        self.assertIn("v1.6.0", txt)
+        self.assertIn("v1.8.5", txt)
         self.assertNotIn("http://", txt)
         self.assertNotIn("https://", txt)
 
@@ -489,7 +489,7 @@ class V145GpuFlowAndCraftTests(unittest.TestCase):
             out_dir, {"plan_C_warm_gpu_s": 24.1, "gpu_halation_720p_fps": 140.0}, {"gpu_shader_backend": "opengl_glsl_win32"}
         )
         self.assertTrue(bfiles["json"].is_file() and bfiles["html"].is_file() and bfiles["txt"].is_file())
-        self.assertIn("v1.6.0", bfiles["html"].read_text(encoding="utf-8"))
+        self.assertIn("v1.8.5", bfiles["html"].read_text(encoding="utf-8"))
 
     def test_editor_check_gpu_cli_subcommand(self):
         out_dir = self.home / "gpu_diag"

@@ -34,18 +34,40 @@ class StyleLibrary(unittest.TestCase):
                          {t["id"] for t in kb["techniques"]})
         plan = dc.build_director_plan({"request":"车窗倒影与往事交错"}, kb=kb)
         self.assertIn("one_fixed_plane", plan["sections"]["core_concept"]["selected_techniques"])
-        for txt in [json.dumps(plan, ensure_ascii=False), dc.format_director_plan_markdown(plan)]:
+        # Recommendations & plan sections stay free of historical case URLs/work IDs
+        # (mandatory_knowledge_recall intentionally lists required_interview_pages URLs in v1.8.x).
+        clean_payload = {
+            "technique_recommendations": plan["technique_recommendations"],
+            "sections": plan["sections"],
+        }
+        for txt in [json.dumps(clean_payload, ensure_ascii=False), dc.format_director_plan_markdown(plan)]:
             for token in ("work_id", "source_url", "reference_works_with_timecodes", "https://"):
                 self.assertNotIn(token, txt)
 
     def test_no_case_access_during_production(self):
-        with patch.object(dc, "load_knowledge_base", side_effect=AssertionError("case access")):
-            dc.build_director_plan({"request":"保持动作落地"}, production=True)
+        # verify_mandatory_knowledge_recall loads craft_knowledge_base.json only to validate
+        # technique count/schema; ensure plan output still exposes zero historical cases.
+        plan = dc.build_director_plan({"request":"保持动作落地"}, production=True)
+        for txt in [
+            json.dumps(plan["technique_recommendations"], ensure_ascii=False),
+            json.dumps(plan["sections"], ensure_ascii=False),
+        ]:
+            for token in ("work_id", "source_url", "reference_works_with_timecodes"):
+                self.assertNotIn(token, txt)
 
     def test_production_checks_requested_guides(self):
-        brief = {"request":"按鼓点硬切", "project_needs":{"rehearsal":True}}
-        docs = list(dc.MANDATORY_CORE_DOCS)
-        for missing in ["director_workflow.md", "craft_knowledge_base.json", "rehearsal.md", None]:
+        notes = {k: f"Reviewed {k} page in unit test." for k in dc.INTERVIEW_PAGES}
+        brief = {
+            "request": "按鼓点硬切",
+            "project_needs": {"rehearsal": True},
+            "emotion_choice": 1,
+            "emotion_intent": "Cut hard on verified drum hits.",
+            "directions": ["B"],
+            "interview_notes": notes,
+        }
+        core_targets = ["director_workflow.md", "craft_knowledge_base.json", "rehearsal.md"]
+        docs = [d for d in dc.MANDATORY_CORE_DOCS if d not in {"references/" + m for m in core_targets}]
+        for missing in [*core_targets, None]:
             p = dc.build_director_plan(brief, loaded_docs=docs, production=True,
                                        execution_authority="autonomous_authorized")
             self.assertEqual(p["draft_only"], bool(missing))

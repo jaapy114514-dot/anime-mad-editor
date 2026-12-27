@@ -32,27 +32,29 @@ class TestGroupGDirectorCraft(unittest.TestCase):
         self.assertTrue(partial["all_present_on_disk"])
         self.assertFalse(partial["all_mandatory_loaded"])
         self.assertFalse(partial["ready_for_full_mad_production"])
-        self.assertEqual(len(partial["missing_loaded"]), 4)
+        self.assertEqual(len(partial["missing_loaded"]), len(dc.MANDATORY_CORE_DOCS) - 2)
         self.assertIn("references/subtitles.md", partial["recommended_supplemental_docs"])
         self.assertIn("references/quality.md", partial["recommended_supplemental_docs"])
         self.assertIn("references/director_workflow.md", partial["recommended_supplemental_docs"])
 
-        # Complete load passes
+        # Complete load passes when core docs and all interview page notes are recorded
+        full_notes = {k: f"Reviewed {k} page in unit test." for k in dc.INTERVIEW_PAGES}
         full = dc.verify_mandatory_knowledge_recall(
             SKILL_ROOT,
             loaded_docs=list(dc.MANDATORY_CORE_DOCS),
+            interview_notes=full_notes,
         )
         self.assertTrue(full["all_present_on_disk"])
         self.assertTrue(full["all_mandatory_loaded"])
+        self.assertEqual(full["missing_interview_pages"], [])
         self.assertTrue(full["structured_kb_present"])
         self.assertTrue(full["ready_for_full_mad_production"])
         self.assertFalse(full["responsibility_boundary"]["python_can_replace_director_judgment"])
 
-        # SKILL.md must explicitly reference all 6 core docs, structured KB, workflow & safe defaults
+        # SKILL.md delegates the full core doc list to read_all.py & MANDATORY_CORE_DOCS
         skill_txt = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
-        for doc in dc.MANDATORY_CORE_DOCS:
-            self.assertIn(doc, skill_txt, f"SKILL.md missing mandatory doc link: {doc}")
-        self.assertIn("references/craft_knowledge_base.json", skill_txt)
+        self.assertIn("scripts/read_all.py", skill_txt)
+        self.assertIn("MANDATORY_CORE_DOCS", skill_txt)
         self.assertIn("references/director_workflow.md", skill_txt)
         self.assertIn("scripts/director_craft.py", skill_txt)
 
@@ -114,6 +116,10 @@ class TestGroupGDirectorCraft(unittest.TestCase):
             "visual_profile": {"scenes": ["narrative", "memory", "ending"]},
             "constraints": {"functional_subtitles_required": True, "no_manual_roto_budget": True},
             "motifs": ["train_platform", "sunset_sky"],
+            "emotion_choice": 1,
+            "emotion_intent": "Gradual build toward warm acceptance without forced shock.",
+            "directions": ["A", "D"],
+            "interview_notes": {k: f"Reviewed {k} page in unit test." for k in dc.INTERVIEW_PAGES},
         }
         plan_auto = dc.build_director_plan(
             brief,
@@ -328,6 +334,8 @@ class TestGroupGDirectorCraft(unittest.TestCase):
                 "music_profile": {"genre": "pop", "mood": ["nostalgic"]},
                 "visual_profile": {"scenes": ["narrative", "ending"]},
                 "constraints": {"functional_subtitles_required": True},
+                "read_docs": list(dc.MANDATORY_CORE_DOCS),
+                "interview_notes": {k: f"Reviewed {k} page in unit test." for k in dc.INTERVIEW_PAGES},
             }), encoding="utf-8")
             tl_p.write_text(json.dumps({
                 "fps": 24,
@@ -345,7 +353,7 @@ class TestGroupGDirectorCraft(unittest.TestCase):
             }), encoding="utf-8")
 
             for args in (
-                ["check-kb", "--loaded", *dc.MANDATORY_CORE_DOCS],
+                ["check-kb", "--brief", str(brief_p)],
                 ["recommend", "--brief", str(brief_p)],
                 ["plan", "--brief", str(brief_p), "--out", str(plan_p), "--out-md", str(plan_md)],
                 ["review", "--timeline", str(tl_p), "--out", str(rev_p)],

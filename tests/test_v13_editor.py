@@ -243,6 +243,7 @@ class V13EditorTests(unittest.TestCase):
             "--video", str(self.vid), "--audio", str(self.wav),
             "--out", str(out), "--width", "320", "--height", "180",
             "--start", "2.0", "--end", "17.0",
+            "--plans", "A", "B", "C",
             "--ffmpeg", FF, "--approved", "edit", "--lang", "zh",
         ], stdin=subprocess.DEVNULL, capture_output=True)
         self.assertEqual(run.returncode, 0, run.stderr.decode("utf-8", "replace"))
