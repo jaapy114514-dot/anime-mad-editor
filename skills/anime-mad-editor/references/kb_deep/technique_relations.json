@@ -1,0 +1,1788 @@
+{
+  "schema": "technique_relations.v1",
+  "version": "1.8.5",
+  "node_count": 45,
+  "edge_counts": {
+    "synergies": 163,
+    "alternatives": 70,
+    "conflicts_or_cautions": 58
+  },
+  "nodes": [
+    {
+      "id": "in_shot_action_contact_sync",
+      "index": 1,
+      "name_zh": "动作落拍（镜内接触帧对位）",
+      "category": "pacing_and_action",
+      "automation_suitability": "assisted"
+    },
+    {
+      "id": "pre_chorus_breath_and_contrast",
+      "index": 2,
+      "name_zh": "副歌前的蓄力与动静反差",
+      "category": "pacing_and_action",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "same_song_editorial_divergence",
+      "index": 3,
+      "name_zh": "同曲多案分化与滑动窗局部对齐",
+      "category": "narrative_and_camera",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "motif_return_with_state_delta",
+      "index": 4,
+      "name_zh": "意象状态增量回环",
+      "category": "narrative_and_camera",
+      "automation_suitability": "assisted"
+    },
+    {
+      "id": "delayed_revelation_and_restraint",
+      "index": 5,
+      "name_zh": "宏观延后揭示与剧透克制",
+      "category": "narrative_and_camera",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "color_temperature_lighting_arc",
+      "index": 6,
+      "name_zh": "光色冷暖与明暗情绪弧线",
+      "category": "transitions_and_lighting",
+      "automation_suitability": "assisted"
+    },
+    {
+      "id": "gaze_and_direction_continuity",
+      "index": 7,
+      "name_zh": "跨镜视线落点与运动方向连贯（眼动接力）",
+      "category": "narrative_and_camera",
+      "automation_suitability": "assisted"
+    },
+    {
+      "id": "no_box_crisp_outline_functional_subtitles",
+      "index": 8,
+      "name_zh": "无黑底框清晰轮廓功能字幕",
+      "category": "subtitle_and_typography",
+      "automation_suitability": "assisted"
+    },
+    {
+      "id": "stable_side_rail_tategaki_with_bright_guard",
+      "index": 9,
+      "name_zh": "外侧稳定竖排轨道与跨镜整句亮斑避让",
+      "category": "subtitle_and_typography",
+      "automation_suitability": "assisted"
+    },
+    {
+      "id": "section_polarity_and_letterbox_isolation",
+      "index": 10,
+      "name_zh": "乐段级字色极性切换与双语专用分区隔离",
+      "category": "subtitle_and_typography",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "artistic_foreground_text_occlusion",
+      "index": 11,
+      "name_zh": "用前景遮挡装饰性标题（前景深度穿插字效）",
+      "category": "subtitle_and_typography",
+      "automation_suitability": "do_not_automate"
+    },
+    {
+      "id": "multi_source_roto_compositing",
+      "index": 12,
+      "name_zh": "多层画面合成与遮罩复核（跨片源手工抠像同框）",
+      "category": "transitions_and_lighting",
+      "automation_suitability": "do_not_automate"
+    },
+    {
+      "id": "original_drawing_cadence_speed_ramp",
+      "index": 13,
+      "name_zh": "按原画拍律变速并保留单帧重音（禁 AI 补帧护拍变速）",
+      "category": "pacing_and_action",
+      "automation_suitability": "assisted"
+    },
+    {
+      "id": "layered_sound_and_jl_bridge",
+      "index": 14,
+      "name_zh": "分轨混音、声音先入（J-Cut）与延留（L-Cut）",
+      "category": "sound_design",
+      "automation_suitability": "assisted"
+    },
+    {
+      "id": "question_or_answer_open",
+      "index": 15,
+      "name_zh": "用未完成的动作提问，或先给结果（冷开场双路径）",
+      "category": "narrative_and_camera",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "title_shrink_vocal_release",
+      "index": 16,
+      "name_zh": "片名定轴缓缩与首唱交接实体",
+      "category": "typography",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "one_phrase_two_routes",
+      "index": 17,
+      "name_zh": "单乐句双路径对照（动作因果线 vs 环境距离线）",
+      "category": "pacing_and_action",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "memory_shutters",
+      "index": 18,
+      "name_zh": "短暗隙断续回忆与连续逼近的双轨抉择",
+      "category": "pacing_and_action",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "one_fixed_plane",
+      "index": 19,
+      "name_zh": "一主一淡轻叠画（固定主平面记忆掠过）",
+      "category": "compositing_and_motion",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "dropout_three_exits",
+      "index": 20,
+      "name_zh": "强音撤走后的三出口决策（暗场 / 空景 / 物体余动）",
+      "category": "narrative_and_camera",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "return_by_subtraction",
+      "index": 21,
+      "name_zh": "重访同一空间，用缺席表现时间（减法重返）",
+      "category": "narrative_and_camera",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "attention_relay",
+      "index": 22,
+      "name_zh": "沿动作余势把视线交给环境（感官视线接力）",
+      "category": "camera_and_staging",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "text_pause_return",
+      "index": 23,
+      "name_zh": "短字卡停顿后切回人物反应（问答字卡停顿反打）",
+      "category": "typography",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "burst_then_linger",
+      "index": 24,
+      "name_zh": "短音连切，把时间让给反应（快收慢放的连音呼吸法）",
+      "category": "pacing_and_action",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "ensemble_response_chain",
+      "index": 25,
+      "name_zh": "用接续的动作交代群像关系（发起—接应—改变因果链）",
+      "category": "narrative_and_camera",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "horizon_light_match",
+      "index": 26,
+      "name_zh": "光带与水平线跨场图形衔接",
+      "category": "transitions_and_lighting",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "memory_plane_handoff",
+      "index": 27,
+      "name_zh": "主次交接叠画（现实留存→共存换景→回忆接管）",
+      "category": "compositing_and_motion",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "memory_resolve_face",
+      "index": 28,
+      "name_zh": "叠层收束与净脸释怀（先辨表情→再退残影→独留反应）",
+      "category": "compositing_and_motion",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "lyric_anchor_over_cuts",
+      "index": 29,
+      "name_zh": "跨镜稳锚歌词与对白读位（镜变字不动）",
+      "category": "subtitle_and_typography",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "recognition_card_hierarchy",
+      "index": 30,
+      "name_zh": "可读写句卡与瞬间辨识字卡的层级区分",
+      "category": "typography",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "return_new_task",
+      "index": 31,
+      "name_zh": "重复乐句的功能递进改写（让同一句承担不同的事）",
+      "category": "narrative_and_camera",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "delayed_answer",
+      "index": 32,
+      "name_zh": "延迟解答的可回指线索链（给迟到的解释留线索）",
+      "category": "narrative_and_camera",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "active_preparation",
+      "index": 33,
+      "name_zh": "主动式叙事蓄力（收束时继续讲事）",
+      "category": "pacing_and_action",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "offset_peaks",
+      "index": 34,
+      "name_zh": "四维高点解耦与错位编排（把声音与画面的高点分别标出来）",
+      "category": "pacing_and_action",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "motif_relation",
+      "index": 35,
+      "name_zh": "意象关系改写（让意象第二次承担新关系）",
+      "category": "narrative_and_camera",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "internal_motion",
+      "index": 36,
+      "name_zh": "外部切镜与镜内动效解耦（区分切镜和内部动效）",
+      "category": "compositing_and_motion",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "transition_verb",
+      "index": 37,
+      "name_zh": "动词化叙事转场（让转场替人物完成一件事）",
+      "category": "transitions_and_lighting",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "overlay_attention",
+      "index": 38,
+      "name_zh": "叠画视线主次与先后秩序总法（让叠画有先后）",
+      "category": "compositing_and_motion",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "familiar_burst",
+      "index": 39,
+      "name_zh": "已知材料高密压缩爆发（把最密的一刻放在已知材料上）",
+      "category": "pacing_and_action",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "residue_reaction",
+      "index": 40,
+      "name_zh": "分声部退场与余音反应承接（把余音交给反应）",
+      "category": "sound",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "type_semantic_peak",
+      "index": 41,
+      "name_zh": "让字只强调当前需要读的部分（单句语义重心排版）",
+      "category": "typography",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "experience_target",
+      "index": 42,
+      "name_zh": "先确定观众离开时带走什么（体验落点锚定法）",
+      "category": "narrative_and_camera",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "pulse_or_subdivision",
+      "index": 43,
+      "name_zh": "辨别节拍加密与真实变速（主脉与细分分层法）",
+      "category": "pacing_and_action",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "remove_and_compare",
+      "index": 44,
+      "name_zh": "做一次单变量删减对照（科学 A/B 审片法）",
+      "category": "review",
+      "automation_suitability": "director_led"
+    },
+    {
+      "id": "version_or_refrain",
+      "index": 45,
+      "name_zh": "先检查素材有没有重复版本（文件拼接与歌内复唱甄别法）",
+      "category": "review",
+      "automation_suitability": "director_led"
+    }
+  ],
+  "synergies": [
+    {
+      "from": "in_shot_action_contact_sync",
+      "to": "gaze_and_direction_continuity",
+      "note": "先用视线与运动方向连贯将观众眼球送到目标位置，再由本手法完成物理接触落拍，形成无缝 Flow 动作链。"
+    },
+    {
+      "from": "in_shot_action_contact_sync",
+      "to": "pre_chorus_breath_and_contrast",
+      "note": "先通过副歌前蓄力拉长安静镜长，再在副歌首拍打出高重量动作落拍，落差倍增。"
+    },
+    {
+      "from": "in_shot_action_contact_sync",
+      "to": "original_drawing_cadence_speed_ramp",
+      "note": "当原动作预备过长但原画帧充足时，可按原画拍律轻微加速预备段并保护 1 帧冲击接触帧。"
+    },
+    {
+      "from": "in_shot_action_contact_sync",
+      "to": "burst_then_linger",
+      "note": "连续短音切镜后的最后一拍，用一个完整的镜内动作落拍加延长反应稳住全段重心。"
+    },
+    {
+      "from": "pre_chorus_breath_and_contrast",
+      "to": "active_preparation",
+      "note": "本手法定义宏观动静落差窗口，#33 确保该窗口内人物仍在完成具体小动作/心理推进而不流于假蓄力。"
+    },
+    {
+      "from": "pre_chorus_breath_and_contrast",
+      "to": "color_temperature_lighting_arc",
+      "note": "蓄力段压冷/压暗，副歌首拍切入暖光/晴空，让节奏反差与光色反差双轨共振。"
+    },
+    {
+      "from": "pre_chorus_breath_and_contrast",
+      "to": "in_shot_action_contact_sync",
+      "note": "蓄力释放后的第一拍用高重量动作接触帧落地，使积蓄张力获得实体宣泄。"
+    },
+    {
+      "from": "pre_chorus_breath_and_contrast",
+      "to": "offset_peaks",
+      "note": "蓄力后可选择让声势峰与人物理解峰轻微错位，制造比单纯爆炸更有余味的高点。"
+    },
+    {
+      "from": "same_song_editorial_divergence",
+      "to": "experience_target",
+      "note": "先明确观众离场时带走的体验落点，再用本手法检验哪一条剪辑路径最能抵达该落点。"
+    },
+    {
+      "from": "same_song_editorial_divergence",
+      "to": "one_phrase_two_routes",
+      "note": "本手法负责宏观多案架构与跨版本对齐，#17 负责微观单乐句上动作线与环境线的控制变量对照。"
+    },
+    {
+      "from": "same_song_editorial_divergence",
+      "to": "version_or_refrain",
+      "note": "局部滑动窗对齐与 #45 配合，可准确识别文件拼接重复版本与歌内真复唱。"
+    },
+    {
+      "from": "motif_return_with_state_delta",
+      "to": "color_temperature_lighting_arc",
+      "note": "用原片光色冷暖跃迁直接放大回环意象的状态差值。"
+    },
+    {
+      "from": "motif_return_with_state_delta",
+      "to": "delayed_revelation_and_restraint",
+      "note": "前段克制埋下看似平常的物件/场景，后段真相揭晓后重访同一意象，完成强烈的溯源重释。"
+    },
+    {
+      "from": "motif_return_with_state_delta",
+      "to": "return_by_subtraction",
+      "note": "当状态增量具体表现为“同机位有人缺席”时，可直接深化为 #21。"
+    },
+    {
+      "from": "motif_return_with_state_delta",
+      "to": "motif_relation",
+      "note": "当状态增量聚焦于“物件易主或动作承受者改变”时，与 #35 高度联动。"
+    },
+    {
+      "from": "delayed_revelation_and_restraint",
+      "to": "delayed_answer",
+      "note": "本手法压住宏观大真相，#32 在前段埋设精确可回指的微观物件/动作线索，二者联手使揭示既有惊喜又有迹可循。"
+    },
+    {
+      "from": "delayed_revelation_and_restraint",
+      "to": "motif_return_with_state_delta",
+      "note": "真相揭示后重访片头意象，触发最猛烈的认知重释（recontextualization）。"
+    },
+    {
+      "from": "delayed_revelation_and_restraint",
+      "to": "question_or_answer_open",
+      "note": "配合 #15 的“先问”冷开场，开篇立下温和悬念，直到后三分之一才揭晓完整答案。"
+    },
+    {
+      "from": "delayed_revelation_and_restraint",
+      "to": "active_preparation",
+      "note": "揭示前夕通过自然小动作收窄注意力，避免硬停暴露“我要反转了”。"
+    },
+    {
+      "from": "color_temperature_lighting_arc",
+      "to": "pre_chorus_breath_and_contrast",
+      "note": "副歌前收束于冷暗或单一微光长镜，副歌首拍切入暖亮晴空，使节奏落差与光色落差双重叠加。"
+    },
+    {
+      "from": "color_temperature_lighting_arc",
+      "to": "motif_return_with_state_delta",
+      "note": "同一房间或意象借助光色冷暖极性反转（如明暖变阴冷），无声传递巨大时间与情感状态差。"
+    },
+    {
+      "from": "color_temperature_lighting_arc",
+      "to": "horizon_light_match",
+      "note": "在大段落光色转变的临界切口上，借水面反光或晨曦地平线自然衔接视线与亮面。"
+    },
+    {
+      "from": "color_temperature_lighting_arc",
+      "to": "section_polarity_and_letterbox_isolation",
+      "note": "当全段由暗夜切入大亮天时，同步在乐段边界翻转变亮段字幕极性，兼顾美学与清晰度。"
+    },
+    {
+      "from": "gaze_and_direction_continuity",
+      "to": "in_shot_action_contact_sync",
+      "note": "先用视线与运动方向把眼球送到发力区，再以镜内动作接触帧落地重音，构成丝滑又有重量的动作链。"
+    },
+    {
+      "from": "gaze_and_direction_continuity",
+      "to": "horizon_light_match",
+      "note": "在空镜或风景转场段借水平线高度与光带位置延续视线落点。"
+    },
+    {
+      "from": "gaze_and_direction_continuity",
+      "to": "attention_relay",
+      "note": "在情绪由动转静时，借脚步→裙摆→乐谱→窗边人物的视线接力自然减速。"
+    },
+    {
+      "from": "gaze_and_direction_continuity",
+      "to": "transition_verb",
+      "note": "在连贯方向流的基础上赋予转场明确动作意图（推开、下坠、回首）。"
+    },
+    {
+      "from": "no_box_crisp_outline_functional_subtitles",
+      "to": "lyric_anchor_over_cuts",
+      "note": "在快切段落中借本手法清晰轮廓 + #29 跨镜固定读位，彻底稳定读者的视线坐标。"
+    },
+    {
+      "from": "no_box_crisp_outline_functional_subtitles",
+      "to": "color_temperature_lighting_arc",
+      "note": "在冷暗切向高亮日出的光色弧线中，靠干净轮廓确保字幕无缝穿越亮背景而不吞字。"
+    },
+    {
+      "from": "no_box_crisp_outline_functional_subtitles",
+      "to": "remove_and_compare",
+      "note": "在怀疑轮廓过粗或译文多余时，做“有字 vs 无字 / 轮廓粗细微调”单变量对照。"
+    },
+    {
+      "from": "stable_side_rail_tategaki_with_bright_guard",
+      "to": "no_box_crisp_outline_functional_subtitles",
+      "note": "外侧竖排承载日文诗意原词，底部无框清晰轮廓横排（#08）安静承载中文/英文译文，形成不打架的双语立体层次。"
+    },
+    {
+      "from": "stable_side_rail_tategaki_with_bright_guard",
+      "to": "color_temperature_lighting_arc",
+      "note": "在冷暗夜色或黄昏段落使用外侧竖排最显韵味，随光色转入高亮晴空时平稳交接给其他布局。"
+    },
+    {
+      "from": "stable_side_rail_tategaki_with_bright_guard",
+      "to": "text_pause_return",
+      "note": "在情绪停顿期用片刻干净底竖排字卡制造文学呼吸，再无缝交还给外侧陪伴竖排。"
+    },
+    {
+      "from": "section_polarity_and_letterbox_isolation",
+      "to": "color_temperature_lighting_arc",
+      "note": "当全片由黑夜冷段切入纯白雪原/强光段时，同步在乐段首拍做深浅字色极性反转，视听章法高度一致。"
+    },
+    {
+      "from": "section_polarity_and_letterbox_isolation",
+      "to": "lyric_anchor_over_cuts",
+      "note": "把双语歌词锁入固定底黑边或 40/60 暗栏，本身就是最彻底的跨镜稳定读位方案。"
+    },
+    {
+      "from": "section_polarity_and_letterbox_isolation",
+      "to": "recognition_card_hierarchy",
+      "note": "在纯暗栏或宽银幕切换的段落起点，可简洁安放章节编号或短认读字卡。"
+    },
+    {
+      "from": "artistic_foreground_text_occlusion",
+      "to": "no_box_crisp_outline_functional_subtitles",
+      "note": "严格分工：本手法负责中后景高设计感装饰大字，#08 负责底部稳定无遮挡的双语/对白阅读通道，兼得立体惊艳与阅读安全。"
+    },
+    {
+      "from": "artistic_foreground_text_occlusion",
+      "to": "type_semantic_peak",
+      "note": "只在整句最具转折意义的 1 个语义核心词上启用前景遮挡大字，其余辅助词保持小而克制，视觉重心瞬间聚焦。"
+    },
+    {
+      "from": "artistic_foreground_text_occlusion",
+      "to": "multi_source_roto_compositing",
+      "note": "两者共享专业级手绘 Roto / Roto Brush 冻结与边缘预乘复核管线，可在高阶风格化段落联动构建多层 2.5D 舞台。"
+    },
+    {
+      "from": "multi_source_roto_compositing",
+      "to": "artistic_foreground_text_occlusion",
+      "note": "共用同一套精细前景 Roto 遮罩，既可将装饰大字夹在异源角色身后，也能用前景人物自然擦除标题。"
+    },
+    {
+      "from": "multi_source_roto_compositing",
+      "to": "color_temperature_lighting_arc",
+      "note": "先规划全段冷暖光色走向，再据此统一异源前景与目标背景的受光色温与黑场电平，大幅削弱跨番违和感。"
+    },
+    {
+      "from": "multi_source_roto_compositing",
+      "to": "transition_verb",
+      "note": "用手工 Roto Wipe 让前景实体替角色完成一次有叙事意义的遮挡换场，而不是炫技空转。"
+    },
+    {
+      "from": "original_drawing_cadence_speed_ramp",
+      "to": "in_shot_action_contact_sync",
+      "note": "当原动作起势略长于乐句但原画充足时，用本手法温和加速起势段、保持接触帧 1× 锐利落拍，既准又有重量。"
+    },
+    {
+      "from": "original_drawing_cadence_speed_ramp",
+      "to": "gaze_and_direction_continuity",
+      "note": "在动作方向衔接的切点附近施以平滑的入出端速度匹配，让跨镜 Flow 惯性丝滑无缝。"
+    },
+    {
+      "from": "original_drawing_cadence_speed_ramp",
+      "to": "burst_then_linger",
+      "note": "连切收尾后切入高密度 1コマ 特写，施以极克制缓速让情绪滞空半秒再交予反应。"
+    },
+    {
+      "from": "layered_sound_and_jl_bridge",
+      "to": "question_or_answer_open",
+      "note": "冷开场提问式（如 M1）依赖本手法的干净分轨、J-Cut 声音先入与温和对白避让，让开场问句清晰落在简单画面与前奏之上。"
+    },
+    {
+      "from": "layered_sound_and_jl_bridge",
+      "to": "in_shot_action_contact_sync",
+      "note": "若获准叠加拟音增强物理接触，依赖本手法的频段分工与采样级对齐避免和原曲鼓点产生“咚-哒”双响或浑浊掩蔽。"
+    },
+    {
+      "from": "layered_sound_and_jl_bridge",
+      "to": "delayed_revelation_and_restraint",
+      "note": "通过先只给局部声层/远距环境声、后段再揭露完整声源的“声音悬置”，与画面延迟揭示形成双重钩子。"
+    },
+    {
+      "from": "question_or_answer_open",
+      "to": "layered_sound_and_jl_bridge",
+      "note": "若获原声授权，依靠 #14 的分轨管理、J-Cut 声先入与防抽吸避让，让开场问句与音乐前奏丝滑融合。"
+    },
+    {
+      "from": "question_or_answer_open",
+      "to": "motif_return_with_state_delta",
+      "note": "开场埋下的未完成动作或先给的车站结果，在尾声回到相似构图并改变人数/姿态/光线，形成极强首尾闭环。"
+    },
+    {
+      "from": "question_or_answer_open",
+      "to": "delayed_revelation_and_restraint",
+      "note": "“先问”开场与 #05 天然一体：开头立问不剧透，中段铺设线索与代价，后三分之一才揭晓最终答案。"
+    },
+    {
+      "from": "question_or_answer_open",
+      "to": "title_shrink_vocal_release",
+      "note": "在开场问句或简短动作完成后，接一段克制的定轴片名微缩，再在首唱换气点正式交回人物。"
+    },
+    {
+      "from": "title_shrink_vocal_release",
+      "to": "question_or_answer_open",
+      "note": "先用 #15 抛出一个 2–4 秒的冷开场提问动作抓人，再接本手法片名缓缩，兼顾留存率与仪式感。"
+    },
+    {
+      "from": "title_shrink_vocal_release",
+      "to": "recognition_card_hierarchy",
+      "note": "片头本手法给出完整居中停读片名，片尾再呼应缩小退居边角，形成首尾版式闭环（如 M1 00:17.33 vs 04:35.00）。"
+    },
+    {
+      "from": "title_shrink_vocal_release",
+      "to": "pre_chorus_breath_and_contrast",
+      "note": "共享“极简静稳蓄力 → 实体/乐段释放”的对比哲学。"
+    },
+    {
+      "from": "one_phrase_two_routes",
+      "to": "same_song_editorial_divergence",
+      "note": "#03 做全片五案宏观分流，本手法在最具争议的副歌乐句上落地精细化“动作 vs 环境”二选一实测。"
+    },
+    {
+      "from": "one_phrase_two_routes",
+      "to": "attention_relay",
+      "note": "路线 B（环境版）的核心衔接工具就是 #22（沿小物、回头、动作余势把视线自然交给环境）。"
+    },
+    {
+      "from": "one_phrase_two_routes",
+      "to": "in_shot_action_contact_sync",
+      "note": "路线 A（动作版）依靠 #01 确保冲撞动作具备真实物理重量。"
+    },
+    {
+      "from": "one_phrase_two_routes",
+      "to": "return_new_task",
+      "note": "两版思路可直接演化为第一副歌（冲撞）与终极副歌（环境回望）的递进结构。"
+    },
+    {
+      "from": "memory_shutters",
+      "to": "text_pause_return",
+      "note": "在最后一段或最关键的一段暗隙中置入一句极短关键独白字卡，随后恢复温暖实景并保留该字，完成记忆与现实的无缝桥接（M2 02:47.4）。"
+    },
+    {
+      "from": "memory_shutters",
+      "to": "gaze_and_direction_continuity",
+      "note": "跨过暗隙的相邻亮片若保持视线落点一致，观众眼睛在黑隙后零搜寻即可瞬间抓住眼神或手指。"
+    },
+    {
+      "from": "memory_shutters",
+      "to": "remove_and_compare",
+      "note": "本手法天然内置与“去掉暗隙的连续版”做删减对照的工作流。"
+    },
+    {
+      "from": "one_fixed_plane",
+      "to": "overlay_attention",
+      "note": "#38 提供双层视线唯一焦点与先后入退的通用检验准绳，与本手法形影不离。"
+    },
+    {
+      "from": "one_fixed_plane",
+      "to": "lyric_anchor_over_cuts",
+      "note": "主层稳、副层内轻切时，用 #29 把功能字幕锁死在合成后的干净暗区，零跳动。"
+    },
+    {
+      "from": "one_fixed_plane",
+      "to": "color_temperature_lighting_arc",
+      "note": "利用当下冷色与回忆暖色的天然色温差，不用高透明度就能把两层分得清清楚楚。"
+    },
+    {
+      "from": "dropout_three_exits",
+      "to": "memory_resolve_face",
+      "note": "先用 #28 让回忆残影退净独留清晰表情，再紧接本手法的暗场/空景/物体余动出口，构成最经典的终章释怀二连击（M1 03:31–03:54）。"
+    },
+    {
+      "from": "dropout_three_exits",
+      "to": "residue_reaction",
+      "note": "本手法选定三出口类型，#40 精细把控各个声部依次退场时反应镜与空景的微观停留帧数。"
+    },
+    {
+      "from": "dropout_three_exits",
+      "to": "return_by_subtraction",
+      "note": "若选择“空景出口”且该空景恰好是片头曾经有人、如今无人的旧空间，即可与 #21 融为一体倍增物哀。"
+    },
+    {
+      "from": "dropout_three_exits",
+      "to": "attention_relay",
+      "note": "选择“物体余动”或“空景出口”时，靠 #22 沿动作余势平滑把视线交给物件或环境。"
+    },
+    {
+      "from": "return_by_subtraction",
+      "to": "motif_return_with_state_delta",
+      "note": "#04 构建全片道具与状态的宏观回环，本手法将其中最催泪的空间缺席段落具象化为同机位减法重访。"
+    },
+    {
+      "from": "return_by_subtraction",
+      "to": "question_or_answer_open",
+      "note": "与开场埋下的孤独空间或手部提问首尾呼应，在结尾以“空位与留下的人”给出含蓄回答。"
+    },
+    {
+      "from": "return_by_subtraction",
+      "to": "dropout_three_exits",
+      "note": "高潮强音撤出后，将视线交予曾经热闹、如今空荡的旧地空景，让音乐减法与画面减法双重共振。"
+    },
+    {
+      "from": "return_by_subtraction",
+      "to": "residue_reaction",
+      "note": "把乐曲衰减的余音留给空景与目击者，让声音与空间缺席共同完成最后一句无声台词。"
+    },
+    {
+      "from": "attention_relay",
+      "to": "gaze_and_direction_continuity",
+      "note": "先用 #07 保证人物之间的运动方向连贯，再在动作收尾处由本手法把视线优雅地交给环境与物件。"
+    },
+    {
+      "from": "attention_relay",
+      "to": "dropout_three_exits",
+      "note": "高潮强音撤出时，沿脱手/滚远的物件余势（如 M5 随身听滚远）把视线带向静景，是最自然的减压出口之一。"
+    },
+    {
+      "from": "attention_relay",
+      "to": "horizon_light_match",
+      "note": "环境接力落脚到窗边或开阔远景后，可顺同一条光线或地平线进一步跨越大时空换场。"
+    },
+    {
+      "from": "attention_relay",
+      "to": "layered_sound_and_jl_bridge",
+      "note": "在获准干净原声时，借短 L-Cut 把最后一声脚步或琴音延留至物件镜，让听觉惯性与视觉余势完全合一。"
+    },
+    {
+      "from": "text_pause_return",
+      "to": "type_semantic_peak",
+      "note": "把整段歌词或独白中唯一改变局势的语义转折词提炼为短字卡，其余常规歌词保持退居次位，主次分明。"
+    },
+    {
+      "from": "text_pause_return",
+      "to": "recognition_card_hierarchy",
+      "note": "与全片宏观文字等级呼应：开篇片名给足 2 秒稳读，中段转折用本手法停顿反打，高潮回顾才按 #30 释放熟悉版式快闪。"
+    },
+    {
+      "from": "text_pause_return",
+      "to": "pre_chorus_breath_and_contrast",
+      "note": "在副歌前蓄力留白处插一张极克制短字卡，清场后切回人物决意抬头再炸开副歌，情绪冲击翻倍。"
+    },
+    {
+      "from": "burst_then_linger",
+      "to": "lyric_anchor_over_cuts",
+      "note": "快切期间借 #29 锁死字幕稳定基线，让“画面快切 + 文字静止”形成极佳的视觉主次与阅读舒适度。"
+    },
+    {
+      "from": "burst_then_linger",
+      "to": "gaze_and_direction_continuity",
+      "note": "短音连切里的几双眼睛沿统一视线对望或同向衔接，让零点三秒极短镜头也能丝滑可读、绝不迷向。"
+    },
+    {
+      "from": "burst_then_linger",
+      "to": "in_shot_action_contact_sync",
+      "note": "连切收尾落入停留镜后，镜内的一次落手、抬眼或触物可继续精准对准句尾主重音。"
+    },
+    {
+      "from": "burst_then_linger",
+      "to": "familiar_burst",
+      "note": "前段轻盈段用本手法做温和的 2–3 刀连切+停留，高潮失控段再升级为 #39 的高频熟悉素材短爆发，形成全片节奏递进。"
+    },
+    {
+      "from": "ensemble_response_chain",
+      "to": "gaze_and_direction_continuity",
+      "note": "#07 确保群像快速轮换时每刀视线与运动矢量严丝合缝，是群像动作链不迷向的底盘。"
+    },
+    {
+      "from": "ensemble_response_chain",
+      "to": "motif_relation",
+      "note": "通过同一件佩饰、花冠、戒圈在群像手中流转易主，将抽象的跨代或同伴羁绊实体化。"
+    },
+    {
+      "from": "ensemble_response_chain",
+      "to": "in_shot_action_contact_sync",
+      "note": "把同步脚步触地、击掌、关门合拢等物理接触帧精准落在相邻重音上，倍增团队默契感。"
+    },
+    {
+      "from": "ensemble_response_chain",
+      "to": "burst_then_linger",
+      "note": "短音连切推动伙伴接力登场，句尾骤停把宝贵时间留给回应者或交到掌心的信物。"
+    },
+    {
+      "from": "horizon_light_match",
+      "to": "color_temperature_lighting_arc",
+      "note": "固定水平线作为几何不变项，直接承载跨段落的冷暖与昼夜色温跃迁。"
+    },
+    {
+      "from": "horizon_light_match",
+      "to": "gaze_and_direction_continuity",
+      "note": "用前镜人物视线把眼睛引向亮线高度，再用光带延续视线进入新空间。"
+    },
+    {
+      "from": "horizon_light_match",
+      "to": "dropout_three_exits",
+      "note": "高潮暗场或强音撤出后，用熟悉的水平海浪/水光重新亮起完成情绪安放。"
+    },
+    {
+      "from": "horizon_light_match",
+      "to": "motif_return_with_state_delta",
+      "note": "中段快流转的海面/天际线在尾声以更充裕时长与明朗光色回返，构成意象呼应。"
+    },
+    {
+      "from": "memory_plane_handoff",
+      "to": "overlay_attention",
+      "note": "#38 保障在共存与交接最复杂的瞬间，画面依然只存在一个清晰的主焦点。"
+    },
+    {
+      "from": "memory_plane_handoff",
+      "to": "lyric_anchor_over_cuts",
+      "note": "时空由 A 渡入 B 期间，功能字幕在合成顶层保持绝对稳定读位不跳动。"
+    },
+    {
+      "from": "memory_plane_handoff",
+      "to": "memory_resolve_face",
+      "note": "常用叙事对偶组合：中段用本手法 `#27` 从现实沉入回忆时空，高潮尾声用 `#28` 把回忆碎片收敛退净、独留人物笑脸。"
+    },
+    {
+      "from": "memory_plane_handoff",
+      "to": "layered_sound_and_jl_bridge",
+      "note": "获准使用干净环境声时，可用声画错位 L-Cut/J-Cut 让现实声尾平滑渡入回忆时空。"
+    },
+    {
+      "from": "memory_resolve_face",
+      "to": "memory_plane_handoff",
+      "note": "与 #27 构成完整对称闭环：中段用 #27 从现实走入回忆，高潮末用本手法 #28 把回忆碎片收敛退净、独留人物表情。"
+    },
+    {
+      "from": "memory_resolve_face",
+      "to": "dropout_three_exits",
+      "note": "残影退净、纯净笑脸独留读完后，顺势切入 #20 的近黑沉淀、海浪空景或物件余动，余味倍增。"
+    },
+    {
+      "from": "memory_resolve_face",
+      "to": "overlay_attention",
+      "note": "严格遵守 #38 的眼位收敛与单一焦点原则，确保高潮碎片不淹没主角双眼。"
+    },
+    {
+      "from": "memory_resolve_face",
+      "to": "residue_reaction",
+      "note": "允许最后一点残影随音乐余音略晚退净，把高潮之后的反应空间交给净脸独留。"
+    },
+    {
+      "from": "lyric_anchor_over_cuts",
+      "to": "no_box_crisp_outline_functional_subtitles",
+      "note": "#08 提供无脏黑框清晰细轮廓防吞字护盾，本手法 #29 锁定跨镜稳定阅读基线，二者是功能字幕黄金搭档。"
+    },
+    {
+      "from": "lyric_anchor_over_cuts",
+      "to": "one_fixed_plane",
+      "note": "叠画共存与副层内切时，把功能字幕置于合成顶层稳住视线，完全不受副层切换影响。"
+    },
+    {
+      "from": "lyric_anchor_over_cuts",
+      "to": "memory_plane_handoff",
+      "note": "现实与回忆时空交接期间保持同一句字位不动，强化跨时空情绪连贯。"
+    },
+    {
+      "from": "lyric_anchor_over_cuts",
+      "to": "burst_then_linger",
+      "note": "底层短音快切推进人物，顶层稳锚小字静静悬停，以静制动。"
+    },
+    {
+      "from": "recognition_card_hierarchy",
+      "to": "title_shrink_vocal_release",
+      "note": "开篇可读大标题采用单变量缓慢收窄（#16），首唱落地交回画面，与结尾缩至边角形成绝佳首尾呼应。"
+    },
+    {
+      "from": "recognition_card_hierarchy",
+      "to": "text_pause_return",
+      "note": "在叙事停顿处用清晰可读的短句字卡引出人物反应反打（#23），与本手法职能分工互补。"
+    },
+    {
+      "from": "recognition_card_hierarchy",
+      "to": "type_semantic_peak",
+      "note": "把压角重字与疏密反差严格聚焦在真正改变句意的那 1 个关键词上（#41）。"
+    },
+    {
+      "from": "recognition_card_hierarchy",
+      "to": "memory_resolve_face",
+      "note": "高潮短促符号卡召回系列记忆后，迅速撤字切入 #28 收敛至纯净人物笑脸，张弛极佳。"
+    },
+    {
+      "from": "return_new_task",
+      "to": "motif_relation",
+      "note": "在重复副歌中让同一核心物件（如花冠、戒圈、牵手）换主人或换承受者，将音乐复唱与意象关系改写绑定。"
+    },
+    {
+      "from": "return_new_task",
+      "to": "type_semantic_peak",
+      "note": "各轮复唱动态调整文字重心，或从首轮强读字演化为后轮撤字留表演。"
+    },
+    {
+      "from": "return_new_task",
+      "to": "offset_peaks",
+      "note": "利用多次复唱把“声势高点”“真相理解高点”“情感告别高点”分散到不同轮次，避免挤成一团。"
+    },
+    {
+      "from": "return_new_task",
+      "to": "one_phrase_two_routes",
+      "note": "同一曲的两轮副歌可分别执行动作线与环境线，形成天然宏观递进。"
+    },
+    {
+      "from": "delayed_answer",
+      "to": "delayed_revelation_and_restraint",
+      "note": "#05 控制宏观防剧透节奏，本手法提供精确可指回前镜的微观线索链。"
+    },
+    {
+      "from": "delayed_answer",
+      "to": "transition_verb",
+      "note": "用埋设过的线索物件充当转场窗口进入解答现场（如 A 片 03:34 戒圈），让形式与因果合一。"
+    },
+    {
+      "from": "delayed_answer",
+      "to": "offset_peaks",
+      "note": "将“理解迟到答案的高点”与“声势最强高点”分开排布，收获双重情绪浪潮。"
+    },
+    {
+      "from": "delayed_answer",
+      "to": "motif_relation",
+      "note": "线索回收后，再让同一物件/动作落在新的承受者身上，进一步升华余韵。"
+    },
+    {
+      "from": "active_preparation",
+      "to": "pre_chorus_breath_and_contrast",
+      "note": "#02 负责宏观动静反差与留白架构，本手法负责在留白内部填满真正抓人的微动作与叙事推进。"
+    },
+    {
+      "from": "active_preparation",
+      "to": "delayed_revelation_and_restraint",
+      "note": "在宏观真相揭示前的收束段，通过具体小动作把观众自然引向真相入口。"
+    },
+    {
+      "from": "active_preparation",
+      "to": "in_shot_action_contact_sync",
+      "note": "收束动作把动量推到临界点后，由 #01 在高点首拍稳稳砸下物理接触。"
+    },
+    {
+      "from": "active_preparation",
+      "to": "remove_and_compare",
+      "note": "用 #44 拿掉所有预告性闪白与音效，直接检验本手法的纯叙事拉力是否真正成立。"
+    },
+    {
+      "from": "offset_peaks",
+      "to": "familiar_burst",
+      "note": "动作峰用 #39 压缩已知材料形成 1 秒高密爆发，紧接着错位切入长静默反应峰（C 片 01:45→01:49 经典连招）。"
+    },
+    {
+      "from": "offset_peaks",
+      "to": "residue_reaction",
+      "note": "将反应峰精准铺在声部逐层退出的余音上，与 #40 无缝咬合。"
+    },
+    {
+      "from": "offset_peaks",
+      "to": "delayed_answer",
+      "note": "把 #32 的迟到解答安排为独立的“理解峰”，与“声势峰”错开以获得双重震撼（A 片 02:30 vs 03:39）。"
+    },
+    {
+      "from": "offset_peaks",
+      "to": "active_preparation",
+      "note": "用 #33 蓄满前摇情感债，再由本手法将释放拆分至多个波次承接。"
+    },
+    {
+      "from": "motif_relation",
+      "to": "motif_return_with_state_delta",
+      "note": "#04 提供光色/物理状态演化，本手法叠加上最致命的“人物施受关系改写”，威力倍增。"
+    },
+    {
+      "from": "motif_relation",
+      "to": "return_new_task",
+      "note": "把意象关系改写精准落位在重复副歌/问句的末次回归中，实现音画双闭环。"
+    },
+    {
+      "from": "motif_relation",
+      "to": "return_by_subtraction",
+      "note": "当新关系体现为“同一空间里回应者已经缺席”，可与 #21 深度融合。"
+    },
+    {
+      "from": "motif_relation",
+      "to": "delayed_answer",
+      "note": "先以 #32 揭晓信物来历，紧接着以本手法把信物或花冠交回新的关系现场（A 片 03:39 → 03:56）。"
+    },
+    {
+      "from": "internal_motion",
+      "to": "pulse_or_subdivision",
+      "note": "先用 #43 判定音乐只是细分加密而非真变速，再由本手法把细分消化到外围动效或分格开窗中，主切仍守大拍。"
+    },
+    {
+      "from": "internal_motion",
+      "to": "offset_peaks",
+      "note": "高潮后用“主体锁稳相拥 + 外围微动流转”承接错位的释然高点（B 片 02:31.2）。"
+    },
+    {
+      "from": "internal_motion",
+      "to": "transition_verb",
+      "note": "分格/边界本身可进一步承担叙事转场动词（如纸边裂开、黑框化雪樱消融）。"
+    },
+    {
+      "from": "transition_verb",
+      "to": "gaze_and_direction_continuity",
+      "note": "#07 的视线落点与运动矢量连贯是本手法的一切前提，确保转场把眼睛准确送达新目标。"
+    },
+    {
+      "from": "transition_verb",
+      "to": "delayed_answer",
+      "note": "用前文埋设的线索信物充当窗口转场（A 片戒圈），直接揭开迟到答案。"
+    },
+    {
+      "from": "transition_verb",
+      "to": "remove_and_compare",
+      "note": "每次做完创意转场都用 #44 与无动效硬切对比，淘汰所有只有炫技没有增值的伪转场。"
+    },
+    {
+      "from": "transition_verb",
+      "to": "horizon_light_match",
+      "note": "在纯风景/氛围跨场段落，动词转场自然具象化为沿同一束光或地平线换场。"
+    },
+    {
+      "from": "overlay_attention",
+      "to": "one_fixed_plane",
+      "note": "本手法的唯一焦点与先后秩序直接支撑 #19 实现干净无重影的轻意识流掠过。"
+    },
+    {
+      "from": "overlay_attention",
+      "to": "memory_plane_handoff",
+      "note": "本手法确保 #27 在现实与回忆主次交换的临界几帧里不发生双脸抢镜与方向迷失。"
+    },
+    {
+      "from": "overlay_attention",
+      "to": "memory_resolve_face",
+      "note": "本手法指导 #28 在海量碎片收束回单脸时提前撤掉最亮/最乱干扰层。"
+    },
+    {
+      "from": "overlay_attention",
+      "to": "transition_verb",
+      "note": "如 A 片 03:17，本手法与 #37 联合构成“在风里借发丝换人”的经典诗意转场。"
+    },
+    {
+      "from": "familiar_burst",
+      "to": "offset_peaks",
+      "note": "本手法承担 1 秒极密动作/失控峰值，紧随其后用 #34 的错位长反应峰承载后果（C 片 01:45→01:49）。"
+    },
+    {
+      "from": "familiar_burst",
+      "to": "active_preparation",
+      "note": "先用 #33 在爆发前静看画纸/建立情感债，本手法一秒撕毁才真正令人心碎。"
+    },
+    {
+      "from": "familiar_burst",
+      "to": "residue_reaction",
+      "note": "极密爆发骤停后，由 #40 接管声部后退的漫长余波与反应。"
+    },
+    {
+      "from": "residue_reaction",
+      "to": "offset_peaks",
+      "note": "与 #34 强协同，让滞后的反应峰精准稳落在声部依次退出的余音窗口上。"
+    },
+    {
+      "from": "residue_reaction",
+      "to": "dropout_three_exits",
+      "note": "#20 选定大撤音时的出口载体（暗场/空景/余动），本手法精细把控各层声部退场与反应走完的精确时长。"
+    },
+    {
+      "from": "residue_reaction",
+      "to": "familiar_burst",
+      "note": "紧接 #39 极密爆发之后，用本手法留出沉重安静的反应余音，完成动静极值闭环。"
+    },
+    {
+      "from": "residue_reaction",
+      "to": "layered_sound_and_jl_bridge",
+      "note": "若获授权使用环境声或 L-Cut 延留人声，#14 的独立分轨与零残差混音保障余音纯净透明。"
+    },
+    {
+      "from": "type_semantic_peak",
+      "to": "no_box_crisp_outline_functional_subtitles",
+      "note": "#08 为必读功能翻译层建立无黑框清晰底线，#41 在其之上精细控制句内重词与装饰层的进退，二者互补构成完整的排版治理体系。"
+    },
+    {
+      "from": "type_semantic_peak",
+      "to": "lyric_anchor_over_cuts",
+      "note": "在高速切镜段落，用 #29 锁死主句阅读锚点不乱跳，同时用 #41 仅点亮当前需要读的语义重词，既稳眼又出重点。"
+    },
+    {
+      "from": "type_semantic_peak",
+      "to": "recognition_card_hierarchy",
+      "note": "#30 区分「阅读句」与「识别字形」，#41 进一步在具体乐句内决定哪一个词升格为视觉重心、何时彻底收回还给表演。"
+    },
+    {
+      "from": "type_semantic_peak",
+      "to": "return_new_task",
+      "note": "副歌复唱时配合 #31 从「首次用重词喊出歌词」演进为「第二次收字让角色行动接管语义」，实现视听递进。"
+    },
+    {
+      "from": "experience_target",
+      "to": "same_song_editorial_divergence",
+      "note": "#03 展开同曲多案的可能性，#42 为每一个候选方案精准定义独特的观众带走物，避免五案只是换了不同特效而体验雷同。"
+    },
+    {
+      "from": "experience_target",
+      "to": "motif_return_with_state_delta",
+      "note": "用同一核心意象在开场与结尾呈现可见状态差，是将抽象体验落点具体化给观众的最可靠视觉抓手。"
+    },
+    {
+      "from": "experience_target",
+      "to": "offset_peaks",
+      "note": "#42 帮导演分清「体验终点」未必等于「音量最高点」，配合 #34 把声势、理解与告别错开排布。"
+    },
+    {
+      "from": "experience_target",
+      "to": "remove_and_compare",
+      "note": "审片时以 #42 的体验契约为准绳，用 #44 单变量删减对照客观验证哪一版更直达目标体验。"
+    },
+    {
+      "from": "pulse_or_subdivision",
+      "to": "internal_motion",
+      "note": "#43 先从听觉确诊「此处是主脉未变的表层加密」，#36 随即在视觉上把外切镜锁死在大拍、把内部动效或外围变化交给细分拍，形成黄金搭档。"
+    },
+    {
+      "from": "pulse_or_subdivision",
+      "to": "burst_then_linger",
+      "note": "确认短暂的高密细分段落后，可用 #24 在短音连切结束后立刻拉长停留镜，避免把细分加密拖成整段疲劳轰炸。"
+    },
+    {
+      "from": "pulse_or_subdivision",
+      "to": "familiar_burst",
+      "note": "如果导演确实决定在某 1 秒极密细分段让切镜也同步追细分，必须联合 #39 确保闪过的全部是前文已经建立认知的同类材料。"
+    },
+    {
+      "from": "remove_and_compare",
+      "to": "experience_target",
+      "note": "#42 给出评判优劣的北极星（「观众带走什么」），#44 提供客观剥离测试工具，使「更好」不再靠玄学争辩。"
+    },
+    {
+      "from": "remove_and_compare",
+      "to": "overlay_attention",
+      "note": "叠画段落最容易陷入「劳动幻觉」，每处使用 #38/#19/#27 的叠画都应配合 #44 与无叠画硬切版或全程半透明版做一次原速对照。"
+    },
+    {
+      "from": "remove_and_compare",
+      "to": "transition_verb",
+      "note": "#37 的核心检验标准就是「移除动效后能说明失去的关系或节奏」，直接依赖 #44 的单变量删减验证。"
+    },
+    {
+      "from": "remove_and_compare",
+      "to": "residue_reaction",
+      "note": "在强音撤离后的反应镜长度与切点拿捏上，配合 #44 做「故意错一刀」试听对照，精准判断多停的帧数是否真的产生了心理变化。"
+    },
+    {
+      "from": "version_or_refrain",
+      "to": "return_new_task",
+      "note": "#45 先排除「文件多版本拼接」干扰、锁定真实有效的同曲递进轮次，再交由 #31 精细提炼每一次复唱究竟改变了什么叙事任务。"
+    },
+    {
+      "from": "version_or_refrain",
+      "to": "remove_and_compare",
+      "note": "当遇到包含「初版 + 修订版」的公开参考合集时，借助 #45 精准对齐两版差分点，正是绝佳的天然 #44 修订进化对照教材。"
+    }
+  ],
+  "alternatives": [
+    {
+      "from": "in_shot_action_contact_sync",
+      "to": "offset_peaks",
+      "note": "当剧情核心不是物理击打本身，而是“动作先发生、数拍后角色才意识到后果”的延迟顿悟时，改用高点错开。"
+    },
+    {
+      "from": "in_shot_action_contact_sync",
+      "to": "internal_motion",
+      "note": "当素材是静止画/漫画格无连续物理动作时，改用框内位移或外围粒子脉冲承接重音。"
+    },
+    {
+      "from": "pre_chorus_breath_and_contrast",
+      "to": "burst_then_linger",
+      "note": "当曲目预副歌不是收静而是连续短音渐强推高，且释放点适合落在“突然停住的长反应”时，改用先密后疏。"
+    },
+    {
+      "from": "pre_chorus_breath_and_contrast",
+      "to": "same_song_editorial_divergence",
+      "note": "若副歌本身更适合克制深情而非爆发，应从源头重选全片方向（如情绪路径④持续积累）而非硬套蓄力爆发公式。"
+    },
+    {
+      "from": "same_song_editorial_divergence",
+      "to": "remove_and_compare",
+      "note": "当宏观方向已确定、仅对某一局部特效/切点存疑时，改用单变量删减对照，不必重开多案。"
+    },
+    {
+      "from": "motif_return_with_state_delta",
+      "to": "return_new_task",
+      "note": "当素材中没有同一物件/同一空间的两次出现，但歌曲副歌重复回归时，改由人物行动与任务升级来承担递进。"
+    },
+    {
+      "from": "delayed_revelation_and_restraint",
+      "to": "question_or_answer_open",
+      "note": "当面对早已熟知结局的核心粉丝受众、更适合“先给结局再讲代价”的倒叙结构时，可切换为 #15 的“先答”路线。"
+    },
+    {
+      "from": "color_temperature_lighting_arc",
+      "to": "gaze_and_direction_continuity",
+      "note": "当原片全程光线恒定无昼夜反差时，改以视线方向、动作矢量与景别推进主导情绪变化。"
+    },
+    {
+      "from": "gaze_and_direction_continuity",
+      "to": "burst_then_linger",
+      "note": "当需要通过极短高对比静帧闪切（而非连续空间位移）制造冲击时，改用中心准星锁定下的短闪接长停。"
+    },
+    {
+      "from": "no_box_crisp_outline_functional_subtitles",
+      "to": "stable_side_rail_tategaki_with_bright_guard",
+      "note": "当歌曲为日系抒情曲且画面外侧存在稳定暗留白，希望营造电影/文学感竖排美学时，切换至外侧竖排并开启整句亮斑避让。"
+    },
+    {
+      "from": "no_box_crisp_outline_functional_subtitles",
+      "to": "section_polarity_and_letterbox_isolation",
+      "note": "当双语信息密集且画面本身具备或获准使用遮幅黑边/分屏留白时，改用专用分区彻底零压画面。"
+    },
+    {
+      "from": "stable_side_rail_tategaki_with_bright_guard",
+      "to": "no_box_crisp_outline_functional_subtitles",
+      "note": "当双侧都无稳定暗留白、全片偏明亮或为英文长句时，果断切回底部横排清晰轮廓。"
+    },
+    {
+      "from": "stable_side_rail_tategaki_with_bright_guard",
+      "to": "section_polarity_and_letterbox_isolation",
+      "note": "当双侧频繁扫过复杂亮物且导演接受歌词 MV 式 40/60 暗边分区时，直接划出专用阅读栏一劳永逸。"
+    },
+    {
+      "from": "section_polarity_and_letterbox_isolation",
+      "to": "no_box_crisp_outline_functional_subtitles",
+      "note": "当剧情/动作 MAD 珍视 100% 完整 16:9 画幅、委托人不愿损失额外画面（示例合计 24.44%）加黑边时，切回无框清晰轮廓全画幅字幕。"
+    },
+    {
+      "from": "section_polarity_and_letterbox_isolation",
+      "to": "stable_side_rail_tategaki_with_bright_guard",
+      "note": "当单语日文歌词希望不裁画幅、不建硬分屏暗栏而借用原片自然侧边暗留白时，改用 #09。"
+    },
+    {
+      "from": "artistic_foreground_text_occlusion",
+      "to": "title_shrink_vocal_release",
+      "note": "当片源镜头轮廓复杂难以干净抠像、或作品气质偏向克制电影感而非高饱和舞台设计时，改用简洁的中轴片名定轴缓缩。"
+    },
+    {
+      "from": "artistic_foreground_text_occlusion",
+      "to": "stable_side_rail_tategaki_with_bright_guard",
+      "note": "当歌词必须完整逐字读懂、且画面已有干净外侧留白时，改用稳定的无遮挡外侧竖排排版。"
+    },
+    {
+      "from": "multi_source_roto_compositing",
+      "to": "gaze_and_direction_continuity",
+      "note": "若跨作品交互仅需让观众感到两人在“隔空对视或对打”，用视线匹配正反打硬切往往比强行硬抠同框更自然、更省工且零边缘穿帮风险。"
+    },
+    {
+      "from": "multi_source_roto_compositing",
+      "to": "one_fixed_plane",
+      "note": "若创作目标是“记忆回响/情绪笼罩”而非实体同框，改用受控的亮度分离叠画（Screen/Luma Matte）替代逐帧硬抠。"
+    },
+    {
+      "from": "original_drawing_cadence_speed_ramp",
+      "to": "in_shot_action_contact_sync",
+      "note": "若原片原画极其稀疏（如 3コマ 静动混合）或变速必然吃掉关键姿势，直接放弃变速，改用原速滑移入出点或更换合适长度的镜头。"
+    },
+    {
+      "from": "original_drawing_cadence_speed_ramp",
+      "to": "pulse_or_subdivision",
+      "note": "若想表达音乐变“紧/急”的听感，优先通过区分主脉冲与细分拍调整切镜结构，而非强行给画面拉高倍速。"
+    },
+    {
+      "from": "layered_sound_and_jl_bridge",
+      "to": "pre_chorus_breath_and_contrast",
+      "note": "当完全没有干净的原片分轨或未获原声授权时，彻底放弃强塞原片对白/拟音，完全依托原曲自身的配器抽离、呼吸气口与静默制造情绪落差。"
+    },
+    {
+      "from": "question_or_answer_open",
+      "to": "title_shrink_vocal_release",
+      "note": "当观众已经高度熟悉原作且音乐前奏本身具有极强仪式感时，可跳过具体动作提问，直接以纯片名定轴微缩开场。"
+    },
+    {
+      "from": "question_or_answer_open",
+      "to": "in_shot_action_contact_sync",
+      "note": "对于短平快动作向或直接爆发式（情绪路径③）开场，直接用一声凌厉的镜内动作落拍抓住首屏即可。"
+    },
+    {
+      "from": "title_shrink_vocal_release",
+      "to": "text_pause_return",
+      "note": "当前奏极短（<2 秒）无法展开缓缩，或开场文字是一句对白短问句而非片名时，改用短字卡停顿后切回人物反应。"
+    },
+    {
+      "from": "one_phrase_two_routes",
+      "to": "remove_and_compare",
+      "note": "若方向早已确定无争议，只需验证某个具体镜头或特效该不该删，直接使用 #44。"
+    },
+    {
+      "from": "memory_shutters",
+      "to": "one_fixed_plane",
+      "note": "当需要回忆柔和掠过而非断续切割感、且不想引入黑帧闪烁风险时，改用一主一淡轻叠画。"
+    },
+    {
+      "from": "memory_shutters",
+      "to": "burst_then_linger",
+      "note": "当短音连切不需要黑隙分隔、直接硬切眼神与表情再停留反应更流畅时，改用 #24。"
+    },
+    {
+      "from": "one_fixed_plane",
+      "to": "memory_plane_handoff",
+      "note": "当记忆不再只是轻轻掠过，而是需要副层 B 彻底接管画面、真正走入过去时空时，改用 #27（`handoff` 模式权重升至 1.0）。"
+    },
+    {
+      "from": "one_fixed_plane",
+      "to": "memory_resolve_face",
+      "note": "当需要先堆叠大量回忆碎片再收敛退净、最终独留一张笑脸/特写时，改用 #28（`resolve` 模式）。"
+    },
+    {
+      "from": "one_fixed_plane",
+      "to": "horizon_light_match",
+      "note": "当两层实在太花难以叠清，改用单层光影/地平线匹配硬切或极短溶镜。"
+    },
+    {
+      "from": "dropout_three_exits",
+      "to": "residue_reaction",
+      "note": "当原曲高潮后撤音但仍有强烈人物情绪未消化（如 E01 水边侧脸或 C 片门口 71 帧），优先留人而非切黑或切空景。"
+    },
+    {
+      "from": "return_by_subtraction",
+      "to": "motif_relation",
+      "note": "若原片缺乏同机位空景素材，但有一件反复出现的信物/物件，改用同一物件更换主人或所处位置表达时间流逝。"
+    },
+    {
+      "from": "return_by_subtraction",
+      "to": "return_new_task",
+      "note": "若结尾主旨不是“悼念缺席”而是“继承前行”，重访同一旋律时改让主角完成一项曾经不敢做的新动作。"
+    },
+    {
+      "from": "attention_relay",
+      "to": "in_shot_action_contact_sync",
+      "note": "当剧情需要动作干净利落地收稳在人物自身上、而非转向环境留白时，直接完成镜内动作落拍即可。"
+    },
+    {
+      "from": "attention_relay",
+      "to": "residue_reaction",
+      "note": "若高潮尾音更适合留给人物眼眶微湿的直视反应而非转向环境物件，直接把余音交给人物表情。"
+    },
+    {
+      "from": "text_pause_return",
+      "to": "stable_side_rail_tategaki_with_bright_guard",
+      "note": "当音乐没有足够休止时间、或人物持续表演不可打断时，改用画面外侧稳定竖排侧栏承担短句，绝不强插全屏闪卡。"
+    },
+    {
+      "from": "text_pause_return",
+      "to": "no_box_crisp_outline_functional_subtitles",
+      "note": "当该句属于连续必读双语歌词或长句对白时，完全交由无黑块清晰描边功能字幕承担。"
+    },
+    {
+      "from": "burst_then_linger",
+      "to": "active_preparation",
+      "note": "若连续短音本身落在副歌前蓄力窗且角色有一个不可打断的完整准备动作，放弃连切，改用单镜完整演完预备动作。"
+    },
+    {
+      "from": "burst_then_linger",
+      "to": "offset_peaks",
+      "note": "若音乐强音与人物领悟反应本就应当刻意错拍以制造心理滞后感，改用高点错开处理。"
+    },
+    {
+      "from": "ensemble_response_chain",
+      "to": "delayed_answer",
+      "note": "若想刻意隐瞒托付者身份到后段再揭晓，改用 #32 先只给物件和局部手、后段才补全完整递交动作。"
+    },
+    {
+      "from": "ensemble_response_chain",
+      "to": "return_by_subtraction",
+      "note": "当群像叙事步入尾声告别、不再有人接应时，切换至同机位减法重访表现伙伴相继缺席。"
+    },
+    {
+      "from": "horizon_light_match",
+      "to": "attention_relay",
+      "note": "当素材中没有连续对齐的水平光带，但有清晰的肢体/物件余势运动（脚步→衣摆→窗外）时，改用 #22 动作接力环境。"
+    },
+    {
+      "from": "horizon_light_match",
+      "to": "memory_plane_handoff",
+      "note": "当换场不是纯粹时空流转，而是需要现实建筑边线托住回忆人物逐步接管主画面时，改用 #27。"
+    },
+    {
+      "from": "memory_plane_handoff",
+      "to": "one_fixed_plane",
+      "note": "如果人物只是短暂闪过一念、终局仍须留在当下现实 A，立即换用 `#19`（`echo` 模式，B 峰值 < 0.5 且归零）。"
+    },
+    {
+      "from": "memory_plane_handoff",
+      "to": "gaze_and_direction_continuity",
+      "note": "若 A 与 B 同时运动剧烈导致交接混乱发脏，果断放弃叠画改用动作/视线匹配硬切直接切入回忆。"
+    },
+    {
+      "from": "memory_plane_handoff",
+      "to": "horizon_light_match",
+      "note": "若两场之间有一条极佳的光带或建筑水平线，可用纯图形匹配换场替代长时双层重叠。"
+    },
+    {
+      "from": "memory_resolve_face",
+      "to": "one_fixed_plane",
+      "note": "若段落氛围本来就很轻柔、无高密回忆洪流，只需让一层薄影轻掠后退回当下，改用 `#19`。"
+    },
+    {
+      "from": "memory_resolve_face",
+      "to": "burst_then_linger",
+      "note": "若不想用叠画，可直接用单层高速短切 3–5 镜眼部/回忆，在最后一拍硬切骤停于一张纯净长停笑脸，效果同样极强且更锐利。"
+    },
+    {
+      "from": "lyric_anchor_over_cuts",
+      "to": "stable_side_rail_tategaki_with_bright_guard",
+      "note": "若单语日文歌词更适合放外侧竖排暗栏，可把跨镜稳锚迁移至外侧竖排轨（同样遵循整句锁位不跳列）。"
+    },
+    {
+      "from": "lyric_anchor_over_cuts",
+      "to": "section_polarity_and_letterbox_isolation",
+      "note": "若快切底部画面过于繁杂无共同安全留白，且获准使用宽银幕黑边，可将跨镜稳锚直接移入底部遮幅彻底隔离。"
+    },
+    {
+      "from": "recognition_card_hierarchy",
+      "to": "lyric_anchor_over_cuts",
+      "note": "当文字承载的是需要观众连续轻松读懂的完整歌词或对白时，必须回归 #29 稳锚功能字幕，绝不用符号卡替代。"
+    },
+    {
+      "from": "recognition_card_hierarchy",
+      "to": "artistic_foreground_text_occlusion",
+      "note": "若曲风偏律动流行、希望大字融入三维景深穿过人物背后而非冷峻平面字卡，改用 #11。"
+    },
+    {
+      "from": "return_new_task",
+      "to": "motif_return_with_state_delta",
+      "note": "若曲目本身没有明显重复副歌，改靠跨段落的视觉意象状态回环构建纵向演变。"
+    },
+    {
+      "from": "delayed_answer",
+      "to": "question_or_answer_open",
+      "note": "若目标观众全是熟知剧情的原作党且无需悬念，可直接用 #15“先答”开场，把中段重点转为“为这一结果付出的代价”。"
+    },
+    {
+      "from": "active_preparation",
+      "to": "burst_then_linger",
+      "note": "若预副歌编曲本身不是舒缓收束，而是急促短音群推高，改用短音连切聚焦视线后再释放。"
+    },
+    {
+      "from": "offset_peaks",
+      "to": "in_shot_action_contact_sync",
+      "note": "当追求纯感官瞬时爆裂、所有能量汇聚于单一重击帧时，优先声画动作严格同点对齐。"
+    },
+    {
+      "from": "motif_relation",
+      "to": "ensemble_response_chain",
+      "note": "若没有同一物件跨越时空的二次出现，改由多名同伴之间的连续动作发起→接应→托付来表现关系网。"
+    },
+    {
+      "from": "internal_motion",
+      "to": "burst_then_linger",
+      "note": "若没有合适的外围/分格层次且需要靠干净单层动画响应短音群，改用短音硬切眼神后留长反应。"
+    },
+    {
+      "from": "transition_verb",
+      "to": "gaze_and_direction_continuity",
+      "note": "当原画视线与动作本身已经衔接得天衣无缝，直接用最干净的零特效硬切，胜过任何画蛇添足的动效。"
+    },
+    {
+      "from": "overlay_attention",
+      "to": "horizon_light_match",
+      "note": "若两层素材实在找不到无干扰的叠画分区，果断放弃叠画，改用单层光影/线条匹配硬切。"
+    },
+    {
+      "from": "familiar_burst",
+      "to": "burst_then_linger",
+      "note": "若每个短镜都需要观众看清具体哪张脸/哪个眼神，放宽帧长至 6–10 帧改用 #24，不压到 2 帧闪切。"
+    },
+    {
+      "from": "familiar_burst",
+      "to": "memory_resolve_face",
+      "note": "若想让海量熟悉片段通过柔叠残影而非硬闪收敛回一张净脸，改用 #28。"
+    },
+    {
+      "from": "residue_reaction",
+      "to": "attention_relay",
+      "note": "若高潮后不是全声部退场，而是动作尚有物理余势在间奏里流转，改用 #22 沿动作余势滑向环境。"
+    },
+    {
+      "from": "type_semantic_peak",
+      "to": "text_pause_return",
+      "note": "当画面素材过于杂乱、无法让重词与人物表演安全共存时，改用 #23 独立短字卡短暂独占画面停顿，再干脆反打人物脸部。"
+    },
+    {
+      "from": "type_semantic_peak",
+      "to": "stable_side_rail_tategaki_with_bright_guard",
+      "note": "当全片走静谧日系散文/纯情绪流、不适合在句内频繁制造强烈大小字跳跃时，改用 #09 稳定的外侧竖排轨位整体承托歌词。"
+    },
+    {
+      "from": "experience_target",
+      "to": "question_or_answer_open",
+      "note": "若项目属于强剧情悬念短片、体验契约天然以「提问—解答」为核心，可直接落入 #15 的开场提问/先答结构细化执行。"
+    },
+    {
+      "from": "pulse_or_subdivision",
+      "to": "original_drawing_cadence_speed_ramp",
+      "note": "当需要呼应一段真实的物理加速或减慢、但手头只有一个长镜头不想通过加切破坏连贯性时，改用 #13 遵循 24fps 原画抽帧拍律做镜头内变速。"
+    },
+    {
+      "from": "remove_and_compare",
+      "to": "same_song_editorial_divergence",
+      "note": "如果连续做三次单变量减法后段落依旧乏味，说明问题不在局部加减而在整段方向选错了，应跳回 #03 更换宏观方案而非继续微调局部。"
+    },
+    {
+      "from": "version_or_refrain",
+      "to": "motif_relation",
+      "note": "若已确认视频为单曲单版结构、仅是片内意象或场景在首尾呼应重现，无需做版本封装取证，直接转向 #35 分析意象关系改写。"
+    }
+  ],
+  "conflicts_or_cautions": [
+    {
+      "from": "in_shot_action_contact_sync",
+      "to": "one_fixed_plane",
+      "note": "强物理接触落拍需要清晰锐利的单层轮廓与动量，在接触瞬间叠加半透明双曝极易削弱力量感并制造重影干扰。"
+    },
+    {
+      "from": "in_shot_action_contact_sync",
+      "to": "artistic_foreground_text_occlusion",
+      "note": "若巨型装饰字与发力肢体在同一拍争夺中心焦点，观众既看不清击打也读不完文字，须错拍分责。"
+    },
+    {
+      "from": "pre_chorus_breath_and_contrast",
+      "to": "memory_shutters",
+      "note": "如果在需要呼吸留白的蓄力段塞入高频黑帧闪切，会立刻打破安静基准线并引发视觉紧张疲劳，丧失动静落差。"
+    },
+    {
+      "from": "pre_chorus_breath_and_contrast",
+      "to": "familiar_burst",
+      "note": "极密闪帧属于峰值释放而非呼吸重置，二者应前后接力形成反差，绝不可在同一乐句里互相挤压。"
+    },
+    {
+      "from": "same_song_editorial_divergence",
+      "to": "in_shot_action_contact_sync",
+      "note": "若从 TV-Size 换为 Full 版时错误使用全局单一偏移，会导致原先精确到帧的动作接触落拍在拼接点之后全面错位。"
+    },
+    {
+      "from": "motif_return_with_state_delta",
+      "to": "familiar_burst",
+      "note": "首次植入意象绝对不能塞在 2 帧一闪而过的密集闪帧里，否则观众根本记不住，后段回环彻底失效。"
+    },
+    {
+      "from": "delayed_revelation_and_restraint",
+      "to": "familiar_burst",
+      "note": "严禁将首次揭晓的核心真相塞进超高速闪帧爆发段；真相必须先清晰可辨，之后若需情绪失控才可压缩已知材料。"
+    },
+    {
+      "from": "color_temperature_lighting_arc",
+      "to": "no_box_crisp_outline_functional_subtitles",
+      "note": "高亮逆光与日出大反差极易吞掉浅色细字，进入高明度段落时必须逐字复核轮廓与局部对比度。"
+    },
+    {
+      "from": "gaze_and_direction_continuity",
+      "to": "one_fixed_plane",
+      "note": "高速动势连切需要清晰单层轮廓，切忌与半透明长叠画混用导致方向模糊与双眼失焦。"
+    },
+    {
+      "from": "no_box_crisp_outline_functional_subtitles",
+      "to": "artistic_foreground_text_occlusion",
+      "note": "功能字幕严禁套用前景遮挡遮住必读字符或借花哨故障遮字；装饰遮挡仅限非功能性短标题（#11）。"
+    },
+    {
+      "from": "stable_side_rail_tategaki_with_bright_guard",
+      "to": "artistic_foreground_text_occlusion",
+      "note": "外侧竖排若承担必读歌词任务，严禁被前景翅膀或人物发丝半截遮断导致丢字。"
+    },
+    {
+      "from": "section_polarity_and_letterbox_isolation",
+      "to": "artistic_foreground_text_occlusion",
+      "note": "专用黑边/分屏的核心卖点就是将文字与画面彻底物理隔离，与“让文字穿插在人物背后”的遮挡美学思路相反，同段不宜混用。"
+    },
+    {
+      "from": "artistic_foreground_text_occlusion",
+      "to": "in_shot_action_contact_sync",
+      "note": "高速物理击打瞬间若同时在前景背后塞入巨型遮挡大字，文字与打击接触点会争夺第一眼注意力；须错开拍点或二选一。"
+    },
+    {
+      "from": "artistic_foreground_text_occlusion",
+      "to": "one_fixed_plane",
+      "note": "在半透明双曝叠画中再强加前景遮字，三四层轮廓互相穿透会彻底瓦解深度线索，沦为杂乱重影。"
+    },
+    {
+      "from": "multi_source_roto_compositing",
+      "to": "original_drawing_cadence_speed_ramp",
+      "note": "多层异源素材往往各自具有不同原画拍律（如前景 2コマ、背景 1コマ）；若在合成后再整体施加复杂变速，极易触发帧步进错位与空间打滑，务必先独立确定各层时间映射再做最终合成。"
+    },
+    {
+      "from": "original_drawing_cadence_speed_ramp",
+      "to": "multi_source_roto_compositing",
+      "note": "多源合成后对整体做变速会导致不同拍律的源层互相错位打滑，且容易破坏逐帧 Roto 对位，必须先定速再做最终分层抠像。"
+    },
+    {
+      "from": "original_drawing_cadence_speed_ramp",
+      "to": "pre_chorus_breath_and_contrast",
+      "note": "蓄力留白段忌用低原画强行 0.3× 慢放伪装“深情长镜”，僵硬顿挫会瞬间破坏呼吸感。"
+    },
+    {
+      "from": "layered_sound_and_jl_bridge",
+      "to": "original_drawing_cadence_speed_ramp",
+      "note": "若给带有对白或自然环境声的镜头做视频速度坡道，严禁让音频跟着视频一起拉伸变调，必须解绑音视频并独立重新核对声画关系。"
+    },
+    {
+      "from": "question_or_answer_open",
+      "to": "artistic_foreground_text_occlusion",
+      "note": "开场若试图在展示细腻手部交握或冷开场问句的同时叠加炫目立体遮挡大字，视觉重心会立即撕裂，破坏叙事肃穆感。"
+    },
+    {
+      "from": "title_shrink_vocal_release",
+      "to": "lyric_anchor_over_cuts",
+      "note": "绝对不可把本手法的“持续缩放”挪用到跨镜功能歌词正文上，功能歌词必须锁死位置与字号以保稳定阅读。"
+    },
+    {
+      "from": "one_phrase_two_routes",
+      "to": "burst_then_linger",
+      "note": "若在对照测试阶段给动作版偷偷叠加复杂快切+拟音、却给环境版随意拖静帧，会破坏公平控制变量前提。"
+    },
+    {
+      "from": "memory_shutters",
+      "to": "pre_chorus_breath_and_contrast",
+      "note": "不要把高频短暗隙放在需要静默呼吸重置感官的预副歌蓄力窗里。"
+    },
+    {
+      "from": "memory_shutters",
+      "to": "no_box_crisp_outline_functional_subtitles",
+      "note": "若功能字幕随黑隙一起断续重启动画，会彻底毁掉阅读连贯性，字幕必须独立稳定跨过暗隙。"
+    },
+    {
+      "from": "one_fixed_plane",
+      "to": "in_shot_action_contact_sync",
+      "note": "不要在需要极强物理锐度与打击重量的动作碰撞帧上保留半透明副层。"
+    },
+    {
+      "from": "one_fixed_plane",
+      "to": "artistic_foreground_text_occlusion",
+      "note": "叠画本身已经占据双层视觉带宽，再叠前景遮挡艺术巨字几乎必然造成严重信息过载与失焦。"
+    },
+    {
+      "from": "dropout_three_exits",
+      "to": "memory_shutters",
+      "note": "强音撤走后的出口暗场应是沉静单一的沉淀，不可混入高频断续黑闪打破安静余韵。"
+    },
+    {
+      "from": "return_by_subtraction",
+      "to": "one_fixed_plane",
+      "note": "在空位上全程保留逝者半透明虚影叠画会直接剧透“缺席”，削弱纯空位本身带来的冷冽冲击与观众自主发现感。"
+    },
+    {
+      "from": "return_by_subtraction",
+      "to": "burst_then_linger",
+      "note": "缺席空间需要足够辨认与回味时长，切勿将其夹塞进 7–8 帧的短音快切连闪里。"
+    },
+    {
+      "from": "attention_relay",
+      "to": "original_drawing_cadence_speed_ramp",
+      "note": "感官细节（微风吹页、水滴坠落、缓慢转焦）的真实呼吸极怕人为拉扯变速产生顿挫，优先保持 1× 原速。"
+    },
+    {
+      "from": "attention_relay",
+      "to": "artistic_foreground_text_occlusion",
+      "note": "在细微前景水滴/谱页接力时插入巨型立体遮挡标题会瞬间碾碎脆弱的感官宁静。"
+    },
+    {
+      "from": "text_pause_return",
+      "to": "lyric_anchor_over_cuts",
+      "note": "#29 追求跨快切保持字幕锚点连续不动，而本手法刻意制造全屏停顿极性切换；若在同一句内既切全屏字卡又在底部挂同句歌词，会造成严重语义重复与视线撕裂。"
+    },
+    {
+      "from": "text_pause_return",
+      "to": "memory_shutters",
+      "note": "若将极短白底字卡混入高频暗隙快门闪切中，极易在手机端产生刺眼闪光并触碰光敏安全红线。"
+    },
+    {
+      "from": "burst_then_linger",
+      "to": "text_pause_return",
+      "note": "短音连切已占满高视觉节奏密度，若在连切中间硬插独立字卡，既读不完文字又会彻底打乱连音律动。"
+    },
+    {
+      "from": "burst_then_linger",
+      "to": "one_fixed_plane",
+      "note": "6–10 帧的快速眼部连切经不起半透明叠画重影干扰，须保持清晰单层。"
+    },
+    {
+      "from": "ensemble_response_chain",
+      "to": "multi_source_roto_compositing",
+      "note": "若误用粗劣抠像把不同时空人物强拼进同一假画面，反而违背“不伪造同场互动”的叙事诚实原则。"
+    },
+    {
+      "from": "ensemble_response_chain",
+      "to": "memory_shutters",
+      "note": "在交待“谁把什么交给了谁”的关键因果链中插入过密黑场暗隙快门，极易割断掌心交接与人物关系辨识。"
+    },
+    {
+      "from": "horizon_light_match",
+      "to": "artistic_foreground_text_occlusion",
+      "note": "居中或横跨中线的巨型装饰大字会直接拦腰斩断水平光路，破坏引导感。"
+    },
+    {
+      "from": "memory_plane_handoff",
+      "to": "in_shot_action_contact_sync",
+      "note": "严禁把长跨度主次交接叠画压在需要锐利物理打击感的动作接触帧或用户锁定的鼓点硬切边界上。"
+    },
+    {
+      "from": "memory_resolve_face",
+      "to": "recognition_card_hierarchy",
+      "note": "若密集 1 帧标题闪卡已放在洪流前段，进入本手法收束表情阶段必须立刻停掉闪字，绝不让字卡盖住笑脸。"
+    },
+    {
+      "from": "lyric_anchor_over_cuts",
+      "to": "recognition_card_hierarchy",
+      "note": "若同时出现全屏高冲击辨识闪字卡与底部稳锚小字，必须明确视觉主次或错开出现，避免两套文字在同一毫秒互相抢读。"
+    },
+    {
+      "from": "recognition_card_hierarchy",
+      "to": "no_box_crisp_outline_functional_subtitles",
+      "note": "若同时存在全屏辨识卡与底部功能字幕，须明确视觉让位与底边留空，切忌两套字叠在一起抢眼。"
+    },
+    {
+      "from": "return_new_task",
+      "to": "version_or_refrain",
+      "note": "在分析参考片或长素材时，必须先用 #45 分清“曲内真实复唱”与“作者/文件把同一支短片拼接播了三遍”，不可把文件拼接错当成复唱公式。"
+    },
+    {
+      "from": "delayed_answer",
+      "to": "familiar_burst",
+      "note": "无论线索埋设还是迟到解答，都严禁塞入 2 帧一闪的密集爆发段——观众看不清则回指链瞬间断裂。"
+    },
+    {
+      "from": "active_preparation",
+      "to": "memory_shutters",
+      "note": "在需要看清连贯预备动作或微笑显露的收束窗里插入黑隙，会直接把微动作切碎，破坏情感债结算。"
+    },
+    {
+      "from": "offset_peaks",
+      "to": "in_shot_action_contact_sync",
+      "note": "切勿曲解本手法去故意把清晰的肢体击打/落脚帧错开鼓点——物理接触必须卡准，错开的是宏观“动作峰、理解峰与反应峰”！"
+    },
+    {
+      "from": "motif_relation",
+      "to": "recognition_card_hierarchy",
+      "note": "不要在意象关系改写的珍贵时刻叠放直白解释大字卡，把诗意的无声发现毁成说教标语。"
+    },
+    {
+      "from": "internal_motion",
+      "to": "familiar_burst",
+      "note": "不要在主体已经锁稳需要沉淀呼吸的段落，把外围所有图层同步加速到类似 2 帧闪帧的疯狂速率，会导致主次崩坏与晕动疲劳。"
+    },
+    {
+      "from": "transition_verb",
+      "to": "in_shot_action_contact_sync",
+      "note": "严禁在物理触碰瞬间（如手握门把换田野握手、拳击落地）用强甩镜模糊盖过接触帧，会把珍贵的触感与重量感涂抹干净。"
+    },
+    {
+      "from": "overlay_attention",
+      "to": "multi_source_roto_compositing",
+      "note": "不要混淆半透明柔和叠画与需要精确逐帧发丝抠像的跨源实景同框合成（后者属 #12，技术门槛和遮罩硬度要求截然不同）。"
+    },
+    {
+      "from": "familiar_burst",
+      "to": "delayed_answer",
+      "note": "绝对禁止把首次揭示关键因果的 #32 迟到解答塞入本手法的 2 帧闪帧中！"
+    },
+    {
+      "from": "familiar_burst",
+      "to": "delayed_revelation_and_restraint",
+      "note": "核心宏观真相揭示同样严禁放在极密闪切里，真相必须先清晰停读。"
+    },
+    {
+      "from": "residue_reaction",
+      "to": "in_shot_action_contact_sync",
+      "note": "余音段重在柔和消化而非尖锐打击；此时切勿强行给微弱尾音塞入突兀动作硬卡拍破坏沉静氛围。"
+    },
+    {
+      "from": "type_semantic_peak",
+      "to": "artistic_foreground_text_occlusion",
+      "note": "若把承担必读语义的重词误塞进 #11 的深层人物前景遮挡后方，关键汉字被躯干切碎会导致观众瞬间漏读核心语义；前景遮挡只宜用于大字形识别词或次级装饰字。"
+    },
+    {
+      "from": "type_semantic_peak",
+      "to": "familiar_burst",
+      "note": "在 #39 的极密闪帧爆发段切勿强行塞入需要逐字品读的新重词句，否则既毁闪帧冲击又逼迫观众暂停。"
+    },
+    {
+      "from": "experience_target",
+      "to": "in_shot_action_contact_sync",
+      "note": "并非手法本身冲突，但若创作者沉迷逐个击点堆砌炫酷打斗卡点而忘记全片 #42 的情感/认知落点，极易把情绪片剪成空洞的动作集锦。"
+    },
+    {
+      "from": "pulse_or_subdivision",
+      "to": "in_shot_action_contact_sync",
+      "note": "若误把高频 16 分加密当成真实倍速、强行在每一个细分点硬切动作击点，会砍碎动作本身的预备—发力—余势完整相位，令打击感彻底轻飘化。"
+    },
+    {
+      "from": "remove_and_compare",
+      "to": "multi_source_roto_compositing",
+      "note": "并非手法冲突，而是工期风险提示：在做耗时的精细逐帧 Roto（#12）前，应先用粗遮罩草稿做一次 #44 删减对照验证该合成确实有必要，避免精抠三天后对照发现直接硬切更好。"
+    },
+    {
+      "from": "version_or_refrain",
+      "to": "experience_target",
+      "note": "若在未通过 #45 核查前就把一部包含多版本拼接的 9 分钟合集文件当成单一作品去总结 #42 的宏观体验弧线，得出的结构比例和结论必然失真。"
+    }
+  ]
+}

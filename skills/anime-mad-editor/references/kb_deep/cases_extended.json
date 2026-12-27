@@ -1,0 +1,4847 @@
+{
+  "schema": "cases_extended.v1",
+  "version": "1.8.5",
+  "description": "Anime MAD Editor 1.8.5 开放知识库双向案例与时间码总索引（45手法 ↔ 全部历史实证作品 + M1 24fps 表 + abc.md 23处动效解剖 + montage.md 目录 + 公开文献注册表），含 1.8.2 新增的八支叠化教程及技术资料。",
+  "methodological_disclaimer": "1. 除 1.8.2 按本地版本抽查的八支教学片（见 research_sources_and_evidence.md#dissolve-evidence）和 1.8.0 补入的 BV1CRgP67Eq1 见 learning/rapid_memory.md，其余时间戳与帧号均严格汇总自 Skill 1.7.0-rc.3 既有历史拉片档案（learning/cases.json、abc.md、narrative.md、montage.md），未新增编造任何未经核实的时间码；历史拉片记录不代表当前对话重新观看了原视频。2. 严正方法论声明：仅凭已压缩的参考成片画面，只能客观描述肉眼/听觉可核对的现象与先后秩序，绝无法反推或断言原作者原始工程中实际使用的软件、插件名称、图层/轨道数量、确切混合模式、精确透明度百分比或混音参数。3. 所有参考案例中的帧数、镜长与构图比例均仅对应原参考片的特定版本与语境，绝不可机械套作新片固定模板。",
+  "deduplication_notes": {
+    "co_sourced_pair": "E02 与 E03 在高度重合的本予告段落合并计权，不重复计算同一视觉事件（来源：learning/sources.md P3-3）。",
+    "isomorphic_group": "M1 与 M3 归入同构结构组管理，不因结构相近重复叠加权重；M3 具有独立叙事作用的段落可单独留作对照样本（来源：learning/sources.md P3-3）。"
+  },
+  "stats": {
+    "total_techniques": 45,
+    "total_works_cataloged": 48,
+    "total_m1_24fps_windows": 11,
+    "total_abc_motion_breakdowns": 23,
+    "total_montage_batch1_clips": 15,
+    "total_montage_batch2_lookups": 10,
+    "total_published_literature_entries": 25
+  },
+  "works_catalog": [
+    {
+      "work_id": "A01",
+      "title": "RADWIMPS - Suzume",
+      "group": "A_subtitle_and_typography_mv",
+      "creator": "RADWIMPS",
+      "source_url": null,
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "暗墙干净竖排与阳光石墙 360w 细衬线缩屏坍缩风险对照。",
+      "mapped_techniques": [
+        "stable_side_rail_tategaki_with_bright_guard"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "stable_side_rail_tategaki_with_bright_guard",
+          "technique_index": 9,
+          "legacy_name": "外侧竖排与整句避让",
+          "original_work_id_ref": "A01",
+          "timecodes": [
+            "02:22.0 (clean over darker wall)",
+            "00:49.0 (stroke-thinning risk over sunlit stone)"
+          ],
+          "observation_scope": "zoomed_frame_verified",
+          "evidence_note": "Thin serif strokes collapse at 360w mobile downscale whenever sunlight hits the vertical text rail.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "A02",
+      "title": "Sodagreen - Applause Falling (Official Lyric MV)",
+      "group": "A_subtitle_and_typography_mv",
+      "creator": "Sodagreen",
+      "source_url": null,
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "40/60 右侧深色专用歌词栏与乐段交叉版面过渡。",
+      "mapped_techniques": [
+        "section_polarity_and_letterbox_isolation"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "section_polarity_and_letterbox_isolation",
+          "technique_index": 10,
+          "legacy_name": "按段落切换字色与双语分区",
+          "original_work_id_ref": "A02",
+          "timecodes": [
+            "00:42.0 (40/60 dark right lyric rail)",
+            "01:36.2 (layout crossfade in progress)"
+          ],
+          "observation_scope": "zoomed_frame_verified",
+          "evidence_note": "Zero intra-phrase flicker; achieves maximum contrast via deliberate layout composition.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "A03",
+      "title": "Early Typography Review Sample A03 (montage.md)",
+      "group": "A_subtitle_and_typography_mv",
+      "creator": null,
+      "source_url": null,
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "早期复核笔记记录：01:03.8 与 03:11.3 奶油色边缘、黄白花朵和浅色字的局部对比检查。",
+      "mapped_techniques": [
+        "no_box_crisp_outline_functional_subtitles"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "no_box_crisp_outline_functional_subtitles",
+          "timecodes": [
+            "01:03.8",
+            "03:11.3"
+          ],
+          "observation_scope": "historical_early_review_note_montage_md",
+          "evidence_note": "奶油色边缘、黄白花朵和浅色字的局部对比检查（详见 learning/montage.md 早期复核笔记）。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "A04",
+      "title": "Ado - Fleeting Lullaby (4K 30fps Official MV)",
+      "group": "A_subtitle_and_typography_mv",
+      "creator": "Ado",
+      "source_url": null,
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "装饰性大字前景遮挡与环形字效（仅作装饰艺术参考，不代表真实图层结构，非功能字幕）。",
+      "mapped_techniques": [
+        "artistic_foreground_text_occlusion"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "artistic_foreground_text_occlusion",
+          "technique_index": 11,
+          "legacy_name": "用前景遮挡装饰性标题",
+          "original_work_id_ref": "A04",
+          "timecodes": [
+            "00:24.1 (bold display text behind walking legs)",
+            "01:44.5 (behind silhouette)",
+            "02:16.7 (circular wrap kinetic title)"
+          ],
+          "observation_scope": "zoomed_frame_verified",
+          "evidence_note": "Observed overlap suggests depth. Actual layer construction is unknown. Keep functional captions clear.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "A05",
+      "title": "Blender Open Movie - Spring (incl. Shot 06_030_A Breakdown)",
+      "group": "A_subtitle_and_typography_mv",
+      "creator": "Blender Studio",
+      "source_url": null,
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "冷蓝→暖橙火花→金色日出无对白光色弧，以及动作预备/接触/回弹分解样本。",
+      "mapped_techniques": [
+        "in_shot_action_contact_sync",
+        "color_temperature_lighting_arc"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "in_shot_action_contact_sync",
+          "technique_index": 1,
+          "legacy_name": "动作落拍",
+          "original_work_id_ref": "B08_A05",
+          "timecodes": [
+            "B08 00:11.67-00:14.26 (Blocking anticipation)",
+            "B08 00:19.45-00:24.63 (paw/hand contact & weight recoil)",
+            "A05 04:26.708-04:31.958 (verified sample span vs B08 25.5-30.75, crop title bars first)"
+          ],
+          "observation_scope": "zoomed_frame_and_ncc_verified",
+          "evidence_note": "Demonstrates separation of anticipation pose from physical contact and weight rebound inside one unbroken shot.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "color_temperature_lighting_arc",
+          "technique_index": 6,
+          "legacy_name": "冷暖与明暗推进情绪",
+          "original_work_id_ref": "A05",
+          "timecodes": [
+            "03:32.7 (cold misty blue spirit scale contrast)",
+            "04:11.4 (warm orange staff spark inside cold forest)",
+            "06:07.4 (golden backlit sunrise release)"
+          ],
+          "observation_scope": "zoomed_frame_and_contact_sheet",
+          "evidence_note": "Full non-dialogue emotional arc carried purely by natural lighting progression and scale contrast.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "A06",
+      "title": "Eve - Hanaarashi (4K Official MV)",
+      "group": "A_subtitle_and_typography_mv",
+      "creator": "Eve",
+      "source_url": null,
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "深蓝右轨竖排正面示例（01:26.7）与白翼/逆光树叶扫过吞字反例（02:05.3、03:22.4）。",
+      "mapped_techniques": [
+        "stable_side_rail_tategaki_with_bright_guard"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "stable_side_rail_tategaki_with_bright_guard",
+          "technique_index": 9,
+          "legacy_name": "外侧竖排与整句避让",
+          "original_work_id_ref": "A06",
+          "timecodes": [
+            "01:26.7 (clean right-rail dark blue)",
+            "02:05.3 (FAIL over white wing)",
+            "03:22.4 (FAIL over bright backlit leaves)"
+          ],
+          "observation_scope": "zoomed_frame_verified",
+          "evidence_note": "Same thin right-rail tategaki looks refined on dark blue but breaks completely when bright foreground elements sweep through the right rail.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "B01",
+      "title": "Yorushika - Haru Official MV",
+      "group": "B_parallel_and_benchmark_mv",
+      "creator": "Yorushika",
+      "source_url": null,
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "三幕天气光色弧（暖暮→冷雨→晴空）、仰望意象闭环，以及与 B02 同曲异构对照（+0.84s 对齐）。",
+      "mapped_techniques": [
+        "pre_chorus_breath_and_contrast",
+        "same_song_editorial_divergence",
+        "motif_return_with_state_delta",
+        "color_temperature_lighting_arc"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "pre_chorus_breath_and_contrast",
+          "technique_index": 2,
+          "legacy_name": "副歌前的蓄力与动静反差",
+          "original_work_id_ref": "B01",
+          "timecodes": [
+            "01:20.8 (warm dusk silhouette hold during chorus 1)"
+          ],
+          "observation_scope": "zoomed_frame_and_audio_aligned",
+          "evidence_note": "Proves a lyrical chorus can deliberately hold still warmth instead of forcing rapid action cuts.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "same_song_editorial_divergence",
+          "technique_index": 3,
+          "legacy_name": "同曲多案与局部对齐",
+          "original_work_id_ref": "B01_B02",
+          "timecodes": [
+            "B01 00:35.4 vs B02 00:34.6 (+0.84s matched)",
+            "B01 01:20.8 vs B02 01:20.0",
+            "B01 03:38.838 vs B02 03:38.000 (audio), B01 03:38.867 (picture cut)"
+          ],
+          "observation_scope": "parallel_zoomed_frame_and_waveform_aligned",
+          "evidence_note": "Identical music downbeats support completely opposite valid directorial treatments (intimate dusk restraint vs magical combat burst).",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "motif_return_with_state_delta",
+          "technique_index": 4,
+          "legacy_name": "让反复出现的意象发生变化",
+          "original_work_id_ref": "B01",
+          "timecodes": [
+            "00:35.4 (opening boy upward gaze)",
+            "03:38.867 (B01 frame 6566, return to upward gaze)"
+          ],
+          "observation_scope": "parallel_zoomed_frame",
+          "evidence_note": "Matched portrait framing closes the emotional loop across the whole song arc.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "color_temperature_lighting_arc",
+          "technique_index": 6,
+          "legacy_name": "冷暖与明暗推进情绪",
+          "original_work_id_ref": "B01",
+          "timecodes": [
+            "00:11-01:20 (warm dusk)",
+            "01:43-02:52 (cold rain)",
+            "03:15-04:02 (clear sunlit blue sky)"
+          ],
+          "observation_scope": "contact_sheet_and_zoomed_frame",
+          "evidence_note": "Three-act weather and lighting palette tracks song emotional resolution cleanly.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "B02",
+      "title": "Haru - Frieren Special MV",
+      "group": "B_parallel_and_benchmark_mv",
+      "creator": "Frieren Special MV",
+      "source_url": null,
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "与 B01 同曲双解法对照，以及底黑边锁日英双语（未测原始裁切比例）。",
+      "mapped_techniques": [
+        "same_song_editorial_divergence",
+        "section_polarity_and_letterbox_isolation"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "same_song_editorial_divergence",
+          "technique_index": 3,
+          "legacy_name": "同曲多案与局部对齐",
+          "original_work_id_ref": "B01_B02",
+          "timecodes": [
+            "B01 00:35.4 vs B02 00:34.6 (+0.84s matched)",
+            "B01 01:20.8 vs B02 01:20.0",
+            "B01 03:38.838 vs B02 03:38.000 (audio), B01 03:38.867 (picture cut)"
+          ],
+          "observation_scope": "parallel_zoomed_frame_and_waveform_aligned",
+          "evidence_note": "Identical music downbeats support completely opposite valid directorial treatments (intimate dusk restraint vs magical combat burst).",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "section_polarity_and_letterbox_isolation",
+          "technique_index": 10,
+          "legacy_name": "按段落切换字色与双语分区",
+          "original_work_id_ref": "B02",
+          "timecodes": [
+            "00:34.6",
+            "01:20.0",
+            "03:38.0 (clean JP+EN bilingual subtitles locked inside bottom letterbox bar)"
+          ],
+          "observation_scope": "parallel_zoomed_frame",
+          "evidence_note": "Bilingual text occupies the lower matte in the sample. The original crop fraction was not measured.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "B03",
+      "title": "YOASOBI - Shukufuku Official MV",
+      "group": "B_parallel_and_benchmark_mv",
+      "creator": "YOASOBI",
+      "source_url": null,
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "细无边白字在亮天（00:24.7）与巨大亮眼白（00:57.5）处吞字反例；并与 B04 做 Full vs TV-Size 多窗口偏移实测。",
+      "mapped_techniques": [
+        "same_song_editorial_divergence",
+        "no_box_crisp_outline_functional_subtitles"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "same_song_editorial_divergence",
+          "technique_index": 3,
+          "legacy_name": "同曲多案与局部对齐",
+          "original_work_id_ref": "B03_B04",
+          "timecodes": [
+            "B03 00:08.9 vs B04 00:08.0 (+0.85s)",
+            "offset estimates +6.50s and +103.91s in different windows, not splice positions"
+          ],
+          "observation_scope": "parallel_zoomed_frame_and_waveform_aligned",
+          "evidence_note": "TV-size rearrangement splices sections non-linearly and compresses opening exposition.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "no_box_crisp_outline_functional_subtitles",
+          "technique_index": 8,
+          "legacy_name": "功能字幕的轮廓与阅读位置",
+          "original_work_id_ref": "B03",
+          "timecodes": [
+            "00:24.7 (bright sky washout)",
+            "00:57.5 (white text swallowed by giant bright eye sclera)"
+          ],
+          "observation_scope": "zoomed_frame_verified",
+          "evidence_note": "Thin unoutlined white subtitles fail immediately when an incoming cut places bright sclera or sky behind the text.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "B04",
+      "title": "Shukufuku TV-Size OP (Witch from Mercury)",
+      "group": "B_parallel_and_benchmark_mv",
+      "creator": "Mobile Suit Gundam: The Witch from Mercury",
+      "source_url": null,
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "副歌前宽广水天镜像蓄力留白（00:51.0）与高潮片名锁止（01:20.0）；并与 B03 证伪全局单一偏移假设。",
+      "mapped_techniques": [
+        "pre_chorus_breath_and_contrast",
+        "same_song_editorial_divergence"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "pre_chorus_breath_and_contrast",
+          "technique_index": 2,
+          "legacy_name": "副歌前的蓄力与动静反差",
+          "original_work_id_ref": "B04",
+          "timecodes": [
+            "00:51.0 (wide sky-water reflection breath hold)",
+            "01:20.0 (climax title lockup)"
+          ],
+          "observation_scope": "zoomed_frame_and_contact_sheet",
+          "evidence_note": "Wide calm horizon breath directly amplifies the subsequent climax burst and title hold.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "same_song_editorial_divergence",
+          "technique_index": 3,
+          "legacy_name": "同曲多案与局部对齐",
+          "original_work_id_ref": "B03_B04",
+          "timecodes": [
+            "B03 00:08.9 vs B04 00:08.0 (+0.85s)",
+            "offset estimates +6.50s and +103.91s in different windows, not splice positions"
+          ],
+          "observation_scope": "parallel_zoomed_frame_and_waveform_aligned",
+          "evidence_note": "TV-size rearrangement splices sections non-linearly and compresses opening exposition.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "B05",
+      "title": "Nostromo - Magic Pad",
+      "group": "B_parallel_and_benchmark_mv",
+      "creator": "Nostromo",
+      "source_url": null,
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "跨番精细抠像多源合成成品（02:44.2）；与 B06 Making Of 对照证明仅看成片无法可靠反推图层数。",
+      "mapped_techniques": [
+        "multi_source_roto_compositing"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "multi_source_roto_compositing",
+          "technique_index": 12,
+          "legacy_name": "多层画面合成与遮罩复核",
+          "original_work_id_ref": "B05_B06",
+          "timecodes": [
+            "B05 02:44.2 (finished multi-source masked composite)",
+            "B06 02:58.4 (explicit AMAZING NUTS + JIGOKU SHOUJO layer monitors)"
+          ],
+          "observation_scope": "zoomed_frame_and_making_of_verified",
+          "evidence_note": "Making Of proves finished frames cannot reliably reveal layer count by inspection alone; far outside safe automated editing.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "B06",
+      "title": "Nostromo - Magic Pad Making Of",
+      "group": "B_parallel_and_benchmark_mv",
+      "creator": "Nostromo",
+      "source_url": null,
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "明确展示 AMAZING NUTS + JIGOKU SHOUJO 多源图层监视器（02:58.4），证明重度多源抠像远超安全自动剪辑边界。",
+      "mapped_techniques": [
+        "multi_source_roto_compositing"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "multi_source_roto_compositing",
+          "technique_index": 12,
+          "legacy_name": "多层画面合成与遮罩复核",
+          "original_work_id_ref": "B05_B06",
+          "timecodes": [
+            "B05 02:44.2 (finished multi-source masked composite)",
+            "B06 02:58.4 (explicit AMAZING NUTS + JIGOKU SHOUJO layer monitors)"
+          ],
+          "observation_scope": "zoomed_frame_and_making_of_verified",
+          "evidence_note": "Making Of proves finished frames cannot reliably reveal layer count by inspection alone; far outside safe automated editing.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "B07",
+      "title": "Porter Robinson & Madeon - Shelter",
+      "group": "B_parallel_and_benchmark_mv",
+      "creator": "Porter Robinson & Madeon / A-1 Pictures",
+      "source_url": null,
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "卧室平板状态增量回环、后三分之一延后揭示星球危机、高饱和草地无框黑细边功能字幕典范（05:20.6）。",
+      "mapped_techniques": [
+        "motif_return_with_state_delta",
+        "delayed_revelation_and_restraint",
+        "no_box_crisp_outline_functional_subtitles"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "motif_return_with_state_delta",
+          "technique_index": 4,
+          "legacy_name": "让反复出现的意象发生变化",
+          "original_work_id_ref": "B07",
+          "timecodes": [
+            "01:16.3 (bright bedroom tablet setup)",
+            "03:18.5 (dim cold bedroom, tablet set aside, hugging knees)"
+          ],
+          "observation_scope": "zoomed_frame_and_contact_sheet",
+          "evidence_note": "Same room and tablet prop transform from playful creation to quiet isolation via lighting and posture delta.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "delayed_revelation_and_restraint",
+          "technique_index": 5,
+          "legacy_name": "延后揭示关键信息",
+          "original_work_id_ref": "B07",
+          "timecodes": [
+            "03:49.0 (childhood sandbox memory framed by red swing)",
+            "04:19.5 (delayed Mirai Satellite disaster reveal)",
+            "05:20.6 (emotional release in bright meadow)"
+          ],
+          "observation_scope": "zoomed_frame_and_contact_sheet",
+          "evidence_note": "Withholding the planetary crisis until the final third maximizes emotional payoff of the earlier quiet world.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "no_box_crisp_outline_functional_subtitles",
+          "technique_index": 8,
+          "legacy_name": "功能字幕的轮廓与阅读位置",
+          "original_work_id_ref": "B07",
+          "timecodes": [
+            "05:20.6 ('because of you.' white text with crisp black outline over bright saturated grass)"
+          ],
+          "observation_scope": "zoomed_frame_verified",
+          "evidence_note": "Remains instantly readable over bright daylight grass without adding any murky box or obscuring the crying subject.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "B08",
+      "title": "Blender Open Movie - Spring Shot 06_030_A Breakdown",
+      "group": "B_parallel_and_benchmark_mv",
+      "creator": "Blender Studio",
+      "source_url": null,
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "单镜不断开呈现预备蓄势（00:11.67–00:14.26）到爪/手接触与重量回弹（00:19.45–00:24.63）。",
+      "mapped_techniques": [
+        "in_shot_action_contact_sync"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "in_shot_action_contact_sync",
+          "technique_index": 1,
+          "legacy_name": "动作落拍",
+          "original_work_id_ref": "B08_A05",
+          "timecodes": [
+            "B08 00:11.67-00:14.26 (Blocking anticipation)",
+            "B08 00:19.45-00:24.63 (paw/hand contact & weight recoil)",
+            "A05 04:26.708-04:31.958 (verified sample span vs B08 25.5-30.75, crop title bars first)"
+          ],
+          "observation_scope": "zoomed_frame_and_ncc_verified",
+          "evidence_note": "Demonstrates separation of anticipation pose from physical contact and weight rebound inside one unbroken shot.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "T01",
+      "title": "Sintel Master vs M+E Audio Measurement",
+      "group": "T_sound_and_stem_benchmarks",
+      "creator": "Blender Studio",
+      "source_url": null,
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "实测 00:00–00:30 Master -16.1 LUFS vs M+E -13.1 LUFS，反相残余高达 -5.06 dBFS，实证 Master 减 M+E 无法得到干净对白。",
+      "mapped_techniques": [
+        "layered_sound_and_jl_bridge"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "layered_sound_and_jl_bridge",
+          "technique_index": 14,
+          "legacy_name": "分轨混音、声音先入与延留",
+          "original_work_id_ref": "T01_T02_T03",
+          "timecodes": [
+            "T01 00:00-00:30 (Master -16.1 LUFS vs M+E -13.1 LUFS residual -5.06 dBFS)",
+            "T02 430.36s no-music bed",
+            "T03 23 multitrack stems"
+          ],
+          "observation_scope": "waveform_and_loudness_measured",
+          "evidence_note": "T01 subtraction left a measured residual. This does not identify the processing chain or certify a clean dialogue stem. T02 and T03 document other source layouts.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "T02",
+      "title": "Spring No-Music Mix",
+      "group": "T_sound_and_stem_benchmarks",
+      "creator": "Blender Studio",
+      "source_url": null,
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "430.36s 独立无配乐环境/拟音基底轨样本。",
+      "mapped_techniques": [
+        "layered_sound_and_jl_bridge"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "layered_sound_and_jl_bridge",
+          "technique_index": 14,
+          "legacy_name": "分轨混音、声音先入与延留",
+          "original_work_id_ref": "T01_T02_T03",
+          "timecodes": [
+            "T01 00:00-00:30 (Master -16.1 LUFS vs M+E -13.1 LUFS residual -5.06 dBFS)",
+            "T02 430.36s no-music bed",
+            "T03 23 multitrack stems"
+          ],
+          "observation_scope": "waveform_and_loudness_measured",
+          "evidence_note": "T01 subtraction left a measured residual. This does not identify the processing chain or certify a clean dialogue stem. T02 and T03 document other source layouts.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "T03",
+      "title": "Cosmos Laundromat (Gooseberry) 23 SFX Stems",
+      "group": "T_sound_and_stem_benchmarks",
+      "creator": "Blender Studio",
+      "source_url": null,
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "23 条独立多轨 SFX Stem，实证独立分轨混音可保证非活动区间绝对零残留。",
+      "mapped_techniques": [
+        "layered_sound_and_jl_bridge"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "layered_sound_and_jl_bridge",
+          "technique_index": 14,
+          "legacy_name": "分轨混音、声音先入与延留",
+          "original_work_id_ref": "T01_T02_T03",
+          "timecodes": [
+            "T01 00:00-00:30 (Master -16.1 LUFS vs M+E -13.1 LUFS residual -5.06 dBFS)",
+            "T02 430.36s no-music bed",
+            "T03 23 multitrack stems"
+          ],
+          "observation_scope": "waveform_and_loudness_measured",
+          "evidence_note": "T01 subtraction left a measured residual. This does not identify the processing chain or certify a clean dialogue stem. T02 and T03 document other source layouts.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "E01",
+      "title": "宇多田ヒカル『One Last Kiss』官方MV",
+      "group": "E_eva_official_and_trailers",
+      "creator": "Hikaru Utada / 庵野秀明",
+      "source_url": "https://www.youtube.com/watch?v=0Uhh62MUEic",
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "03:42.4–03:52.0 巷中动作转水边侧脸，长音渐退时保留人物与环境光。",
+      "mapped_techniques": [
+        "dropout_three_exits"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "dropout_three_exits",
+          "technique_index": 20,
+          "legacy_name": "强音撤走后选暗场、空景或物体余动",
+          "original_work_id_ref": "E01",
+          "timecodes": [
+            "03:42.4–03:52.0"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "巷中动作转到水边侧脸，长音渐退时保留人物和环境光。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "E02",
+      "title": "『シン・エヴァンゲリオン劇場版』本予告【公式】",
+      "group": "E_eva_official_and_trailers",
+      "creator": "株式会社カラー khara inc.official",
+      "source_url": "https://www.youtube.com/watch?v=10ict3GCxGY",
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "00:06.0–00:26.1 白色片名在 160px 宽代理上跨度约 138→130→122→112px 单变量缓慢收窄；与 E03 同源段合并计权。",
+      "mapped_techniques": [
+        "title_shrink_vocal_release"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "title_shrink_vocal_release",
+          "technique_index": 16,
+          "legacy_name": "片名定轴缩小，首唱交给人物",
+          "original_work_id_ref": "E02",
+          "timecodes": [
+            "00:06.0–00:26.1"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "160 像素宽代理上，白色片名在 6、12、18、25 秒的水平跨度约 138、130、122、112 像素。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "E03",
+      "title": "『シン・エヴァンゲリオン劇場版』本予告・改２",
+      "group": "E_eva_official_and_trailers",
+      "creator": "株式会社カラー khara inc.official",
+      "source_url": "https://www.youtube.com/watch?v=d8mf0qDD3Qg",
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "00:06.0–00:26.1 复核 E02 同一视觉设计，两版音乐本地偏移约 37ms；与 E02 同源段合并计权。",
+      "mapped_techniques": [
+        "title_shrink_vocal_release"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "title_shrink_vocal_release",
+          "technique_index": 16,
+          "legacy_name": "片名定轴缩小，首唱交给人物",
+          "original_work_id_ref": "E03",
+          "timecodes": [
+            "00:06.0–00:26.1"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "复核同一视觉设计。两版音乐的本地偏移相差约 37 毫秒。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "E04",
+      "title": "Khara 15秒 TV SPOT",
+      "group": "E_eva_official_and_trailers",
+      "creator": "株式会社カラー khara inc.official",
+      "source_url": "https://www.youtube.com/watch?v=Giq8AZQFIGo",
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "00:00.0–00:10.5（对应原曲约 97.269s 起），以红色、机械与冲撞连续动作剪同乐句，与 E05 形成一乐句双路线对照。",
+      "mapped_techniques": [
+        "one_phrase_two_routes"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "one_phrase_two_routes",
+          "technique_index": 17,
+          "legacy_name": "同一句乐句对照动作与环境",
+          "original_work_id_ref": "E04",
+          "timecodes": [
+            "00:00.0–00:10.5"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "红色、机械和冲撞连续出现，结尾收至片名。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "E05",
+      "title": "TV SPOT B 15秒『シン・エヴァンゲリオン劇場版』",
+      "group": "E_eva_official_and_trailers",
+      "creator": "株式会社カラー khara inc.official",
+      "source_url": "https://www.youtube.com/watch?v=nMxgkG3ENjI",
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "00:00.0–00:10.5（对应原曲约 97.247s 起），近似同乐句走钓竿→转头→残墙→水面→草地的抒情环境路线。",
+      "mapped_techniques": [
+        "one_phrase_two_routes"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "one_phrase_two_routes",
+          "technique_index": 17,
+          "legacy_name": "同一句乐句对照动作与环境",
+          "original_work_id_ref": "E05",
+          "timecodes": [
+            "00:00.0–00:10.5"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "近似同一乐句，从钓竿和转头走到树影与草地。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "M1",
+      "title": "感谢你曾来过我的世界:│▌ One Last Kiss",
+      "group": "M_same_song_mad_group",
+      "creator": "阿虚子KYONKO / Bilibili",
+      "source_url": "https://www.bilibili.com/video/BV1254y187SE/",
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "24fps 全片 6769 帧详查核心样本（含先问开场、琴键意象回环、眼部 7f 连切、光带海面 12/16f、站台主次交接叠画、笑脸残影退净、稳锚跨镜字、片名/1f回顾/缩角字卡、暗场余音出口）；与 M3 归入同构组管理不重复叠加权重。",
+      "mapped_techniques": [
+        "motif_return_with_state_delta",
+        "question_or_answer_open",
+        "memory_shutters",
+        "one_fixed_plane",
+        "dropout_three_exits",
+        "burst_then_linger",
+        "ensemble_response_chain",
+        "horizon_light_match",
+        "memory_plane_handoff",
+        "memory_resolve_face",
+        "lyric_anchor_over_cuts",
+        "recognition_card_hierarchy"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "motif_return_with_state_delta",
+          "technique_index": 4,
+          "legacy_name": "让反复出现的意象发生变化",
+          "original_work_id_ref": "M1",
+          "timecodes": [
+            "02:32.875–02:33.375",
+            "03:54.54–04:15.84"
+          ],
+          "observation_scope": "historical_local_24fps_frame_sequence_and_targeted_slow_review",
+          "evidence_note": "红色废墟中约半秒黑白琴键，尾声展开为两人并肩弹琴。黑白形状的短暂出现，后来才有明确的人物关系。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "question_or_answer_open",
+          "technique_index": 15,
+          "legacy_name": "用未完成的动作提问，或先给结果",
+          "original_work_id_ref": "M1",
+          "timecodes": [
+            "00:04.0–00:18.4"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "先听问答，游乐设施与空旷远景逐渐显出人物，随后出现字卡。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "memory_shutters",
+          "technique_index": 18,
+          "legacy_name": "用短暗隙分隔回忆，或连续靠近",
+          "original_work_id_ref": "M1",
+          "timecodes": [
+            "01:48.3–01:54.8"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "从表情、面对面到局部细节和动作结果。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "one_fixed_plane",
+          "technique_index": 19,
+          "legacy_name": "一主一淡，让记忆掠过主体",
+          "original_work_id_ref": "M1",
+          "timecodes": [
+            "02:54.3–02:57.5"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "站台空间中短暂叠出人物，作为较短对照。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "one_fixed_plane",
+          "technique_index": 19,
+          "legacy_name": "一主一淡，让记忆掠过主体",
+          "original_work_id_ref": "M1",
+          "timecodes": [
+            "00:23.667–00:28.667",
+            "01:23.50–01:25.25"
+          ],
+          "observation_scope": "historical_local_24fps_frame_sequence_and_targeted_slow_review",
+          "evidence_note": "先见正面人物，约 25 秒后其他片段在相近位置短暂交叠，最终转暗。另一处面部的暖色和水面的高光短暂共存。只借前半段关系便能保留主画面。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "dropout_three_exits",
+          "technique_index": 20,
+          "legacy_name": "强音撤走后选暗场、空景或物体余动",
+          "original_work_id_ref": "M1",
+          "timecodes": [
+            "03:45.8–03:54.0"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "笑脸之后主画面近黑，随后亮起海浪与天空。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "dropout_three_exits",
+          "technique_index": 20,
+          "legacy_name": "强音撤走后选暗场、空景或物体余动",
+          "original_work_id_ref": "M1",
+          "timecodes": [
+            "03:46.208–03:52.792"
+          ],
+          "observation_scope": "historical_local_24fps_frame_sequence_and_targeted_slow_review",
+          "evidence_note": "从笑脸切到主画面近黑，仍有角标，声音持续衰减。海浪逐渐可辨，再切到天空。不能把近黑等同于静音。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "burst_then_linger",
+          "technique_index": 24,
+          "legacy_name": "短音连切，把时间让给反应",
+          "original_work_id_ref": "M1",
+          "timecodes": [
+            "00:38.875–00:41.333",
+            "01:17.83–01:21.60"
+          ],
+          "observation_scope": "historical_local_24fps_frame_sequence_and_targeted_slow_review",
+          "evidence_note": "三次眼部切换各 7 帧，之后药杯和眼镜停 38 帧。另一段让笑容在连续音中展开。两种密度都保留反应。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "ensemble_response_chain",
+          "technique_index": 25,
+          "legacy_name": "用接续的动作交代群像关系",
+          "original_work_id_ref": "M1",
+          "timecodes": [
+            "01:36.33–01:37.63",
+            "02:47.83–02:48.50",
+            "03:17.17–03:29.04"
+          ],
+          "observation_scope": "historical_local_24fps_frame_sequence_and_targeted_slow_review",
+          "evidence_note": "同步脚步接到并肩动作。另一组从发光十字落到人物佩饰，后来再见佩饰、交手、告别与门合上。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "horizon_light_match",
+          "technique_index": 26,
+          "legacy_name": "让同一束光或一条线带人换场",
+          "original_work_id_ref": "M1",
+          "timecodes": [
+            "01:23.50–01:25.25",
+            "02:26.917–02:30.083",
+            "03:48.50–03:52.79"
+          ],
+          "observation_scope": "historical_local_24fps_frame_sequence_and_targeted_slow_review",
+          "evidence_note": "暖色脸部渐隐，水面与桥的亮线留下。六幅海面保持相近的浪线，前五幅各 12 帧，末幅 16 帧。尾段再给海浪完整的时间。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "memory_plane_handoff",
+          "technique_index": 27,
+          "legacy_name": "让现实留一会儿，再走进回忆",
+          "original_work_id_ref": "M1",
+          "timecodes": [
+            "02:53.708–03:00.750"
+          ],
+          "observation_scope": "historical_local_24fps_frame_sequence_and_targeted_slow_review",
+          "evidence_note": "第 4169 帧站台远景。第 4208 帧大幅面孔与站台共存，第 4232 帧回忆内容已换，边线和人物还在。第 4285 帧附近重心转到人物近景。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "memory_resolve_face",
+          "technique_index": 28,
+          "legacy_name": "先看见表情，再让残影退净",
+          "original_work_id_ref": "M1",
+          "timecodes": [
+            "03:31.458–03:46.208"
+          ],
+          "observation_scope": "historical_local_24fps_frame_sequence_and_targeted_slow_review",
+          "evidence_note": "第 5381 帧附近反复见到真嗣。第 5402 帧笑脸已可读，仍有残影。第 5418 帧附近红底明显变净，第 5429 帧切入近黑。可辨到切黑约 27 帧。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "lyric_anchor_over_cuts",
+          "technique_index": 29,
+          "legacy_name": "镜头在变，读同一句的视线不动",
+          "original_work_id_ref": "M1",
+          "timecodes": [
+            "01:29.04–01:33.38",
+            "03:54.54–04:05.45"
+          ],
+          "observation_scope": "historical_local_24fps_frame_sequence_and_targeted_slow_review",
+          "evidence_note": "列车、信号灯和脚步连续变化时，底部小字维持相近读位。尾段钢琴组镜头下方的双行字有大小层级，后续远景撤字。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "recognition_card_hierarchy",
+          "technique_index": 30,
+          "legacy_name": "区分要读的句子和只需认出的字形",
+          "original_work_id_ref": "M1",
+          "timecodes": [
+            "00:17.333–00:19.375",
+            "03:29.042–03:31.458",
+            "04:35.00–04:37.80"
+          ],
+          "observation_scope": "historical_local_24fps_frame_sequence_and_targeted_slow_review",
+          "evidence_note": "开场片名约 49 帧。高潮中单幅集标题只占一帧，横竖排、疏密、角落大字与小编号变化，部分画面底部仍有小字。结尾只在右下留短字。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "M2",
+      "title": "【EVA】One Last Kiss城市剪影｜庵野秀明风格",
+      "group": "M_same_song_mad_group",
+      "creator": "耶耶耶ayyy(片尾wyq.) / Bilibili",
+      "source_url": "https://www.bilibili.com/video/BV1uf4y1Z7WM/",
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "01:41.0–01:46.0（160×90 代理去边 120 帧中 59 帧近黑分五段穿插室内/眼/手）、02:44.2–02:48.2 与 02:47.4–02:49.0 近黑细字过渡落日。",
+      "mapped_techniques": [
+        "memory_shutters",
+        "text_pause_return"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "memory_shutters",
+          "technique_index": 18,
+          "legacy_name": "用短暗隙分隔回忆，或连续靠近",
+          "original_work_id_ref": "M2",
+          "timecodes": [
+            "01:41.0–01:46.0",
+            "02:44.2–02:48.2"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "第一窗近黑片段之间有室内、眼睛和手。第二窗主画面近黑时仍有短字卡。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "text_pause_return",
+          "technique_index": 23,
+          "legacy_name": "短字卡停顿后切回人物反应",
+          "original_work_id_ref": "M2",
+          "timecodes": [
+            "02:47.4–02:49.0"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "近黑中先出现一行细字，随后恢复车窗与落日，文字仍在。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "M3",
+      "title": "[孤独摇滚/MAD] One Last Kiss 再见了，所有的小孤独",
+      "group": "M_same_song_mad_group",
+      "creator": "LordPratt / Bilibili",
+      "source_url": "https://www.bilibili.com/video/BV1Pe4y137fw/",
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "01:49.0–01:53.9 无暗隙双人连续靠近对照、03:29.0–03:47.1 固定窗框一主一淡叠画、03:55.0–03:59.0 舞台群像→空舞台→回人物缺席回环。",
+      "mapped_techniques": [
+        "memory_shutters",
+        "one_fixed_plane",
+        "return_by_subtraction"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "memory_shutters",
+          "technique_index": 18,
+          "legacy_name": "用短暗隙分隔回忆，或连续靠近",
+          "original_work_id_ref": "M3",
+          "timecodes": [
+            "01:49.0–01:53.9"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "同段可用延续的双人构图和靠近动作承重，不必切黑。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "one_fixed_plane",
+          "technique_index": 19,
+          "legacy_name": "一主一淡，让记忆掠过主体",
+          "original_work_id_ref": "M3",
+          "timecodes": [
+            "03:29.0–03:47.1"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "人物与窗框构图反复可辨，叠入街景和其他人物，视觉变化可以发生在内部。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "return_by_subtraction",
+          "technique_index": 21,
+          "legacy_name": "重访同一空间，用缺席表现时间",
+          "original_work_id_ref": "M3",
+          "timecodes": [
+            "03:55.0–03:59.0"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "舞台群像、空舞台，随后回到人物。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "M4",
+      "title": "再见了，所有的 EVA",
+      "group": "M_same_song_mad_group",
+      "creator": "LOLO的奇妙冒险 / Bilibili",
+      "source_url": "https://www.bilibili.com/video/BV13L411K7ht/",
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "00:00.2–00:15.6 先答倒叙开场（取颈圈→递手→交握→背向离开）、03:37.8–03:52.3 高潮撤音转向绿意轨道与流水；早期笔记另记约 73–80s 对白核对及 165.75s 眼区明暗色彩变化。",
+      "mapped_techniques": [
+        "question_or_answer_open",
+        "dropout_three_exits"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "question_or_answer_open",
+          "technique_index": 15,
+          "legacy_name": "用未完成的动作提问，或先给结果",
+          "original_work_id_ref": "M4",
+          "timecodes": [
+            "00:00.2–00:15.6"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "取下颈圈、递手、交握、背向离开。先交代离开的结果。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "dropout_three_exits",
+          "technique_index": 20,
+          "legacy_name": "强音撤走后选暗场、空景或物体余动",
+          "original_work_id_ref": "M4",
+          "timecodes": [
+            "03:37.8–03:52.3"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "由人物转向绿意包围的轨道和流水。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "M5",
+      "title": "AYANAMI (60FPS)",
+      "group": "M_same_song_mad_group",
+      "creator": "caliburn / YouTube",
+      "source_url": "https://www.youtube.com/watch?v=0gQVnKifM_8",
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "03:37.6–03:42.9 强音撤出后随身听滚远接倾斜建筑与天空（物体余动出口）；注：60fps 文件不代表片源或补帧方式。",
+      "mapped_techniques": [
+        "dropout_three_exits"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "dropout_three_exits",
+          "technique_index": 20,
+          "legacy_name": "强音撤走后选暗场、空景或物体余动",
+          "original_work_id_ref": "M5",
+          "timecodes": [
+            "03:37.6–03:42.9"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "随身听滚远，接倾斜的建筑与天空。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "S1",
+      "title": "【AMV】Songbirds - 利兹与青鸟",
+      "group": "S_atmospheric_and_relay_group",
+      "creator": "Brethland / Bilibili",
+      "source_url": "https://www.bilibili.com/video/BV1yN411d73A/",
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "04:23.4–04:44.0 脚步→裙摆→谱页→窗边人物→教室由动到静的注意力接力链。",
+      "mapped_techniques": [
+        "attention_relay"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "attention_relay",
+          "technique_index": 22,
+          "legacy_name": "沿动作余势把视线交给环境",
+          "original_work_id_ref": "S1",
+          "timecodes": [
+            "04:23.4–04:44.0"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "脚步、裙摆、谱页、窗边人物与教室形成由动到静的链条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "S2",
+      "title": "【芙莉莲/静止系MAD】想不想看花海盛开",
+      "group": "S_atmospheric_and_relay_group",
+      "creator": "折木Lz / Bilibili",
+      "source_url": "https://www.bilibili.com/video/BV1c3411K7Mt/",
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "01:35.0–01:37.8 桌边群像逐减落向留下的人（缺席表现时间）；01:06.3–01:10.3 与 02:44.4–02:49.0 短白底竖排字卡与人物旁文字区分。",
+      "mapped_techniques": [
+        "return_by_subtraction",
+        "text_pause_return"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "return_by_subtraction",
+          "technique_index": 21,
+          "legacy_name": "重访同一空间，用缺席表现时间",
+          "original_work_id_ref": "S2",
+          "timecodes": [
+            "01:35.0–01:37.8"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "桌边群像逐渐减少，视线落到留下的人。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "text_pause_return",
+          "technique_index": 23,
+          "legacy_name": "短字卡停顿后切回人物反应",
+          "original_work_id_ref": "S2",
+          "timecodes": [
+            "01:06.3–01:10.3",
+            "02:44.4–02:49.0"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "短暂白底竖排与后续人物旁文字承担不同阅读任务。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "S3",
+      "title": "ヨルシカ - ノーチラス (OFFICIAL VIDEO)",
+      "group": "S_atmospheric_and_relay_group",
+      "creator": "ヨルシカ / n-buna Official (导演Kohta Morie)",
+      "source_url": "https://www.youtube.com/watch?v=j83OVgv6woA",
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "01:08.4–01:14.1 与 03:55.3–04:03.9 两次夕空远景在拨弦与尾音中承担不同情感职能。",
+      "mapped_techniques": [
+        "return_by_subtraction"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "return_by_subtraction",
+          "technique_index": 21,
+          "legacy_name": "重访同一空间，用缺席表现时间",
+          "original_work_id_ref": "S3",
+          "timecodes": [
+            "01:08.4–01:14.1",
+            "03:55.3–04:03.9"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "两次夕空远景在拨弦和尾音中承担不同作用。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "S4",
+      "title": "ヨルシカ - 春泥棒（OFFICIAL VIDEO）",
+      "group": "S_atmospheric_and_relay_group",
+      "creator": "ヨルシカ / n-buna Official (导演Kohta Morie)",
+      "source_url": "https://www.youtube.com/watch?v=Sw1Flgub9s8",
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "00:29.8–00:46.0、01:57.6–02:13.4、04:26.2–04:41.8 狗、伸手、长椅与书在不同光线下多次回返。",
+      "mapped_techniques": [
+        "return_by_subtraction"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "return_by_subtraction",
+          "technique_index": 21,
+          "legacy_name": "重访同一空间，用缺席表现时间",
+          "original_work_id_ref": "S4",
+          "timecodes": [
+            "00:29.8–00:46.0",
+            "01:57.6–02:13.4",
+            "04:26.2–04:41.8"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "狗、伸手、长椅与书在不同光线下回返。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "S5",
+      "title": "『言の葉の庭』予告篇",
+      "group": "S_atmospheric_and_relay_group",
+      "creator": "新海诚 / CoMix Wave Films",
+      "source_url": "https://www.youtube.com/watch?v=udDIkl6z8X0",
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "01:10.1–01:17.0 雨亭人物退至背景，带水滴的枝条成为清晰前景焦点。",
+      "mapped_techniques": [
+        "attention_relay"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "attention_relay",
+          "technique_index": 22,
+          "legacy_name": "沿动作余势把视线交给环境",
+          "original_work_id_ref": "S5",
+          "timecodes": [
+            "01:10.1–01:17.0"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "雨亭人物逐渐退到背景，带水滴的枝条成为可读前景。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "study_A",
+      "title": "Engraved [Anime NYC Best Drama] [O-6yA5aMqcE]",
+      "group": "ABC_deep_craft_studies",
+      "creator": "Reference Study A (abc.md)",
+      "source_url": null,
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "剧情向三片深研样本 A（24000/1001 fps）：四次问句递进、戒圈/花冠延后解释与意象易主、声势/理解/告别三峰分离、6 处逐帧动效转场解剖（abc.md #01–06）。",
+      "mapped_techniques": [
+        "return_new_task",
+        "delayed_answer",
+        "active_preparation",
+        "offset_peaks",
+        "motif_relation",
+        "transition_verb",
+        "overlay_attention",
+        "residue_reaction",
+        "experience_target",
+        "remove_and_compare"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "return_new_task",
+          "technique_index": 31,
+          "legacy_name": "让同一句承担不同的事",
+          "original_work_id_ref": "study_A",
+          "timecodes": [
+            "00:41",
+            "01:35",
+            "02:30",
+            "03:44"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。复现动作的承担者。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "delayed_answer",
+          "technique_index": 32,
+          "legacy_name": "给迟到的解释留线索",
+          "original_work_id_ref": "study_A",
+          "timecodes": [
+            "00:43",
+            "01:07",
+            "03:39"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。先物件再完整动作。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "active_preparation",
+          "technique_index": 33,
+          "legacy_name": "收束时继续讲事",
+          "original_work_id_ref": "study_A",
+          "timecodes": [
+            "02:15–02:30"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。看完预备动作。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "offset_peaks",
+          "technique_index": 34,
+          "legacy_name": "把声音与画面的高点分别标出来",
+          "original_work_id_ref": "study_A",
+          "timecodes": [
+            "02:30",
+            "03:56"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。动作完成与反应分记。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "motif_relation",
+          "technique_index": 35,
+          "legacy_name": "让意象第二次承担新关系",
+          "original_work_id_ref": "study_A",
+          "timecodes": [
+            "02:25",
+            "03:56"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。同一物件的距离或主人变化。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "transition_verb",
+          "technique_index": 37,
+          "legacy_name": "让转场替人物完成一件事",
+          "original_work_id_ref": "study_A",
+          "timecodes": [
+            "03:39"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。从运动方向到新目标。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "overlay_attention",
+          "technique_index": 38,
+          "legacy_name": "让叠画有先后",
+          "original_work_id_ref": "study_A",
+          "timecodes": [
+            "03:17"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。让视线只落在一层。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "residue_reaction",
+          "technique_index": 40,
+          "legacy_name": "把余音交给反应",
+          "original_work_id_ref": "study_A",
+          "timecodes": [
+            "03:44"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。脸或环境承接反应。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "experience_target",
+          "technique_index": 42,
+          "legacy_name": "先确定观众离开时带走什么",
+          "original_work_id_ref": "study_A",
+          "timecodes": [
+            "00:06",
+            "03:39",
+            "03:56"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "可用于检验建议的片段，未声称作者做过此测试。比较首尾观看对象。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "remove_and_compare",
+          "technique_index": 44,
+          "legacy_name": "做一次删减对照",
+          "original_work_id_ref": "study_A",
+          "timecodes": [
+            "03:17"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "可用于检验建议的片段，未声称作者做过此测试。逐次移除一项变化。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "study_B",
+      "title": "【回忆爱玛侬⧸科幻】Love Song【静止画MAD⧸风华回战2025】 [BV1JQaeztEa2]",
+      "group": "ABC_deep_craft_studies",
+      "creator": "Reference Study B (abc.md)",
+      "source_url": null,
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "意象/静止画向三片深研样本 B：三轮版本复现与新叙事改写（00:00 / 03:14 / 06:19.3）、人定外围动、7 处逐帧动效转场解剖（abc.md #07–13）。",
+      "mapped_techniques": [
+        "motif_relation",
+        "internal_motion",
+        "transition_verb",
+        "overlay_attention",
+        "familiar_burst",
+        "residue_reaction",
+        "type_semantic_peak",
+        "pulse_or_subdivision",
+        "version_or_refrain"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "motif_relation",
+          "technique_index": 35,
+          "legacy_name": "让意象第二次承担新关系",
+          "original_work_id_ref": "study_B",
+          "timecodes": [
+            "02:31.2",
+            "09:25"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。同一物件的距离或主人变化。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "internal_motion",
+          "technique_index": 36,
+          "legacy_name": "区分切镜和内部动效",
+          "original_work_id_ref": "study_B",
+          "timecodes": [
+            "02:31.2"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。固定主体让边界活动。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "transition_verb",
+          "technique_index": 37,
+          "legacy_name": "让转场替人物完成一件事",
+          "original_work_id_ref": "study_B",
+          "timecodes": [
+            "02:37"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。从运动方向到新目标。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "overlay_attention",
+          "technique_index": 38,
+          "legacy_name": "让叠画有先后",
+          "original_work_id_ref": "study_B",
+          "timecodes": [
+            "01:50"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。让视线只落在一层。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "familiar_burst",
+          "technique_index": 39,
+          "legacy_name": "把最密的一刻放在已知材料上",
+          "original_work_id_ref": "study_B",
+          "timecodes": [
+            "02:08–02:31"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。已知形体压缩后回到长反应。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "residue_reaction",
+          "technique_index": 40,
+          "legacy_name": "把余音交给反应",
+          "original_work_id_ref": "study_B",
+          "timecodes": [
+            "09:16"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。脸或环境承接反应。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "type_semantic_peak",
+          "technique_index": 41,
+          "legacy_name": "让字只强调当前需要读的部分",
+          "original_work_id_ref": "study_B",
+          "timecodes": [
+            "02:07"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。从字回到人物。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "pulse_or_subdivision",
+          "technique_index": 43,
+          "legacy_name": "辨别加密与变速",
+          "original_work_id_ref": "study_B",
+          "timecodes": [
+            "02:07–02:31"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "可用于检验建议的片段，未声称作者做过此测试。镜内运动与外切分开。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "version_or_refrain",
+          "technique_index": 45,
+          "legacy_name": "先检查素材有没有重复版本",
+          "original_work_id_ref": "study_B",
+          "timecodes": [
+            "00:00",
+            "03:14",
+            "06:19.3"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "可用于检验建议的片段，未声称作者做过此测试。检查首尾、时码与新画面。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "study_C",
+      "title": "[AMV] don't look back in anger [amDEn1ZKsZE]",
+      "group": "ABC_deep_craft_studies",
+      "creator": "Reference Study C (abc.md)",
+      "source_url": null,
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "宣泄向三片深研样本 C（24000/1001 fps）：练画代价铺垫、人先跑字后到、1秒10组已知画压缩（4,4,2×8 源帧）、门口停 71 源帧、10 处逐帧动效转场解剖（abc.md #14–23）。",
+      "mapped_techniques": [
+        "return_new_task",
+        "active_preparation",
+        "offset_peaks",
+        "internal_motion",
+        "transition_verb",
+        "familiar_burst",
+        "residue_reaction",
+        "type_semantic_peak",
+        "pulse_or_subdivision",
+        "remove_and_compare"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "return_new_task",
+          "technique_index": 31,
+          "legacy_name": "让同一句承担不同的事",
+          "original_work_id_ref": "study_C",
+          "timecodes": [
+            "01:10.5",
+            "01:34.5"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。复现动作的承担者。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "active_preparation",
+          "technique_index": 33,
+          "legacy_name": "收束时继续讲事",
+          "original_work_id_ref": "study_C",
+          "timecodes": [
+            "00:59–01:11"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。看完预备动作。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "offset_peaks",
+          "technique_index": 34,
+          "legacy_name": "把声音与画面的高点分别标出来",
+          "original_work_id_ref": "study_C",
+          "timecodes": [
+            "01:45–01:52"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。动作完成与反应分记。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "internal_motion",
+          "technique_index": 36,
+          "legacy_name": "区分切镜和内部动效",
+          "original_work_id_ref": "study_C",
+          "timecodes": [
+            "02:02"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。固定主体让边界活动。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "transition_verb",
+          "technique_index": 37,
+          "legacy_name": "让转场替人物完成一件事",
+          "original_work_id_ref": "study_C",
+          "timecodes": [
+            "01:18.87",
+            "01:44"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。从运动方向到新目标。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "familiar_burst",
+          "technique_index": 39,
+          "legacy_name": "把最密的一刻放在已知材料上",
+          "original_work_id_ref": "study_C",
+          "timecodes": [
+            "01:45.355–01:46.356",
+            "01:49.359–01:52.321"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。已知形体压缩后回到长反应。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "residue_reaction",
+          "technique_index": 40,
+          "legacy_name": "把余音交给反应",
+          "original_work_id_ref": "study_C",
+          "timecodes": [
+            "01:49"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。脸或环境承接反应。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "type_semantic_peak",
+          "technique_index": 41,
+          "legacy_name": "让字只强调当前需要读的部分",
+          "original_work_id_ref": "study_C",
+          "timecodes": [
+            "01:10.5–01:12.7"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。从字回到人物。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "pulse_or_subdivision",
+          "technique_index": 43,
+          "legacy_name": "辨别加密与变速",
+          "original_work_id_ref": "study_C",
+          "timecodes": [
+            "01:45.355–01:46.356"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "可用于检验建议的片段，未声称作者做过此测试。镜内运动与外切分开。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "remove_and_compare",
+          "technique_index": 44,
+          "legacy_name": "做一次删减对照",
+          "original_work_id_ref": "study_C",
+          "timecodes": [
+            "01:18.87"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "可用于检验建议的片段，未声称作者做过此测试。逐次移除一项变化。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "HIST_IRIS_OUT",
+      "title": "Historical study reference: IRIS OUT (phrase_design.md / impact_editing.md / montage.md)",
+      "group": "HIST_verified_skill_references",
+      "creator": "Historical Skill Reference",
+      "source_url": "https://www.youtube.com/watch?v=ux3QETpLcPs&t=132s",
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "动作完成干净落于主重音、不盲碎切次细分拍；montage.md 另记片头 133.342s 切闭眼 vs 同曲 MV 132.174s 躯干延动及片尾 147.02s/147.11s 字卡对照。",
+      "mapped_techniques": [
+        "in_shot_action_contact_sync"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "in_shot_action_contact_sync",
+          "technique_index": 1,
+          "legacy_name": "动作落拍",
+          "original_work_id_ref": "HIST_IRIS_OUT",
+          "timecodes": [
+            "00:08-00:18",
+            "00:54-01:12"
+          ],
+          "observation_scope": "verified_historical_reference",
+          "evidence_note": "Action completion lands on main accent while cut stays clean instead of chopping every sub-beat.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "HIST_LILAS_BLUEBOX",
+      "title": "Historical study references: LilaS / Blue Box / STUDY ME (editing.md & phrase_design.md)",
+      "group": "HIST_verified_skill_references",
+      "creator": "Historical Skill Reference",
+      "source_url": null,
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "静音通看核查跨镜视线与运动方向接力；montage.md 另记 LilaS×86 183.016–191.024s 表情转折与 STUDY ME 22.708s/48.5s/64s/86s/165s/200s 笔画与亮点复核。",
+      "mapped_techniques": [
+        "gaze_and_direction_continuity"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "gaze_and_direction_continuity",
+          "technique_index": 7,
+          "legacy_name": "跨镜衔接视线和运动方向",
+          "original_work_id_ref": "HIST_LILAS_BLUEBOX",
+          "timecodes": [
+            "phrase_design.md indexed study windows",
+            "editing.md silent gaze pass"
+          ],
+          "observation_scope": "verified_historical_reference",
+          "evidence_note": "Silent watch verifies whether each cut carries eye trace smoothly without disorientation.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "HIST_IMPACT_CADENCE",
+      "title": "Anime MAD Editor cadence & impact studies (editing.md / impact_editing.md / editing_engine.md)",
+      "group": "HIST_verified_skill_references",
+      "creator": "Historical Skill Reference",
+      "source_url": null,
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "24fps 3コマ 稀疏原画 >2× 极端变速导致抖动与漏画，以及 1 帧冲击重音保护规范（--cadence preserve）。",
+      "mapped_techniques": [
+        "original_drawing_cadence_speed_ramp"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "original_drawing_cadence_speed_ramp",
+          "technique_index": 13,
+          "legacy_name": "按原画拍律变速并保留单帧重音",
+          "original_work_id_ref": "HIST_IMPACT_CADENCE",
+          "timecodes": [
+            "impact_editing.md cadence & 1-frame accent guidelines"
+          ],
+          "observation_scope": "verified_historical_reference",
+          "evidence_note": "Extreme ramps (>2x) on sparse 24fps on-3s anime cause ugly judder and drop key drawings.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "V01_V04",
+      "title": "Early Readability & Action Cutoff Review Samples V01–V04 (montage.md)",
+      "group": "V_early_review_notes",
+      "creator": null,
+      "source_url": null,
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "早期复核笔记汇总：V01–V03 查亮斑/雾气/细线/前景对文字可读性影响（V02 另查反色与重字）；V04 查动作截停与完整落点。",
+      "mapped_techniques": [
+        "no_box_crisp_outline_functional_subtitles",
+        "in_shot_action_contact_sync"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "no_box_crisp_outline_functional_subtitles",
+          "technique_index": 8,
+          "legacy_name": "功能字幕的轮廓与阅读位置",
+          "original_work_id_ref": "V01–V03",
+          "timecodes": [
+            "V01–V03 (未列具体秒码，见 montage.md 早期复核表)"
+          ],
+          "observation_scope": "historical_early_review_note_montage_md",
+          "evidence_note": "V01–V03 亮斑、雾气、细线与前景对文字可读性的影响（V02 另查反色和重字）。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "in_shot_action_contact_sync",
+          "technique_index": 1,
+          "legacy_name": "动作落拍",
+          "original_work_id_ref": "V04",
+          "timecodes": [
+            "V04 (未列具体秒码，见 montage.md 早期复核表)"
+          ],
+          "observation_scope": "historical_early_review_note_montage_md",
+          "evidence_note": "V04 动作截停和完整落点（详见 learning/montage.md 早期复核笔记）。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "BV1CRgP67Eq1",
+      "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+      "group": "MAD_rapid_memory",
+      "creator": null,
+      "source_url": null,
+      "evidence_type": "案例实证(Skill历史拉片)",
+      "summary_note": "30 fps 版本，见 references/learning/rapid_memory.md。观察与迁移推断分列。",
+      "mapped_techniques": [
+        "familiar_burst",
+        "delayed_revelation_and_restraint",
+        "gaze_and_direction_continuity",
+        "pulse_or_subdivision",
+        "offset_peaks",
+        "memory_plane_handoff",
+        "one_fixed_plane",
+        "overlay_attention",
+        "horizon_light_match",
+        "recognition_card_hierarchy",
+        "internal_motion",
+        "burst_then_linger",
+        "dropout_three_exits",
+        "ensemble_response_chain",
+        "motif_return_with_state_delta"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "familiar_burst",
+          "technique_index": 39,
+          "legacy_name": "把最密的一刻放在已知材料上",
+          "original_work_id_ref": "BV1CRgP67Eq1",
+          "timecodes": [
+            "03:24.83–03:26.90"
+          ],
+          "observation_scope": "historical_frame_review_30fps",
+          "evidence_note": "近乎逐帧变化。分清镜内动作与全屏硬切。 学习笔记 rapid_memory.md 第 01 条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "delayed_revelation_and_restraint",
+          "technique_index": 5,
+          "legacy_name": "延后揭示关键信息",
+          "original_work_id_ref": "BV1CRgP67Eq1",
+          "timecodes": [
+            "00:02–00:08",
+            "03:54–04:10"
+          ],
+          "observation_scope": "historical_selected_windows",
+          "evidence_note": "片首信号和车门，片尾站台上的离开。 学习笔记 rapid_memory.md 第 02 条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "gaze_and_direction_continuity",
+          "technique_index": 7,
+          "legacy_name": "跨镜衔接视线和运动方向",
+          "original_work_id_ref": "BV1CRgP67Eq1",
+          "timecodes": [
+            "03:13–03:20",
+            "03:24.83–03:26.90"
+          ],
+          "observation_scope": "historical_selected_windows",
+          "evidence_note": "红眼先收住视线，急换时仍能追踪脸。 学习笔记 rapid_memory.md 第 03 条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "pulse_or_subdivision",
+          "technique_index": 43,
+          "legacy_name": "辨别加密与变速",
+          "original_work_id_ref": "BV1CRgP67Eq1",
+          "timecodes": [
+            "03:24.83–03:26.90"
+          ],
+          "observation_scope": "historical_frame_review_30fps",
+          "evidence_note": "视觉细分超过底拍，不能据此判定加速。 学习笔记 rapid_memory.md 第 04 条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "offset_peaks",
+          "technique_index": 34,
+          "legacy_name": "把声音与画面的高点分别标出来",
+          "original_work_id_ref": "BV1CRgP67Eq1",
+          "timecodes": [
+            "03:34.90–03:37.90"
+          ],
+          "observation_scope": "historical_frame_review_30fps",
+          "evidence_note": "歌声未落，画面密度已经回落。 学习笔记 rapid_memory.md 第 05 条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "memory_plane_handoff",
+          "technique_index": 27,
+          "legacy_name": "让现实留一会儿，再走进回忆",
+          "original_work_id_ref": "BV1CRgP67Eq1",
+          "timecodes": [
+            "03:26.90–03:34.90"
+          ],
+          "observation_scope": "historical_frame_review_30fps",
+          "evidence_note": "可见人物和光影分别变化，不能倒推工程轨数。 学习笔记 rapid_memory.md 第 06 条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "one_fixed_plane",
+          "technique_index": 19,
+          "legacy_name": "一主一淡，让记忆掠过主体",
+          "original_work_id_ref": "BV1CRgP67Eq1",
+          "timecodes": [
+            "03:34.90–03:36.43"
+          ],
+          "observation_scope": "historical_frame_review_30fps",
+          "evidence_note": "稳定下来的脸和外围残留的记忆。 学习笔记 rapid_memory.md 第 07 条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "overlay_attention",
+          "technique_index": 38,
+          "legacy_name": "让叠画有先后",
+          "original_work_id_ref": "BV1CRgP67Eq1",
+          "timecodes": [
+            "03:26.90–03:34.90"
+          ],
+          "observation_scope": "historical_frame_review_30fps",
+          "evidence_note": "多人像和机体交错，光色串起局部。 学习笔记 rapid_memory.md 第 08 条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "horizon_light_match",
+          "technique_index": 26,
+          "legacy_name": "让同一束光或一条线带人换场",
+          "original_work_id_ref": "BV1CRgP67Eq1",
+          "timecodes": [
+            "00:08–00:20",
+            "02:17–02:30"
+          ],
+          "observation_scope": "historical_selected_windows",
+          "evidence_note": "环境过渡到人物，琴键的线条延续到谱线。 学习笔记 rapid_memory.md 第 09 条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "recognition_card_hierarchy",
+          "technique_index": 30,
+          "legacy_name": "区分要读的句子和只需认出的字形",
+          "original_work_id_ref": "BV1CRgP67Eq1",
+          "timecodes": [
+            "03:21.37–03:24.20"
+          ],
+          "observation_scope": "historical_frame_review_30fps",
+          "evidence_note": "旧标题参与视觉节奏，区分图形辨认和完整阅读。 学习笔记 rapid_memory.md 第 10 条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "internal_motion",
+          "technique_index": 36,
+          "legacy_name": "区分切镜和内部动效",
+          "original_work_id_ref": "BV1CRgP67Eq1",
+          "timecodes": [
+            "00:41–00:48"
+          ],
+          "observation_scope": "historical_selected_windows",
+          "evidence_note": "动作结果留得较长，能看清谁拦住谁。 学习笔记 rapid_memory.md 第 11 条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "burst_then_linger",
+          "technique_index": 24,
+          "legacy_name": "短音连切，把时间让给反应",
+          "original_work_id_ref": "BV1CRgP67Eq1",
+          "timecodes": [
+            "03:24.83–03:36.43"
+          ],
+          "observation_scope": "historical_frame_review_30fps",
+          "evidence_note": "快切、叠画后收在一张脸上。 学习笔记 rapid_memory.md 第 12 条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "dropout_three_exits",
+          "technique_index": 20,
+          "legacy_name": "强音撤走后选暗场、空景或物体余动",
+          "original_work_id_ref": "BV1CRgP67Eq1",
+          "timecodes": [
+            "03:38.10–03:41.30"
+          ],
+          "observation_scope": "historical_selected_windows",
+          "evidence_note": "画面先暗，歌声接住，海浪晚归。 学习笔记 rapid_memory.md 第 13 条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "ensemble_response_chain",
+          "technique_index": 25,
+          "legacy_name": "用接续的动作交代群像关系",
+          "original_work_id_ref": "BV1CRgP67Eq1",
+          "timecodes": [
+            "03:34.90–03:37.90"
+          ],
+          "observation_scope": "historical_frame_review_30fps",
+          "evidence_note": "从真嗣到美里，视线有接收者。 学习笔记 rapid_memory.md 第 14 条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "technique_id": "motif_return_with_state_delta",
+          "technique_index": 4,
+          "legacy_name": "让反复出现的意象发生变化",
+          "original_work_id_ref": "BV1CRgP67Eq1",
+          "timecodes": [
+            "01:09–01:20",
+            "03:54–04:10"
+          ],
+          "observation_scope": "historical_selected_windows",
+          "evidence_note": "微笑跨时空，车站在尾段变成出口。 学习笔记 rapid_memory.md 第 15 条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "work_id": "Bd3-HakNEGM",
+      "title": "The Film Dissolve",
+      "group": "dissolve_tutorials",
+      "creator": "This Guy Edits",
+      "source_url": "https://www.youtube.com/watch?v=Bd3-HakNEGM",
+      "evidence_type": "案例实证(教学片抽样复核)",
+      "summary_note": "见 research_sources_and_evidence.md#dissolve-evidence。",
+      "mapped_techniques": [
+        "transition_verb"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "transition_verb",
+          "technique_index": 37,
+          "legacy_name": "让转场替人物完成一件事",
+          "original_work_id_ref": "Bd3-HakNEGM",
+          "timecodes": [
+            "01:23–01:32",
+            "01:49–01:59",
+            "02:26–02:48",
+            "03:22–03:33"
+          ],
+          "observation_scope": "local_sampled_frames_and_audio_windows",
+          "evidence_note": "约 02:40，长发男子的脸逐渐换成街头广告上的脸，随后车流和路口接管视线。相似性让两个时空发生关系。可借用对位思路，另选物件规避双脸。",
+          "evidence_type": "案例实证(教学片抽样复核)"
+        }
+      ]
+    },
+    {
+      "work_id": "7doXkLEtQa0",
+      "title": "The Cross Dissolve",
+      "group": "dissolve_tutorials",
+      "creator": "Pull My Focus",
+      "source_url": "https://www.youtube.com/watch?v=7doXkLEtQa0",
+      "evidence_type": "案例实证(教学片抽样复核)",
+      "summary_note": "见 research_sources_and_evidence.md#dissolve-evidence。",
+      "mapped_techniques": [
+        "transition_verb"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "transition_verb",
+          "technique_index": 37,
+          "legacy_name": "让转场替人物完成一件事",
+          "original_work_id_ref": "7doXkLEtQa0",
+          "timecodes": [
+            "00:58–01:16",
+            "01:25–01:43",
+            "03:06–04:00"
+          ],
+          "observation_scope": "local_sampled_frames_and_audio_windows",
+          "evidence_note": "画面分别标出 24 帧溶解与 6 帧软切。湖面转邮箱时，弦乐延续，邮箱先隐约出现，水纹仍可辨。数字是片内示范，示意图无法证明软件使用哪种混合空间。",
+          "evidence_type": "案例实证(教学片抽样复核)"
+        }
+      ]
+    },
+    {
+      "work_id": "TKXBAaQB03U",
+      "title": "Scene Transitions",
+      "group": "dissolve_tutorials",
+      "creator": "StudioBinder",
+      "source_url": "https://www.youtube.com/watch?v=TKXBAaQB03U",
+      "evidence_type": "案例实证(教学片抽样复核)",
+      "summary_note": "见 research_sources_and_evidence.md#dissolve-evidence。",
+      "mapped_techniques": [
+        "transition_verb"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "transition_verb",
+          "technique_index": 37,
+          "legacy_name": "让转场替人物完成一件事",
+          "original_work_id_ref": "TKXBAaQB03U",
+          "timecodes": [
+            "05:05–05:32",
+            "06:23–06:42",
+            "08:47–08:53"
+          ],
+          "observation_scope": "local_sampled_frames_and_audio_windows",
+          "evidence_note": "门外两人从坐着换到一人起身。另一例里，迈克尔低头的暗部逐渐让出年轻维托和灯光。后段暖色近景接蓝天的亮点可用于研究形状匹配，不能据此认定是加法混合。",
+          "evidence_type": "案例实证(教学片抽样复核)"
+        }
+      ]
+    },
+    {
+      "work_id": "CJ52j6P6gHw",
+      "title": "Cross Dissolve vs Film Dissolve",
+      "group": "dissolve_tutorials",
+      "creator": "Urdu Homeschool",
+      "source_url": "https://www.youtube.com/watch?v=CJ52j6P6gHw",
+      "evidence_type": "案例实证(教学片抽样复核)",
+      "summary_note": "见 research_sources_and_evidence.md#dissolve-evidence。",
+      "mapped_techniques": [
+        "transition_verb"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "transition_verb",
+          "technique_index": 37,
+          "legacy_name": "让转场替人物完成一件事",
+          "original_work_id_ref": "CJ52j6P6gHw",
+          "timecodes": [
+            "00:30–00:50",
+            "01:25–01:33",
+            "01:38.8–01:40.3"
+          ],
+          "observation_scope": "local_sampled_frames_and_audio_windows",
+          "evidence_note": "粉盘换花盘时，00:40 的右侧 Film 样区较亮，灰度离散度略低。铅笔换执笔动作另有短版。要同时看明暗和笔尖边缘。",
+          "evidence_type": "案例实证(教学片抽样复核)"
+        }
+      ]
+    },
+    {
+      "work_id": "YuAWStHSR7I",
+      "title": "Additive Dissolve",
+      "group": "dissolve_tutorials",
+      "creator": "Justin Odisho",
+      "source_url": "https://www.youtube.com/watch?v=YuAWStHSR7I",
+      "evidence_type": "案例实证(教学片抽样复核)",
+      "summary_note": "见 research_sources_and_evidence.md#dissolve-evidence。",
+      "mapped_techniques": [
+        "transition_verb"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "transition_verb",
+          "technique_index": 37,
+          "legacy_name": "让转场替人物完成一件事",
+          "original_work_id_ref": "YuAWStHSR7I",
+          "timecodes": [
+            "01:05–01:28",
+            "01:59–02:18"
+          ],
+          "observation_scope": "local_sampled_frames_and_audio_windows",
+          "evidence_note": "02:16.80–02:17.57 监视器里，人像和远处灯光先亮，海面亮部漫过脸，再退到较暗的水面。剪辑要定位实际亮峰和退清帧。",
+          "evidence_type": "案例实证(教学片抽样复核)"
+        }
+      ]
+    },
+    {
+      "work_id": "oWXJXXrOxD4",
+      "title": "Montage Editing 101",
+      "group": "dissolve_tutorials",
+      "creator": "Film Editing Pro",
+      "source_url": "https://www.youtube.com/watch?v=oWXJXXrOxD4",
+      "evidence_type": "案例实证(教学片抽样复核)",
+      "summary_note": "见 research_sources_and_evidence.md#dissolve-evidence。",
+      "mapped_techniques": [
+        "transition_verb"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "transition_verb",
+          "technique_index": 37,
+          "legacy_name": "让转场替人物完成一件事",
+          "original_work_id_ref": "oWXJXXrOxD4",
+          "timecodes": [
+            "05:49–06:12",
+            "06:14–06:47",
+            "06:48–07:30",
+            "08:41–09:04"
+          ],
+          "observation_scope": "local_sampled_frames_and_audio_windows",
+          "evidence_note": "同一段海边嬉戏，约 06:37.94 浪花直切抬手。约 06:56.75–06:57.13 人物从浪花中显现，06:59.50 又出现一次交接。前版突出动作跳跃，后版配合慢乐形成回想。",
+          "evidence_type": "案例实证(教学片抽样复核)"
+        }
+      ]
+    },
+    {
+      "work_id": "aCUbCzdO30g",
+      "title": "Premiere Pro · Handles",
+      "group": "dissolve_tutorials",
+      "creator": "Albert Dupont",
+      "source_url": "https://www.youtube.com/watch?v=aCUbCzdO30g",
+      "evidence_type": "案例实证(教学片抽样复核)",
+      "summary_note": "见 research_sources_and_evidence.md#dissolve-evidence。",
+      "mapped_techniques": [
+        "transition_verb"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "transition_verb",
+          "technique_index": 37,
+          "legacy_name": "让转场替人物完成一件事",
+          "original_work_id_ref": "aCUbCzdO30g",
+          "timecodes": [
+            "01:35–02:00",
+            "02:42–03:16"
+          ],
+          "observation_scope": "local_sampled_frames_and_audio_windows",
+          "evidence_note": "约 01:42 出现余量不足和重复帧警告，讲者指向停动的海浪。约 02:58 再加转场时无此报错。检验时选水纹等本应连续运动的区域。",
+          "evidence_type": "案例实证(教学片抽样复核)"
+        }
+      ]
+    },
+    {
+      "work_id": "rUW2onAGjf0",
+      "title": "DaVinci Resolve · Fusion Cross Dissolve",
+      "group": "dissolve_tutorials",
+      "creator": "Lazy Artist",
+      "source_url": "https://www.youtube.com/watch?v=rUW2onAGjf0",
+      "evidence_type": "案例实证(教学片抽样复核)",
+      "summary_note": "见 research_sources_and_evidence.md#dissolve-evidence。",
+      "mapped_techniques": [
+        "transition_verb"
+      ],
+      "timecode_records": [
+        {
+          "technique_id": "transition_verb",
+          "technique_index": 37,
+          "legacy_name": "让转场替人物完成一件事",
+          "original_work_id_ref": "rUW2onAGjf0",
+          "timecodes": [
+            "00:00–00:20",
+            "00:20–00:48"
+          ],
+          "observation_scope": "local_sampled_frames_and_audio_windows",
+          "evidence_note": "00:16–00:20 可见 Easing 与 Expo 控件。00:39–00:43 监视器在两个场景间回跳，讲解明确提到随机性。只迁移可控的交接快慢，排除随机倒走。",
+          "evidence_type": "案例实证(教学片抽样复核)"
+        }
+      ]
+    }
+  ],
+  "by_technique": [
+    {
+      "index": 1,
+      "id": "in_shot_action_contact_sync",
+      "category": "pacing_and_action",
+      "legacy_name": "动作落拍",
+      "case_count": 2,
+      "cases": [
+        {
+          "work_id": "B08_A05",
+          "title": "Blender Open Movie Spring & Shot 06_030_A Breakdown",
+          "timecodes": [
+            "B08 00:11.67-00:14.26 (Blocking anticipation)",
+            "B08 00:19.45-00:24.63 (paw/hand contact & weight recoil)",
+            "A05 04:26.708-04:31.958 (verified sample span vs B08 25.5-30.75, crop title bars first)"
+          ],
+          "observation_scope": "zoomed_frame_and_ncc_verified",
+          "evidence_note": "Demonstrates separation of anticipation pose from physical contact and weight rebound inside one unbroken shot.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "HIST_IRIS_OUT",
+          "title": "Historical study reference: IRIS OUT (phrase_design.md / impact_editing.md)",
+          "timecodes": [
+            "00:08-00:18",
+            "00:54-01:12"
+          ],
+          "observation_scope": "verified_historical_reference",
+          "evidence_note": "Action completion lands on main accent while cut stays clean instead of chopping every sub-beat.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "id": "pre_chorus_breath_and_contrast",
+      "category": "pacing_and_action",
+      "legacy_name": "副歌前的蓄力与动静反差",
+      "case_count": 2,
+      "cases": [
+        {
+          "work_id": "B04",
+          "title": "Shukufuku TV-Size OP (Witch from Mercury)",
+          "timecodes": [
+            "00:51.0 (wide sky-water reflection breath hold)",
+            "01:20.0 (climax title lockup)"
+          ],
+          "observation_scope": "zoomed_frame_and_contact_sheet",
+          "evidence_note": "Wide calm horizon breath directly amplifies the subsequent climax burst and title hold.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "B01",
+          "title": "Yorushika - Haru Official MV",
+          "timecodes": [
+            "01:20.8 (warm dusk silhouette hold during chorus 1)"
+          ],
+          "observation_scope": "zoomed_frame_and_audio_aligned",
+          "evidence_note": "Proves a lyrical chorus can deliberately hold still warmth instead of forcing rapid action cuts.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "id": "same_song_editorial_divergence",
+      "category": "narrative_and_camera",
+      "legacy_name": "同曲多案与局部对齐",
+      "case_count": 2,
+      "cases": [
+        {
+          "work_id": "B01_B02",
+          "title": "Haru Official MV (B01) vs Frieren Special MV (B02)",
+          "timecodes": [
+            "B01 00:35.4 vs B02 00:34.6 (+0.84s matched)",
+            "B01 01:20.8 vs B02 01:20.0",
+            "B01 03:38.838 vs B02 03:38.000 (audio), B01 03:38.867 (picture cut)"
+          ],
+          "observation_scope": "parallel_zoomed_frame_and_waveform_aligned",
+          "evidence_note": "Identical music downbeats support completely opposite valid directorial treatments (intimate dusk restraint vs magical combat burst).",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "B03_B04",
+          "title": "Shukufuku Full MV (B03) vs TV-Size OP (B04)",
+          "timecodes": [
+            "B03 00:08.9 vs B04 00:08.0 (+0.85s)",
+            "offset estimates +6.50s and +103.91s in different windows, not splice positions"
+          ],
+          "observation_scope": "parallel_zoomed_frame_and_waveform_aligned",
+          "evidence_note": "TV-size rearrangement splices sections non-linearly and compresses opening exposition.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "id": "motif_return_with_state_delta",
+      "category": "narrative_and_camera",
+      "legacy_name": "让反复出现的意象发生变化",
+      "case_count": 4,
+      "cases": [
+        {
+          "work_id": "B07",
+          "title": "Porter Robinson & Madeon - Shelter",
+          "timecodes": [
+            "01:16.3 (bright bedroom tablet setup)",
+            "03:18.5 (dim cold bedroom, tablet set aside, hugging knees)"
+          ],
+          "observation_scope": "zoomed_frame_and_contact_sheet",
+          "evidence_note": "Same room and tablet prop transform from playful creation to quiet isolation via lighting and posture delta.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "B01",
+          "title": "Yorushika - Haru Official MV",
+          "timecodes": [
+            "00:35.4 (opening boy upward gaze)",
+            "03:38.867 (B01 frame 6566, return to upward gaze)"
+          ],
+          "observation_scope": "parallel_zoomed_frame",
+          "evidence_note": "Matched portrait framing closes the emotional loop across the whole song arc.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "M1",
+          "title": "感谢你曾来过我的世界:│▌ One Last Kiss",
+          "timecodes": [
+            "02:32.875–02:33.375",
+            "03:54.54–04:15.84"
+          ],
+          "observation_scope": "historical_local_24fps_frame_sequence_and_targeted_slow_review",
+          "evidence_note": "红色废墟中约半秒黑白琴键，尾声展开为两人并肩弹琴。黑白形状的短暂出现，后来才有明确的人物关系。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.bilibili.com/video/BV1254y187SE/",
+          "creator": "阿虚子KYONKO / Bilibili"
+        },
+        {
+          "work_id": "BV1CRgP67Eq1",
+          "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+          "timecodes": [
+            "01:09–01:20",
+            "03:54–04:10"
+          ],
+          "observation_scope": "historical_selected_windows",
+          "evidence_note": "微笑跨时空，车站在尾段变成出口。 学习笔记 rapid_memory.md 第 15 条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "id": "delayed_revelation_and_restraint",
+      "category": "narrative_and_camera",
+      "legacy_name": "延后揭示关键信息",
+      "case_count": 2,
+      "cases": [
+        {
+          "work_id": "B07",
+          "title": "Porter Robinson & Madeon - Shelter",
+          "timecodes": [
+            "03:49.0 (childhood sandbox memory framed by red swing)",
+            "04:19.5 (delayed Mirai Satellite disaster reveal)",
+            "05:20.6 (emotional release in bright meadow)"
+          ],
+          "observation_scope": "zoomed_frame_and_contact_sheet",
+          "evidence_note": "Withholding the planetary crisis until the final third maximizes emotional payoff of the earlier quiet world.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "BV1CRgP67Eq1",
+          "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+          "timecodes": [
+            "00:02–00:08",
+            "03:54–04:10"
+          ],
+          "observation_scope": "historical_selected_windows",
+          "evidence_note": "片首信号和车门，片尾站台上的离开。 学习笔记 rapid_memory.md 第 02 条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "id": "color_temperature_lighting_arc",
+      "category": "transitions_and_lighting",
+      "legacy_name": "冷暖与明暗推进情绪",
+      "case_count": 2,
+      "cases": [
+        {
+          "work_id": "A05",
+          "title": "Blender Open Movie - Spring",
+          "timecodes": [
+            "03:32.7 (cold misty blue spirit scale contrast)",
+            "04:11.4 (warm orange staff spark inside cold forest)",
+            "06:07.4 (golden backlit sunrise release)"
+          ],
+          "observation_scope": "zoomed_frame_and_contact_sheet",
+          "evidence_note": "Full non-dialogue emotional arc carried purely by natural lighting progression and scale contrast.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "B01",
+          "title": "Yorushika - Haru Official MV",
+          "timecodes": [
+            "00:11-01:20 (warm dusk)",
+            "01:43-02:52 (cold rain)",
+            "03:15-04:02 (clear sunlit blue sky)"
+          ],
+          "observation_scope": "contact_sheet_and_zoomed_frame",
+          "evidence_note": "Three-act weather and lighting palette tracks song emotional resolution cleanly.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "id": "gaze_and_direction_continuity",
+      "category": "narrative_and_camera",
+      "legacy_name": "跨镜衔接视线和运动方向",
+      "case_count": 2,
+      "cases": [
+        {
+          "work_id": "HIST_LILAS_BLUEBOX",
+          "title": "Historical study references: LilaS / Blue Box / STUDY ME (editing.md & phrase_design.md)",
+          "timecodes": [
+            "phrase_design.md indexed study windows",
+            "editing.md silent gaze pass"
+          ],
+          "observation_scope": "verified_historical_reference",
+          "evidence_note": "Silent watch verifies whether each cut carries eye trace smoothly without disorientation.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "BV1CRgP67Eq1",
+          "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+          "timecodes": [
+            "03:13–03:20",
+            "03:24.83–03:26.90"
+          ],
+          "observation_scope": "historical_selected_windows",
+          "evidence_note": "红眼先收住视线，急换时仍能追踪脸。 学习笔记 rapid_memory.md 第 03 条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "id": "no_box_crisp_outline_functional_subtitles",
+      "category": "subtitle_and_typography",
+      "legacy_name": "功能字幕的轮廓与阅读位置",
+      "case_count": 2,
+      "cases": [
+        {
+          "work_id": "B07",
+          "title": "Porter Robinson & Madeon - Shelter",
+          "timecodes": [
+            "05:20.6 ('because of you.' white text with crisp black outline over bright saturated grass)"
+          ],
+          "observation_scope": "zoomed_frame_verified",
+          "evidence_note": "Remains instantly readable over bright daylight grass without adding any murky box or obscuring the crying subject.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "B03",
+          "title": "YOASOBI - Shukufuku Official MV (failure counterexample)",
+          "timecodes": [
+            "00:24.7 (bright sky washout)",
+            "00:57.5 (white text swallowed by giant bright eye sclera)"
+          ],
+          "observation_scope": "zoomed_frame_verified",
+          "evidence_note": "Thin unoutlined white subtitles fail immediately when an incoming cut places bright sclera or sky behind the text.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "id": "stable_side_rail_tategaki_with_bright_guard",
+      "category": "subtitle_and_typography",
+      "legacy_name": "外侧竖排与整句避让",
+      "case_count": 2,
+      "cases": [
+        {
+          "work_id": "A06",
+          "title": "Eve - Hanaarashi (4K Official MV)",
+          "timecodes": [
+            "01:26.7 (clean right-rail dark blue)",
+            "02:05.3 (FAIL over white wing)",
+            "03:22.4 (FAIL over bright backlit leaves)"
+          ],
+          "observation_scope": "zoomed_frame_verified",
+          "evidence_note": "Same thin right-rail tategaki looks refined on dark blue but breaks completely when bright foreground elements sweep through the right rail.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "A01",
+          "title": "RADWIMPS - Suzume",
+          "timecodes": [
+            "02:22.0 (clean over darker wall)",
+            "00:49.0 (stroke-thinning risk over sunlit stone)"
+          ],
+          "observation_scope": "zoomed_frame_verified",
+          "evidence_note": "Thin serif strokes collapse at 360w mobile downscale whenever sunlight hits the vertical text rail.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "id": "section_polarity_and_letterbox_isolation",
+      "category": "subtitle_and_typography",
+      "legacy_name": "按段落切换字色与双语分区",
+      "case_count": 2,
+      "cases": [
+        {
+          "work_id": "A02",
+          "title": "Sodagreen - Applause Falling (Official Lyric MV)",
+          "timecodes": [
+            "00:42.0 (40/60 dark right lyric rail)",
+            "01:36.2 (layout crossfade in progress)"
+          ],
+          "observation_scope": "zoomed_frame_verified",
+          "evidence_note": "Zero intra-phrase flicker; achieves maximum contrast via deliberate layout composition.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "B02",
+          "title": "Haru - Frieren Special MV",
+          "timecodes": [
+            "00:34.6",
+            "01:20.0",
+            "03:38.0 (clean JP+EN bilingual subtitles locked inside bottom letterbox bar)"
+          ],
+          "observation_scope": "parallel_zoomed_frame",
+          "evidence_note": "Bilingual text occupies the lower matte in the sample. The original crop fraction was not measured.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "id": "artistic_foreground_text_occlusion",
+      "category": "subtitle_and_typography",
+      "legacy_name": "用前景遮挡装饰性标题",
+      "case_count": 1,
+      "cases": [
+        {
+          "work_id": "A04",
+          "title": "Ado - Fleeting Lullaby (4K 30fps Official MV)",
+          "timecodes": [
+            "00:24.1 (bold display text behind walking legs)",
+            "01:44.5 (behind silhouette)",
+            "02:16.7 (circular wrap kinetic title)"
+          ],
+          "observation_scope": "zoomed_frame_verified",
+          "evidence_note": "Observed overlap suggests depth. Actual layer construction is unknown. Keep functional captions clear.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "id": "multi_source_roto_compositing",
+      "category": "transitions_and_lighting",
+      "legacy_name": "多层画面合成与遮罩复核",
+      "case_count": 1,
+      "cases": [
+        {
+          "work_id": "B05_B06",
+          "title": "Nostromo - Magic Pad (B05) & Making Of (B06)",
+          "timecodes": [
+            "B05 02:44.2 (finished multi-source masked composite)",
+            "B06 02:58.4 (explicit AMAZING NUTS + JIGOKU SHOUJO layer monitors)"
+          ],
+          "observation_scope": "zoomed_frame_and_making_of_verified",
+          "evidence_note": "Making Of proves finished frames cannot reliably reveal layer count by inspection alone; far outside safe automated editing.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "id": "original_drawing_cadence_speed_ramp",
+      "category": "pacing_and_action",
+      "legacy_name": "按原画拍律变速并保留单帧重音",
+      "case_count": 1,
+      "cases": [
+        {
+          "work_id": "HIST_IMPACT_CADENCE",
+          "title": "Anime MAD Editor cadence & impact studies (editing.md / impact_editing.md / editing_engine.md)",
+          "timecodes": [
+            "impact_editing.md cadence & 1-frame accent guidelines"
+          ],
+          "observation_scope": "verified_historical_reference",
+          "evidence_note": "Extreme ramps (>2x) on sparse 24fps on-3s anime cause ugly judder and drop key drawings.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "id": "layered_sound_and_jl_bridge",
+      "category": "sound_design",
+      "legacy_name": "分轨混音、声音先入与延留",
+      "case_count": 1,
+      "cases": [
+        {
+          "work_id": "T01_T02_T03",
+          "title": "Sintel Master vs M+E (T01), Spring No-Music Mix (T02), Gooseberry 23 SFX Stems (T03)",
+          "timecodes": [
+            "T01 00:00-00:30 (Master -16.1 LUFS vs M+E -13.1 LUFS residual -5.06 dBFS)",
+            "T02 430.36s no-music bed",
+            "T03 23 multitrack stems"
+          ],
+          "observation_scope": "waveform_and_loudness_measured",
+          "evidence_note": "T01 subtraction left a measured residual. This does not identify the processing chain or certify a clean dialogue stem. T02 and T03 document other source layouts.",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "id": "question_or_answer_open",
+      "category": "narrative_and_camera",
+      "legacy_name": "用未完成的动作提问，或先给结果",
+      "case_count": 2,
+      "cases": [
+        {
+          "work_id": "M1",
+          "title": "感谢你曾来过我的世界:│▌ One Last Kiss",
+          "timecodes": [
+            "00:04.0–00:18.4"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "先听问答，游乐设施与空旷远景逐渐显出人物，随后出现字卡。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.bilibili.com/video/BV1254y187SE/",
+          "creator": "阿虚子KYONKO / Bilibili"
+        },
+        {
+          "work_id": "M4",
+          "title": "再见了，所有的 EVA",
+          "timecodes": [
+            "00:00.2–00:15.6"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "取下颈圈、递手、交握、背向离开。先交代离开的结果。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.bilibili.com/video/BV13L411K7ht/",
+          "creator": "LOLO的奇妙冒险 / Bilibili"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "id": "title_shrink_vocal_release",
+      "category": "typography",
+      "legacy_name": "片名定轴缩小，首唱交给人物",
+      "case_count": 2,
+      "cases": [
+        {
+          "work_id": "E02",
+          "title": "『シン・エヴァンゲリオン劇場版』本予告【公式】",
+          "timecodes": [
+            "00:06.0–00:26.1"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "160 像素宽代理上，白色片名在 6、12、18、25 秒的水平跨度约 138、130、122、112 像素。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.youtube.com/watch?v=10ict3GCxGY",
+          "creator": "株式会社カラー khara inc.official"
+        },
+        {
+          "work_id": "E03",
+          "title": "『シン・エヴァンゲリオン劇場版』本予告・改２",
+          "timecodes": [
+            "00:06.0–00:26.1"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "复核同一视觉设计。两版音乐的本地偏移相差约 37 毫秒。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.youtube.com/watch?v=d8mf0qDD3Qg",
+          "creator": "株式会社カラー khara inc.official"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "id": "one_phrase_two_routes",
+      "category": "pacing_and_action",
+      "legacy_name": "同一句乐句对照动作与环境",
+      "case_count": 2,
+      "cases": [
+        {
+          "work_id": "E04",
+          "title": "Khara 15秒 TV SPOT",
+          "timecodes": [
+            "00:00.0–00:10.5"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "红色、机械和冲撞连续出现，结尾收至片名。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.youtube.com/watch?v=Giq8AZQFIGo",
+          "creator": "株式会社カラー khara inc.official"
+        },
+        {
+          "work_id": "E05",
+          "title": "TV SPOT B 15秒『シン・エヴァンゲリオン劇場版』",
+          "timecodes": [
+            "00:00.0–00:10.5"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "近似同一乐句，从钓竿和转头走到树影与草地。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.youtube.com/watch?v=nMxgkG3ENjI",
+          "creator": "株式会社カラー khara inc.official"
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "id": "memory_shutters",
+      "category": "pacing_and_action",
+      "legacy_name": "用短暗隙分隔回忆，或连续靠近",
+      "case_count": 3,
+      "cases": [
+        {
+          "work_id": "M1",
+          "title": "感谢你曾来过我的世界:│▌ One Last Kiss",
+          "timecodes": [
+            "01:48.3–01:54.8"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "从表情、面对面到局部细节和动作结果。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.bilibili.com/video/BV1254y187SE/",
+          "creator": "阿虚子KYONKO / Bilibili"
+        },
+        {
+          "work_id": "M2",
+          "title": "【EVA】One Last Kiss城市剪影｜庵野秀明风格",
+          "timecodes": [
+            "01:41.0–01:46.0",
+            "02:44.2–02:48.2"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "第一窗近黑片段之间有室内、眼睛和手。第二窗主画面近黑时仍有短字卡。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.bilibili.com/video/BV1uf4y1Z7WM/",
+          "creator": "耶耶耶ayyy(片尾wyq.) / Bilibili"
+        },
+        {
+          "work_id": "M3",
+          "title": "[孤独摇滚/MAD] One Last Kiss 再见了，所有的小孤独",
+          "timecodes": [
+            "01:49.0–01:53.9"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "同段可用延续的双人构图和靠近动作承重，不必切黑。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.bilibili.com/video/BV1Pe4y137fw/",
+          "creator": "LordPratt / Bilibili"
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "id": "one_fixed_plane",
+      "category": "compositing_and_motion",
+      "legacy_name": "一主一淡，让记忆掠过主体",
+      "case_count": 4,
+      "cases": [
+        {
+          "work_id": "M3",
+          "title": "[孤独摇滚/MAD] One Last Kiss 再见了，所有的小孤独",
+          "timecodes": [
+            "03:29.0–03:47.1"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "人物与窗框构图反复可辨，叠入街景和其他人物，视觉变化可以发生在内部。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.bilibili.com/video/BV1Pe4y137fw/",
+          "creator": "LordPratt / Bilibili"
+        },
+        {
+          "work_id": "M1",
+          "title": "感谢你曾来过我的世界:│▌ One Last Kiss",
+          "timecodes": [
+            "02:54.3–02:57.5"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "站台空间中短暂叠出人物，作为较短对照。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.bilibili.com/video/BV1254y187SE/",
+          "creator": "阿虚子KYONKO / Bilibili"
+        },
+        {
+          "work_id": "M1",
+          "title": "感谢你曾来过我的世界:│▌ One Last Kiss",
+          "timecodes": [
+            "00:23.667–00:28.667",
+            "01:23.50–01:25.25"
+          ],
+          "observation_scope": "historical_local_24fps_frame_sequence_and_targeted_slow_review",
+          "evidence_note": "先见正面人物，约 25 秒后其他片段在相近位置短暂交叠，最终转暗。另一处面部的暖色和水面的高光短暂共存。只借前半段关系便能保留主画面。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.bilibili.com/video/BV1254y187SE/",
+          "creator": "阿虚子KYONKO / Bilibili"
+        },
+        {
+          "work_id": "BV1CRgP67Eq1",
+          "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+          "timecodes": [
+            "03:34.90–03:36.43"
+          ],
+          "observation_scope": "historical_frame_review_30fps",
+          "evidence_note": "稳定下来的脸和外围残留的记忆。 学习笔记 rapid_memory.md 第 07 条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "id": "dropout_three_exits",
+      "category": "narrative_and_camera",
+      "legacy_name": "强音撤走后选暗场、空景或物体余动",
+      "case_count": 6,
+      "cases": [
+        {
+          "work_id": "M1",
+          "title": "感谢你曾来过我的世界:│▌ One Last Kiss",
+          "timecodes": [
+            "03:45.8–03:54.0"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "笑脸之后主画面近黑，随后亮起海浪与天空。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.bilibili.com/video/BV1254y187SE/",
+          "creator": "阿虚子KYONKO / Bilibili"
+        },
+        {
+          "work_id": "M4",
+          "title": "再见了，所有的 EVA",
+          "timecodes": [
+            "03:37.8–03:52.3"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "由人物转向绿意包围的轨道和流水。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.bilibili.com/video/BV13L411K7ht/",
+          "creator": "LOLO的奇妙冒险 / Bilibili"
+        },
+        {
+          "work_id": "M5",
+          "title": "AYANAMI (60FPS)",
+          "timecodes": [
+            "03:37.6–03:42.9"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "随身听滚远，接倾斜的建筑与天空。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.youtube.com/watch?v=0gQVnKifM_8",
+          "creator": "caliburn / YouTube"
+        },
+        {
+          "work_id": "E01",
+          "title": "宇多田ヒカル『One Last Kiss』官方MV",
+          "timecodes": [
+            "03:42.4–03:52.0"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "巷中动作转到水边侧脸，长音渐退时保留人物和环境光。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.youtube.com/watch?v=0Uhh62MUEic",
+          "creator": "Hikaru Utada / 庵野秀明"
+        },
+        {
+          "work_id": "M1",
+          "title": "感谢你曾来过我的世界:│▌ One Last Kiss",
+          "timecodes": [
+            "03:46.208–03:52.792"
+          ],
+          "observation_scope": "historical_local_24fps_frame_sequence_and_targeted_slow_review",
+          "evidence_note": "从笑脸切到主画面近黑，仍有角标，声音持续衰减。海浪逐渐可辨，再切到天空。不能把近黑等同于静音。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.bilibili.com/video/BV1254y187SE/",
+          "creator": "阿虚子KYONKO / Bilibili"
+        },
+        {
+          "work_id": "BV1CRgP67Eq1",
+          "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+          "timecodes": [
+            "03:38.10–03:41.30"
+          ],
+          "observation_scope": "historical_selected_windows",
+          "evidence_note": "画面先暗，歌声接住，海浪晚归。 学习笔记 rapid_memory.md 第 13 条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "id": "return_by_subtraction",
+      "category": "narrative_and_camera",
+      "legacy_name": "重访同一空间，用缺席表现时间",
+      "case_count": 4,
+      "cases": [
+        {
+          "work_id": "S2",
+          "title": "【芙莉莲/静止系MAD】想不想看花海盛开",
+          "timecodes": [
+            "01:35.0–01:37.8"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "桌边群像逐渐减少，视线落到留下的人。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.bilibili.com/video/BV1c3411K7Mt/",
+          "creator": "折木Lz / Bilibili"
+        },
+        {
+          "work_id": "M3",
+          "title": "[孤独摇滚/MAD] One Last Kiss 再见了，所有的小孤独",
+          "timecodes": [
+            "03:55.0–03:59.0"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "舞台群像、空舞台，随后回到人物。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.bilibili.com/video/BV1Pe4y137fw/",
+          "creator": "LordPratt / Bilibili"
+        },
+        {
+          "work_id": "S3",
+          "title": "ヨルシカ - ノーチラス (OFFICIAL VIDEO)",
+          "timecodes": [
+            "01:08.4–01:14.1",
+            "03:55.3–04:03.9"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "两次夕空远景在拨弦和尾音中承担不同作用。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.youtube.com/watch?v=j83OVgv6woA",
+          "creator": "ヨルシカ / n-buna Official (导演Kohta Morie)"
+        },
+        {
+          "work_id": "S4",
+          "title": "ヨルシカ - 春泥棒（OFFICIAL VIDEO）",
+          "timecodes": [
+            "00:29.8–00:46.0",
+            "01:57.6–02:13.4",
+            "04:26.2–04:41.8"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "狗、伸手、长椅与书在不同光线下回返。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.youtube.com/watch?v=Sw1Flgub9s8",
+          "creator": "ヨルシカ / n-buna Official (导演Kohta Morie)"
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "id": "attention_relay",
+      "category": "camera_and_staging",
+      "legacy_name": "沿动作余势把视线交给环境",
+      "case_count": 2,
+      "cases": [
+        {
+          "work_id": "S1",
+          "title": "【AMV】Songbirds - 利兹与青鸟",
+          "timecodes": [
+            "04:23.4–04:44.0"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "脚步、裙摆、谱页、窗边人物与教室形成由动到静的链条。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.bilibili.com/video/BV1yN411d73A/",
+          "creator": "Brethland / Bilibili"
+        },
+        {
+          "work_id": "S5",
+          "title": "『言の葉の庭』予告篇",
+          "timecodes": [
+            "01:10.1–01:17.0"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "雨亭人物逐渐退到背景，带水滴的枝条成为可读前景。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.youtube.com/watch?v=udDIkl6z8X0",
+          "creator": "新海诚 / CoMix Wave Films"
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "id": "text_pause_return",
+      "category": "typography",
+      "legacy_name": "短字卡停顿后切回人物反应",
+      "case_count": 2,
+      "cases": [
+        {
+          "work_id": "S2",
+          "title": "【芙莉莲/静止系MAD】想不想看花海盛开",
+          "timecodes": [
+            "01:06.3–01:10.3",
+            "02:44.4–02:49.0"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "短暂白底竖排与后续人物旁文字承担不同阅读任务。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.bilibili.com/video/BV1c3411K7Mt/",
+          "creator": "折木Lz / Bilibili"
+        },
+        {
+          "work_id": "M2",
+          "title": "【EVA】One Last Kiss城市剪影｜庵野秀明风格",
+          "timecodes": [
+            "02:47.4–02:49.0"
+          ],
+          "observation_scope": "local_full_signal_scan_and_targeted_frame_review",
+          "evidence_note": "近黑中先出现一行细字，随后恢复车窗与落日，文字仍在。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.bilibili.com/video/BV1uf4y1Z7WM/",
+          "creator": "耶耶耶ayyy(片尾wyq.) / Bilibili"
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "id": "burst_then_linger",
+      "category": "pacing_and_action",
+      "legacy_name": "短音连切，把时间让给反应",
+      "case_count": 2,
+      "cases": [
+        {
+          "work_id": "M1",
+          "title": "感谢你曾来过我的世界:│▌ One Last Kiss",
+          "timecodes": [
+            "00:38.875–00:41.333",
+            "01:17.83–01:21.60"
+          ],
+          "observation_scope": "historical_local_24fps_frame_sequence_and_targeted_slow_review",
+          "evidence_note": "三次眼部切换各 7 帧，之后药杯和眼镜停 38 帧。另一段让笑容在连续音中展开。两种密度都保留反应。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.bilibili.com/video/BV1254y187SE/",
+          "creator": "阿虚子KYONKO / Bilibili"
+        },
+        {
+          "work_id": "BV1CRgP67Eq1",
+          "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+          "timecodes": [
+            "03:24.83–03:36.43"
+          ],
+          "observation_scope": "historical_frame_review_30fps",
+          "evidence_note": "快切、叠画后收在一张脸上。 学习笔记 rapid_memory.md 第 12 条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "id": "ensemble_response_chain",
+      "category": "narrative_and_camera",
+      "legacy_name": "用接续的动作交代群像关系",
+      "case_count": 2,
+      "cases": [
+        {
+          "work_id": "M1",
+          "title": "感谢你曾来过我的世界:│▌ One Last Kiss",
+          "timecodes": [
+            "01:36.33–01:37.63",
+            "02:47.83–02:48.50",
+            "03:17.17–03:29.04"
+          ],
+          "observation_scope": "historical_local_24fps_frame_sequence_and_targeted_slow_review",
+          "evidence_note": "同步脚步接到并肩动作。另一组从发光十字落到人物佩饰，后来再见佩饰、交手、告别与门合上。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.bilibili.com/video/BV1254y187SE/",
+          "creator": "阿虚子KYONKO / Bilibili"
+        },
+        {
+          "work_id": "BV1CRgP67Eq1",
+          "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+          "timecodes": [
+            "03:34.90–03:37.90"
+          ],
+          "observation_scope": "historical_frame_review_30fps",
+          "evidence_note": "从真嗣到美里，视线有接收者。 学习笔记 rapid_memory.md 第 14 条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "id": "horizon_light_match",
+      "category": "transitions_and_lighting",
+      "legacy_name": "让同一束光或一条线带人换场",
+      "case_count": 2,
+      "cases": [
+        {
+          "work_id": "M1",
+          "title": "感谢你曾来过我的世界:│▌ One Last Kiss",
+          "timecodes": [
+            "01:23.50–01:25.25",
+            "02:26.917–02:30.083",
+            "03:48.50–03:52.79"
+          ],
+          "observation_scope": "historical_local_24fps_frame_sequence_and_targeted_slow_review",
+          "evidence_note": "暖色脸部渐隐，水面与桥的亮线留下。六幅海面保持相近的浪线，前五幅各 12 帧，末幅 16 帧。尾段再给海浪完整的时间。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.bilibili.com/video/BV1254y187SE/",
+          "creator": "阿虚子KYONKO / Bilibili"
+        },
+        {
+          "work_id": "BV1CRgP67Eq1",
+          "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+          "timecodes": [
+            "00:08–00:20",
+            "02:17–02:30"
+          ],
+          "observation_scope": "historical_selected_windows",
+          "evidence_note": "环境过渡到人物，琴键的线条延续到谱线。 学习笔记 rapid_memory.md 第 09 条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "id": "memory_plane_handoff",
+      "category": "compositing_and_motion",
+      "legacy_name": "让现实留一会儿，再走进回忆",
+      "case_count": 2,
+      "cases": [
+        {
+          "work_id": "M1",
+          "title": "感谢你曾来过我的世界:│▌ One Last Kiss",
+          "timecodes": [
+            "02:53.708–03:00.750"
+          ],
+          "observation_scope": "historical_local_24fps_frame_sequence_and_targeted_slow_review",
+          "evidence_note": "第 4169 帧站台远景。第 4208 帧大幅面孔与站台共存，第 4232 帧回忆内容已换，边线和人物还在。第 4285 帧附近重心转到人物近景。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.bilibili.com/video/BV1254y187SE/",
+          "creator": "阿虚子KYONKO / Bilibili"
+        },
+        {
+          "work_id": "BV1CRgP67Eq1",
+          "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+          "timecodes": [
+            "03:26.90–03:34.90"
+          ],
+          "observation_scope": "historical_frame_review_30fps",
+          "evidence_note": "可见人物和光影分别变化，不能倒推工程轨数。 学习笔记 rapid_memory.md 第 06 条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "id": "memory_resolve_face",
+      "category": "compositing_and_motion",
+      "legacy_name": "先看见表情，再让残影退净",
+      "case_count": 1,
+      "cases": [
+        {
+          "work_id": "M1",
+          "title": "感谢你曾来过我的世界:│▌ One Last Kiss",
+          "timecodes": [
+            "03:31.458–03:46.208"
+          ],
+          "observation_scope": "historical_local_24fps_frame_sequence_and_targeted_slow_review",
+          "evidence_note": "第 5381 帧附近反复见到真嗣。第 5402 帧笑脸已可读，仍有残影。第 5418 帧附近红底明显变净，第 5429 帧切入近黑。可辨到切黑约 27 帧。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.bilibili.com/video/BV1254y187SE/",
+          "creator": "阿虚子KYONKO / Bilibili"
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "id": "lyric_anchor_over_cuts",
+      "category": "subtitle_and_typography",
+      "legacy_name": "镜头在变，读同一句的视线不动",
+      "case_count": 1,
+      "cases": [
+        {
+          "work_id": "M1",
+          "title": "感谢你曾来过我的世界:│▌ One Last Kiss",
+          "timecodes": [
+            "01:29.04–01:33.38",
+            "03:54.54–04:05.45"
+          ],
+          "observation_scope": "historical_local_24fps_frame_sequence_and_targeted_slow_review",
+          "evidence_note": "列车、信号灯和脚步连续变化时，底部小字维持相近读位。尾段钢琴组镜头下方的双行字有大小层级，后续远景撤字。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.bilibili.com/video/BV1254y187SE/",
+          "creator": "阿虚子KYONKO / Bilibili"
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "id": "recognition_card_hierarchy",
+      "category": "typography",
+      "legacy_name": "区分要读的句子和只需认出的字形",
+      "case_count": 2,
+      "cases": [
+        {
+          "work_id": "M1",
+          "title": "感谢你曾来过我的世界:│▌ One Last Kiss",
+          "timecodes": [
+            "00:17.333–00:19.375",
+            "03:29.042–03:31.458",
+            "04:35.00–04:37.80"
+          ],
+          "observation_scope": "historical_local_24fps_frame_sequence_and_targeted_slow_review",
+          "evidence_note": "开场片名约 49 帧。高潮中单幅集标题只占一帧，横竖排、疏密、角落大字与小编号变化，部分画面底部仍有小字。结尾只在右下留短字。",
+          "evidence_type": "案例实证(Skill历史拉片)",
+          "source_url": "https://www.bilibili.com/video/BV1254y187SE/",
+          "creator": "阿虚子KYONKO / Bilibili"
+        },
+        {
+          "work_id": "BV1CRgP67Eq1",
+          "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+          "timecodes": [
+            "03:21.37–03:24.20"
+          ],
+          "observation_scope": "historical_frame_review_30fps",
+          "evidence_note": "旧标题参与视觉节奏，区分图形辨认和完整阅读。 学习笔记 rapid_memory.md 第 10 条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "id": "return_new_task",
+      "category": "narrative_and_camera",
+      "legacy_name": "让同一句承担不同的事",
+      "case_count": 2,
+      "cases": [
+        {
+          "work_id": "study_A",
+          "title": "Engraved [Anime NYC Best Drama] [O-6yA5aMqcE]",
+          "timecodes": [
+            "00:41",
+            "01:35",
+            "02:30",
+            "03:44"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。复现动作的承担者。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "study_C",
+          "title": "[AMV] don't look back in anger [amDEn1ZKsZE]",
+          "timecodes": [
+            "01:10.5",
+            "01:34.5"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。复现动作的承担者。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "id": "delayed_answer",
+      "category": "narrative_and_camera",
+      "legacy_name": "给迟到的解释留线索",
+      "case_count": 1,
+      "cases": [
+        {
+          "work_id": "study_A",
+          "title": "Engraved [Anime NYC Best Drama] [O-6yA5aMqcE]",
+          "timecodes": [
+            "00:43",
+            "01:07",
+            "03:39"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。先物件再完整动作。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "id": "active_preparation",
+      "category": "pacing_and_action",
+      "legacy_name": "收束时继续讲事",
+      "case_count": 2,
+      "cases": [
+        {
+          "work_id": "study_A",
+          "title": "Engraved [Anime NYC Best Drama] [O-6yA5aMqcE]",
+          "timecodes": [
+            "02:15–02:30"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。看完预备动作。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "study_C",
+          "title": "[AMV] don't look back in anger [amDEn1ZKsZE]",
+          "timecodes": [
+            "00:59–01:11"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。看完预备动作。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "id": "offset_peaks",
+      "category": "pacing_and_action",
+      "legacy_name": "把声音与画面的高点分别标出来",
+      "case_count": 3,
+      "cases": [
+        {
+          "work_id": "study_A",
+          "title": "Engraved [Anime NYC Best Drama] [O-6yA5aMqcE]",
+          "timecodes": [
+            "02:30",
+            "03:56"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。动作完成与反应分记。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "study_C",
+          "title": "[AMV] don't look back in anger [amDEn1ZKsZE]",
+          "timecodes": [
+            "01:45–01:52"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。动作完成与反应分记。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "BV1CRgP67Eq1",
+          "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+          "timecodes": [
+            "03:34.90–03:37.90"
+          ],
+          "observation_scope": "historical_frame_review_30fps",
+          "evidence_note": "歌声未落，画面密度已经回落。 学习笔记 rapid_memory.md 第 05 条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "id": "motif_relation",
+      "category": "narrative_and_camera",
+      "legacy_name": "让意象第二次承担新关系",
+      "case_count": 2,
+      "cases": [
+        {
+          "work_id": "study_A",
+          "title": "Engraved [Anime NYC Best Drama] [O-6yA5aMqcE]",
+          "timecodes": [
+            "02:25",
+            "03:56"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。同一物件的距离或主人变化。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "study_B",
+          "title": "【回忆爱玛侬⧸科幻】Love Song【静止画MAD⧸风华回战2025】 [BV1JQaeztEa2]",
+          "timecodes": [
+            "02:31.2",
+            "09:25"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。同一物件的距离或主人变化。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "id": "internal_motion",
+      "category": "compositing_and_motion",
+      "legacy_name": "区分切镜和内部动效",
+      "case_count": 3,
+      "cases": [
+        {
+          "work_id": "study_B",
+          "title": "【回忆爱玛侬⧸科幻】Love Song【静止画MAD⧸风华回战2025】 [BV1JQaeztEa2]",
+          "timecodes": [
+            "02:31.2"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。固定主体让边界活动。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "study_C",
+          "title": "[AMV] don't look back in anger [amDEn1ZKsZE]",
+          "timecodes": [
+            "02:02"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。固定主体让边界活动。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "BV1CRgP67Eq1",
+          "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+          "timecodes": [
+            "00:41–00:48"
+          ],
+          "observation_scope": "historical_selected_windows",
+          "evidence_note": "动作结果留得较长，能看清谁拦住谁。 学习笔记 rapid_memory.md 第 11 条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "id": "transition_verb",
+      "category": "transitions_and_lighting",
+      "legacy_name": "让转场替人物完成一件事",
+      "case_count": 11,
+      "cases": [
+        {
+          "work_id": "study_A",
+          "title": "Engraved [Anime NYC Best Drama] [O-6yA5aMqcE]",
+          "timecodes": [
+            "03:39"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。从运动方向到新目标。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "study_B",
+          "title": "【回忆爱玛侬⧸科幻】Love Song【静止画MAD⧸风华回战2025】 [BV1JQaeztEa2]",
+          "timecodes": [
+            "02:37"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。从运动方向到新目标。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "study_C",
+          "title": "[AMV] don't look back in anger [amDEn1ZKsZE]",
+          "timecodes": [
+            "01:18.87",
+            "01:44"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。从运动方向到新目标。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "Bd3-HakNEGM",
+          "title": "The Film Dissolve",
+          "timecodes": [
+            "01:23–01:32",
+            "01:49–01:59",
+            "02:26–02:48",
+            "03:22–03:33"
+          ],
+          "observation_scope": "local_sampled_frames_and_audio_windows",
+          "evidence_note": "约 02:40，长发男子的脸逐渐换成街头广告上的脸，随后车流和路口接管视线。相似性让两个时空发生关系。可借用对位思路，另选物件规避双脸。",
+          "creator": "This Guy Edits",
+          "source_url": "https://www.youtube.com/watch?v=Bd3-HakNEGM",
+          "evidence_type": "案例实证(教学片抽样复核)"
+        },
+        {
+          "work_id": "7doXkLEtQa0",
+          "title": "The Cross Dissolve",
+          "timecodes": [
+            "00:58–01:16",
+            "01:25–01:43",
+            "03:06–04:00"
+          ],
+          "observation_scope": "local_sampled_frames_and_audio_windows",
+          "evidence_note": "画面分别标出 24 帧溶解与 6 帧软切。湖面转邮箱时，弦乐延续，邮箱先隐约出现，水纹仍可辨。数字是片内示范，示意图无法证明软件使用哪种混合空间。",
+          "creator": "Pull My Focus",
+          "source_url": "https://www.youtube.com/watch?v=7doXkLEtQa0",
+          "evidence_type": "案例实证(教学片抽样复核)"
+        },
+        {
+          "work_id": "TKXBAaQB03U",
+          "title": "Scene Transitions",
+          "timecodes": [
+            "05:05–05:32",
+            "06:23–06:42",
+            "08:47–08:53"
+          ],
+          "observation_scope": "local_sampled_frames_and_audio_windows",
+          "evidence_note": "门外两人从坐着换到一人起身。另一例里，迈克尔低头的暗部逐渐让出年轻维托和灯光。后段暖色近景接蓝天的亮点可用于研究形状匹配，不能据此认定是加法混合。",
+          "creator": "StudioBinder",
+          "source_url": "https://www.youtube.com/watch?v=TKXBAaQB03U",
+          "evidence_type": "案例实证(教学片抽样复核)"
+        },
+        {
+          "work_id": "CJ52j6P6gHw",
+          "title": "Cross Dissolve vs Film Dissolve",
+          "timecodes": [
+            "00:30–00:50",
+            "01:25–01:33",
+            "01:38.8–01:40.3"
+          ],
+          "observation_scope": "local_sampled_frames_and_audio_windows",
+          "evidence_note": "粉盘换花盘时，00:40 的右侧 Film 样区较亮，灰度离散度略低。铅笔换执笔动作另有短版。要同时看明暗和笔尖边缘。",
+          "creator": "Urdu Homeschool",
+          "source_url": "https://www.youtube.com/watch?v=CJ52j6P6gHw",
+          "evidence_type": "案例实证(教学片抽样复核)"
+        },
+        {
+          "work_id": "YuAWStHSR7I",
+          "title": "Additive Dissolve",
+          "timecodes": [
+            "01:05–01:28",
+            "01:59–02:18"
+          ],
+          "observation_scope": "local_sampled_frames_and_audio_windows",
+          "evidence_note": "02:16.80–02:17.57 监视器里，人像和远处灯光先亮，海面亮部漫过脸，再退到较暗的水面。剪辑要定位实际亮峰和退清帧。",
+          "creator": "Justin Odisho",
+          "source_url": "https://www.youtube.com/watch?v=YuAWStHSR7I",
+          "evidence_type": "案例实证(教学片抽样复核)"
+        },
+        {
+          "work_id": "oWXJXXrOxD4",
+          "title": "Montage Editing 101",
+          "timecodes": [
+            "05:49–06:12",
+            "06:14–06:47",
+            "06:48–07:30",
+            "08:41–09:04"
+          ],
+          "observation_scope": "local_sampled_frames_and_audio_windows",
+          "evidence_note": "同一段海边嬉戏，约 06:37.94 浪花直切抬手。约 06:56.75–06:57.13 人物从浪花中显现，06:59.50 又出现一次交接。前版突出动作跳跃，后版配合慢乐形成回想。",
+          "creator": "Film Editing Pro",
+          "source_url": "https://www.youtube.com/watch?v=oWXJXXrOxD4",
+          "evidence_type": "案例实证(教学片抽样复核)"
+        },
+        {
+          "work_id": "aCUbCzdO30g",
+          "title": "Premiere Pro · Handles",
+          "timecodes": [
+            "01:35–02:00",
+            "02:42–03:16"
+          ],
+          "observation_scope": "local_sampled_frames_and_audio_windows",
+          "evidence_note": "约 01:42 出现余量不足和重复帧警告，讲者指向停动的海浪。约 02:58 再加转场时无此报错。检验时选水纹等本应连续运动的区域。",
+          "creator": "Albert Dupont",
+          "source_url": "https://www.youtube.com/watch?v=aCUbCzdO30g",
+          "evidence_type": "案例实证(教学片抽样复核)"
+        },
+        {
+          "work_id": "rUW2onAGjf0",
+          "title": "DaVinci Resolve · Fusion Cross Dissolve",
+          "timecodes": [
+            "00:00–00:20",
+            "00:20–00:48"
+          ],
+          "observation_scope": "local_sampled_frames_and_audio_windows",
+          "evidence_note": "00:16–00:20 可见 Easing 与 Expo 控件。00:39–00:43 监视器在两个场景间回跳，讲解明确提到随机性。只迁移可控的交接快慢，排除随机倒走。",
+          "creator": "Lazy Artist",
+          "source_url": "https://www.youtube.com/watch?v=rUW2onAGjf0",
+          "evidence_type": "案例实证(教学片抽样复核)"
+        }
+      ]
+    },
+    {
+      "index": 38,
+      "id": "overlay_attention",
+      "category": "compositing_and_motion",
+      "legacy_name": "让叠画有先后",
+      "case_count": 3,
+      "cases": [
+        {
+          "work_id": "study_A",
+          "title": "Engraved [Anime NYC Best Drama] [O-6yA5aMqcE]",
+          "timecodes": [
+            "03:17"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。让视线只落在一层。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "study_B",
+          "title": "【回忆爱玛侬⧸科幻】Love Song【静止画MAD⧸风华回战2025】 [BV1JQaeztEa2]",
+          "timecodes": [
+            "01:50"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。让视线只落在一层。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "BV1CRgP67Eq1",
+          "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+          "timecodes": [
+            "03:26.90–03:34.90"
+          ],
+          "observation_scope": "historical_frame_review_30fps",
+          "evidence_note": "多人像和机体交错，光色串起局部。 学习笔记 rapid_memory.md 第 08 条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 39,
+      "id": "familiar_burst",
+      "category": "pacing_and_action",
+      "legacy_name": "把最密的一刻放在已知材料上",
+      "case_count": 3,
+      "cases": [
+        {
+          "work_id": "study_C",
+          "title": "[AMV] don't look back in anger [amDEn1ZKsZE]",
+          "timecodes": [
+            "01:45.355–01:46.356",
+            "01:49.359–01:52.321"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。已知形体压缩后回到长反应。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "study_B",
+          "title": "【回忆爱玛侬⧸科幻】Love Song【静止画MAD⧸风华回战2025】 [BV1JQaeztEa2]",
+          "timecodes": [
+            "02:08–02:31"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。已知形体压缩后回到长反应。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "BV1CRgP67Eq1",
+          "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+          "timecodes": [
+            "03:24.83–03:26.90"
+          ],
+          "observation_scope": "historical_frame_review_30fps",
+          "evidence_note": "近乎逐帧变化。分清镜内动作与全屏硬切。 学习笔记 rapid_memory.md 第 01 条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 40,
+      "id": "residue_reaction",
+      "category": "sound",
+      "legacy_name": "把余音交给反应",
+      "case_count": 3,
+      "cases": [
+        {
+          "work_id": "study_A",
+          "title": "Engraved [Anime NYC Best Drama] [O-6yA5aMqcE]",
+          "timecodes": [
+            "03:44"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。脸或环境承接反应。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "study_B",
+          "title": "【回忆爱玛侬⧸科幻】Love Song【静止画MAD⧸风华回战2025】 [BV1JQaeztEa2]",
+          "timecodes": [
+            "09:16"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。脸或环境承接反应。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "study_C",
+          "title": "[AMV] don't look back in anger [amDEn1ZKsZE]",
+          "timecodes": [
+            "01:49"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。脸或环境承接反应。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 41,
+      "id": "type_semantic_peak",
+      "category": "typography",
+      "legacy_name": "让字只强调当前需要读的部分",
+      "case_count": 2,
+      "cases": [
+        {
+          "work_id": "study_B",
+          "title": "【回忆爱玛侬⧸科幻】Love Song【静止画MAD⧸风华回战2025】 [BV1JQaeztEa2]",
+          "timecodes": [
+            "02:07"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。从字回到人物。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "study_C",
+          "title": "[AMV] don't look back in anger [amDEn1ZKsZE]",
+          "timecodes": [
+            "01:10.5–01:12.7"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "观察线索。从字回到人物。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 42,
+      "id": "experience_target",
+      "category": "narrative_and_camera",
+      "legacy_name": "先确定观众离开时带走什么",
+      "case_count": 1,
+      "cases": [
+        {
+          "work_id": "study_A",
+          "title": "Engraved [Anime NYC Best Drama] [O-6yA5aMqcE]",
+          "timecodes": [
+            "00:06",
+            "03:39",
+            "03:56"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "可用于检验建议的片段，未声称作者做过此测试。比较首尾观看对象。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 43,
+      "id": "pulse_or_subdivision",
+      "category": "pacing_and_action",
+      "legacy_name": "辨别加密与变速",
+      "case_count": 3,
+      "cases": [
+        {
+          "work_id": "study_B",
+          "title": "【回忆爱玛侬⧸科幻】Love Song【静止画MAD⧸风华回战2025】 [BV1JQaeztEa2]",
+          "timecodes": [
+            "02:07–02:31"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "可用于检验建议的片段，未声称作者做过此测试。镜内运动与外切分开。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "study_C",
+          "title": "[AMV] don't look back in anger [amDEn1ZKsZE]",
+          "timecodes": [
+            "01:45.355–01:46.356"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "可用于检验建议的片段，未声称作者做过此测试。镜内运动与外切分开。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "BV1CRgP67Eq1",
+          "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+          "timecodes": [
+            "03:24.83–03:26.90"
+          ],
+          "observation_scope": "historical_frame_review_30fps",
+          "evidence_note": "视觉细分超过底拍，不能据此判定加速。 学习笔记 rapid_memory.md 第 04 条。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 44,
+      "id": "remove_and_compare",
+      "category": "review",
+      "legacy_name": "做一次删减对照",
+      "case_count": 2,
+      "cases": [
+        {
+          "work_id": "study_A",
+          "title": "Engraved [Anime NYC Best Drama] [O-6yA5aMqcE]",
+          "timecodes": [
+            "03:17"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "可用于检验建议的片段，未声称作者做过此测试。逐次移除一项变化。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        },
+        {
+          "work_id": "study_C",
+          "title": "[AMV] don't look back in anger [amDEn1ZKsZE]",
+          "timecodes": [
+            "01:18.87"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "可用于检验建议的片段，未声称作者做过此测试。逐次移除一项变化。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    },
+    {
+      "index": 45,
+      "id": "version_or_refrain",
+      "category": "review",
+      "legacy_name": "先检查素材有没有重复版本",
+      "case_count": 1,
+      "cases": [
+        {
+          "work_id": "study_B",
+          "title": "【回忆爱玛侬⧸科幻】Love Song【静止画MAD⧸风华回战2025】 [BV1JQaeztEa2]",
+          "timecodes": [
+            "00:00",
+            "03:14",
+            "06:19.3"
+          ],
+          "observation_scope": "historical_local_study_of_reference_edit",
+          "evidence_note": "可用于检验建议的片段，未声称作者做过此测试。检查首尾、时码与新画面。详见 learning/abc.md。",
+          "evidence_type": "案例实证(Skill历史拉片)"
+        }
+      ]
+    }
+  ],
+  "m1_24fps_structural_table": [
+    {
+      "video_window": "00:17.33–00:28.67",
+      "details": "片名、楼间夕阳、山坡远景分别约 49、53、50 帧。第 568 帧见正面人物，约第 601 帧开始见其他轮廓，随后多个人物交错，最后一起入暗。",
+      "related_techniques": [
+        "recognition_card_hierarchy",
+        "one_fixed_plane"
+      ],
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "video_window": "00:29.08–00:31.21",
+      "details": "城市、电线、路牌、道路、路面字、随身听依次占 9、9、9、12、6、6 帧，随后见到人物（连切同时改变观察距离，环境把观众带进人物生活）。",
+      "related_techniques": [
+        "burst_then_linger",
+        "horizon_light_match"
+      ],
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "video_window": "00:38.88–00:41.33 & 01:17.83–01:21.60",
+      "details": "眼部各 7 帧，三次后停在药杯和眼镜 38 帧；后段连续音上留住逐渐形成的微笑。",
+      "related_techniques": [
+        "burst_then_linger"
+      ],
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "video_window": "01:24–01:31",
+      "details": "暖色脸部、桥身与水上反光短暂相叠（01:23.50–01:25.25），脸退出后水平亮线仍在；后段信号灯在镜内变色。",
+      "related_techniques": [
+        "horizon_light_match",
+        "one_fixed_plane"
+      ],
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "video_window": "01:29–01:33 & 03:54.54–04:05.45",
+      "details": "列车、信号灯、脚步连切，底部小字阅读位置稳定；尾段钢琴组下方双行字有大小层级，后续远景撤字。",
+      "related_techniques": [
+        "lyric_anchor_over_cuts"
+      ],
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "video_window": "02:26.92–02:30.08",
+      "details": "六个不同色调的海面保持相近浪线，前五幅各 12 帧，最后一幅 16 帧。",
+      "related_techniques": [
+        "horizon_light_match"
+      ],
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "video_window": "02:53.71–03:00.75",
+      "details": "第 4169 帧见站台与两人距离；第 4208 帧面孔叠入且站台可辨；第 4232 帧回忆内容已换但车与站台边线仍在；约第 4285 帧重心转到近景。",
+      "related_techniques": [
+        "memory_plane_handoff"
+      ],
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "video_window": "03:17.17–03:29.04",
+      "details": "佩饰、反应、空走廊、交到手里、脚步、门合拢；门后才开始密集回顾。",
+      "related_techniques": [
+        "ensemble_response_chain"
+      ],
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "video_window": "03:29.04–03:31.46",
+      "details": "部分集标题单幅只占 1 帧，含横排转竖排、大字偏角、小编号与大留白，部分底部保留小字；与开篇约 2 秒片名形成对照。",
+      "related_techniques": [
+        "recognition_card_hierarchy"
+      ],
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "video_window": "03:31.46–03:46.21",
+      "details": "轮廓与脸交错；第 5402 帧笑脸可读仍有残影，第 5418 帧附近红底明显变净，第 5429 帧近黑；可辨至切黑约 27 帧。",
+      "related_techniques": [
+        "memory_resolve_face"
+      ],
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "video_window": "03:46.21 以后",
+      "details": "主画面近黑约 2.3 秒（声音仍在衰减），海浪渐可辨（03:48.50–03:52.79）；末段双人并肩弹琴（03:54.54–04:15.84）回环 02:32.875 半秒黑白琴键；约 04:35.00–04:37.80 最后短字停在右下。",
+      "related_techniques": [
+        "dropout_three_exits",
+        "horizon_light_match",
+        "motif_return_with_state_delta",
+        "recognition_card_hierarchy"
+      ],
+      "evidence_type": "案例实证(Skill历史拉片)"
+    }
+  ],
+  "abc_motion_and_transition_breakdowns": [
+    {
+      "seq": 1,
+      "study_work_id": "study_A",
+      "title": "白羽落水，脚落在土上",
+      "timecode_span": "00:45.379–00:46.880",
+      "sampled_frames_zero_based": "1088 1094 1104 1112 1116 1124",
+      "audio_note": "第二句低唱，软尾里有落点",
+      "visible_change": "双人背影融成蓝面。白色小物落到水面，波纹刚张开，约 00:46.46 切脚落下，土色圆环继续扩。",
+      "transferable_approach": "对齐两处接触点及椭圆长轴，沿着上一圈扩散的相位找下一镜。可先试硬接，再决定是否需要亮度过渡。",
+      "emotional_effect": "一步从安静的水走回冒险，情绪没被换景打断。",
+      "applicable_condition": "前后都存在接触后的发散",
+      "failure_counterexample": "水纹已停，脚却还悬很久",
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "seq": 2,
+      "study_work_id": "study_A",
+      "title": "先把笑容还回来，再开战",
+      "timecode_span": "02:27.731–02:30.984",
+      "sampled_frames_zero_based": "3542 3554 3564 3578 3596 3605 3614 3620",
+      "audio_note": "末句退去，约 02:30.1 新声起，低部稍后到",
+      "visible_change": "手先挡脸，退开见笑。约 02:28.6 提亮，又在 02:29.2 恢复清楚。第二次失焦到浅蓝，芙莉莲从糊到清，景别拉开，接来袭。",
+      "transferable_approach": "保留前一次曝光回落，第二次才用共同天色藏切口。把清楚的笑、主角可辨、威胁进入分别放在不同声音事件上。",
+      "emotional_effect": "让人来得及记住是谁把花给她。",
+      "applicable_condition": "有相近底色，表情有时间读完",
+      "failure_counterexample": "第一下提亮就把脸冲没，后续只剩白闪",
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "seq": 3,
+      "study_work_id": "study_A",
+      "title": "光环变水波",
+      "timecode_span": "02:40.577–02:41.411",
+      "sampled_frames_zero_based": "3850 3858 3860 3862 3864 3870",
+      "audio_note": "强声延续，没有完整换段",
+      "visible_change": "中心亮环由小到大。约 02:41.04–41.16 褐色与蓝水共存，靴子取代光线，涟漪继续朝外。",
+      "transferable_approach": "用环心和椭圆倾角配准两镜，在两圈半径接近处短溶。合成后逐帧看有没有两个圆心。",
+      "emotional_effect": "借观众追踪形状的惯性，让攻击落成安静的脚步。",
+      "applicable_condition": "前后有共同相位",
+      "failure_counterexample": "圆心隔很远，溶成两个互撞的圈",
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "seq": 4,
+      "study_work_id": "study_A",
+      "title": "两代人的发丝",
+      "timecode_span": "03:17.155–03:18.031",
+      "sampled_frames_zero_based": "4727 4732 4737 4740 4743 4748",
+      "audio_note": "唱到眼睛前，声墙维持",
+      "visible_change": "男孩的蓝发后出现横掠的浅色发丝。约 03:17.45–17.90 紫发从相近斜线穿出，蓝天没断，脸的局部替换了旧身体。",
+      "transferable_approach": "先让两条发束走势接近，再找共同蓝底。把运动交叠留在发丝上，下一张脸清楚时撤掉上一张。",
+      "emotional_effect": "把过去和现在的人放进同一阵风。",
+      "applicable_condition": "姿态不必一样，运动方向要相容",
+      "failure_counterexample": "两双眼等亮叠在一起，很难分清是谁",
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "seq": 5,
+      "study_work_id": "study_A",
+      "title": "戒圈既是物件，也是取景框",
+      "timecode_span": "03:34.464–03:36.883",
+      "sampled_frames_zero_based": "5142 5151 5164 5175 5184 5191 5194 5200",
+      "audio_note": "长句中段仍有重击，约 03:36.2–36.5 连续攻击",
+      "visible_change": "脸失焦，戒圈清楚。暗底特写切到近乎铺满的蓝色边，缝内先见两人，约 03:36.51 完整环边框住背影。圈迅速缩小，暖街在后方显出。",
+      "transferable_approach": "可用有透明内孔的饰物前景，让回忆置于下层。先展示边的厚度和旋转，再拉开露出内孔与完整轮廓，最后减弱前景，落在街道。复现时先看孔内是否能认出两人。",
+      "emotional_effect": "观众像从信物里面看见它的来处，之后才轮到戴戒。",
+      "applicable_condition": "道具已被辨认且内孔够读",
+      "failure_counterexample": "陌生圆框旋进旋出，没有物件由来",
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "seq": 6,
+      "study_work_id": "study_A",
+      "title": "雕像正脸化为背影",
+      "timecode_span": "03:57.279–03:58.321",
+      "sampled_frames_zero_based": "5689 5694 5699 5703 5708 5714",
+      "audio_note": "末句收音，分解键音接手",
+      "visible_change": "花冠雕像正面与渐亮的秋林退去，年轻背影在相同头部高度长出，约 03:57.9 周围已经接近白。",
+      "transferable_approach": "固定头和肩的重心，用背景提亮化去枝叶，保留人形边界。让新镜的运动在旧轮廓退干净后继续。",
+      "emotional_effect": "看得见相似，也看得出他已转身离去。",
+      "applicable_condition": "前后身份明确，轮廓可匹配",
+      "failure_counterexample": "两个头错开像突然多出一个人",
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "seq": 7,
+      "study_work_id": "study_B",
+      "title": "一粒字把画幅撑开",
+      "timecode_span": "00:28.733–00:35.200",
+      "sampled_frames_zero_based": "431 440 474 482 500 503 524 528",
+      "audio_note": "琴音渐疏，上升声到歌声",
+      "visible_change": "海景先收成小幅几何纹，接近黑时只剩字。00:33.33 中央产生横光，放射线先被小框截住，约 00:34.93 打开成宽幅，地球占据同一中心。",
+      "transferable_approach": "把内容缩放与外框裁切分别控制。先只增加框内纵深，长线靠近边界再打开遮幅，最后让地球接住光心。",
+      "emotional_effect": "第一次幅度释放源自一声答应。",
+      "applicable_condition": "构图有固定中心且有大空间可给",
+      "failure_counterexample": "框、镜头、字同时乱飞",
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "seq": 8,
+      "study_work_id": "study_B",
+      "title": "眨眼般换景，光留给眼睛",
+      "timecode_span": "00:44.667–00:47.133",
+      "sampled_frames_zero_based": "670 673 674 675 684 698 700 707",
+      "audio_note": "人声换句附近，气声与下一句跨光斑",
+      "visible_change": "约 00:44.87 树景只剩椭圆，下一帧已是海面。右上亮点向外散，约 00:46.53 接近浅白，左脸从亮处回来，右侧字后显。",
+      "transferable_approach": "在暗边最窄时换远景，亮区再扩散。人物先显轮廓，字在另一侧接上。可按实际光源做渐变遮罩。",
+      "emotional_effect": "像眨一次眼后想起一张脸。",
+      "applicable_condition": "有黑边、光源和人物落区",
+      "failure_counterexample": "全屏白后无方向地切换人物，字和眼睛一起争读",
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "seq": 9,
+      "study_work_id": "study_B",
+      "title": "章节字处在光心",
+      "timecode_span": "00:56.533–00:58.467",
+      "sampled_frames_zero_based": "848 853 856 861 867 871 873 877",
+      "audio_note": "问归处的尾声，下一种声线即将进入",
+      "visible_change": "暗色旋涡形成小亮孔，白心里显出章节字，暖黄亮区扩到边外，彩色树景约 00:58.13 出来。",
+      "transferable_approach": "让图案旋转而小字尽量稳定，再用同一亮区擦出暖景。若字有叙事任务，先按正常速度检验能否读出。",
+      "emotional_effect": "学术章节成了生活场景的入口。",
+      "applicable_condition": "章节结构在片中有根据",
+      "failure_counterexample": "关键信息小到只能暂停读",
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "seq": 10,
+      "study_work_id": "study_B",
+      "title": "同一次拥抱的两条入口",
+      "timecode_span": "02:30.533–02:31.800",
+      "sampled_frames_zero_based": "2258 2261 2265 2267 2268 2270 2273 2277",
+      "audio_note": "第一轮最后碎击转为远琴",
+      "visible_change": "蓝灰球体张开，外轮廓化成向中心收束的条带，旋成粉蓝，02:31.20 达高亮，人物在其后数帧显形。",
+      "transferable_approach": "将变形限定在旧图与中性色面。新主体的轮廓先稳定，再让亮部衰减。用下一个案例对比不同入口。",
+      "emotional_effect": "先停止识别大量细节，才感到终于相遇。",
+      "applicable_condition": "前面确有信息过载",
+      "failure_counterexample": "把脸也跟着旋涡扭曲",
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "seq": 11,
+      "study_work_id": "study_B",
+      "title": "从拥抱退回一张信纸",
+      "timecode_span": "02:36.667–02:37.267",
+      "sampled_frames_zero_based": "2350 2352 2354 2355 2356 2359",
+      "audio_note": "钢琴已接管，后面还有浪声",
+      "visible_change": "约 02:36.8 全幅先虚，02:37.000 出现独立彩点小卡，下一帧已是更小的暖图和大面积黑边。没有连续展示一整段等速缩小。",
+      "transferable_approach": "分开做失焦、短暂中介图、稳定小画。保持中心，压短过渡动作，把余下时间给小图里的内容。",
+      "emotional_effect": "一个拥抱从当下退到可以保存的记忆。",
+      "applicable_condition": "画幅改变带来叙述距离改变",
+      "failure_counterexample": "把每张素材都做匀速缩放，无法看出哪次离开当下",
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "seq": 12,
+      "study_work_id": "study_B",
+      "title": "暗色数字球与彩色相拥",
+      "timecode_span": "08:49.567–08:51.033",
+      "sampled_frames_zero_based": "7943 7949 7952 7955 7956 7957 7961 7965",
+      "audio_note": "第三轮电子段末，约 08:50.8 碎拍收",
+      "visible_change": "带数字的黑球先向中心塌缩成黑色拉丝，中心字短时不动，粉蓝扫入，08:50.5 亮场才打开。相同拥抱从不同前景露出。",
+      "transferable_approach": "固定字的参考位置，先扭背景，再让色面替换黑球。对比第一轮，调整入口材质即可改变语义。",
+      "emotional_effect": "从计算和编号退到人的身体。",
+      "applicable_condition": "前面已经提出身份问题",
+      "failure_counterexample": "为了炫技把字也旋到读不出来",
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "seq": 13,
+      "study_work_id": "study_B",
+      "title": "黑边先变成天气",
+      "timecode_span": "09:14.967–09:16.833",
+      "sampled_frames_zero_based": "8324 8330 8337 8342 8346 8352",
+      "audio_note": "独白结束，鸟声逐渐靠近",
+      "visible_change": "小幅线稿外的黑色先长出颗粒，约 09:15.90 边界消失。灰白变亮，樱树与街道逐步复色。",
+      "transferable_approach": "优先处理小图外的区域，让颗粒逐渐逼近纸面亮度。边界看不见再露出满幅街道，让鸟声引导观众认地点。",
+      "emotional_effect": "从阅读一封信回到有空气的街道。",
+      "applicable_condition": "边界本就属于画面语言",
+      "failure_counterexample": "用全屏雪花盖掉上一句末字",
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "seq": 14,
+      "study_work_id": "study_C",
+      "title": "从教室向下翻到桌面",
+      "timecode_span": "00:15.515–00:17.267",
+      "sampled_frames_zero_based": "372 377 379 389 397 400 407 414",
+      "audio_note": "主歌韵脚接下一句",
+      "visible_change": "保持头像和字母位置，蓝反相后转砖红。字与人一同下沉，线条和色斑占屏，新的伏案背影从上缘进入。",
+      "transferable_approach": "把字附在人物所在的纸面层。先换材质，再做整幅纵移。让新景的线条在旧层还没完全退出时接住纵向速度。",
+      "emotional_effect": "两个押韵词像写在连续翻开的两页。",
+      "applicable_condition": "纸、印刷与内容有关",
+      "failure_counterexample": "字独自浮在屏幕上，人物却从另一方向飞走",
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "seq": 15,
+      "study_work_id": "study_C",
+      "title": "红线绕过回头的人",
+      "timecode_span": "00:54.888–00:56.431",
+      "sampled_frames_zero_based": "1316 1320 1324 1328 1331 1334 1349 1353",
+      "audio_note": "前句拖尾，下一短句强读",
+      "visible_change": "约 00:55.06 红线从上方扫入，头后绕弯、胸前绕出。约 00:55.47 背景先变红版画，人物随后换色，下一镜字才进。",
+      "transferable_approach": "可把同一路径拆成身后与身前两截，利用人物轮廓遮挡。背景和人物分批换色，把路径送到下一镜字的入口。",
+      "emotional_effect": "线带观众看见回头，又把眼睛带到该读字的位置。",
+      "applicable_condition": "头部轮廓干净，线有去处",
+      "failure_counterexample": "全程一根线划过眼睛，空间前后关系消失",
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "seq": 16,
+      "study_work_id": "study_C",
+      "title": "人物动作、字块和撕纸分拍",
+      "timecode_span": "01:12.322–01:15.284",
+      "sampled_frames_zero_based": "1734 1741 1753 1764 1771 1789 1795 1805",
+      "audio_note": "副歌起首元音、人名、下句接力",
+      "visible_change": "跑近后成剪纸人，背后红纸向外裂，人名沿弧补齐。身体弯下再扬起，左右小框从裂口出现，浅色纸面最后接管全屏。",
+      "transferable_approach": "先锁跑姿可读的轮廓，红底向外走，字沿弧逐组揭示。利用角色弯腰和抬起改变可用空位，下一页从已有裂口扩开。",
+      "emotional_effect": "外放时画面很忙，眼睛仍知道先看人再读字。",
+      "applicable_condition": "有能单独认出的动作剪影",
+      "failure_counterexample": "每层同速缩放，字与头碰在一起",
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "seq": 17,
+      "study_work_id": "study_C",
+      "title": "第一次撕的是版面，下一次撕的是画",
+      "timecode_span": "01:17.703–01:19.329",
+      "sampled_frames_zero_based": "1863 1867 1871 1877 1889 1893 1897 1902",
+      "audio_note": "句尾持续到暗室，短器乐空隙在后",
+      "visible_change": "书架双框横向退开，圆孔里出现双人，斜纸边横在其间。约 01:18.87 两条毛边分离，暗室的脸和纸从中间出现，边缘最后退出。",
+      "transferable_approach": "先用圆孔把人请到同一页。用两块互补的不规则遮罩分开上下两页，下层先放脸和纸。毛边沿裂线移动，避开眼睛。",
+      "emotional_effect": "01:19 的形式已经预告 01:44 的撕画，后者才真的疼。",
+      "applicable_condition": "纸与角色行动有直接关系",
+      "failure_counterexample": "每次转场都撕，等真撕画时不再特别",
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "seq": 18,
+      "study_work_id": "study_C",
+      "title": "放射纹长成牵手的底色",
+      "timecode_span": "01:25.752–01:27.588",
+      "sampled_frames_zero_based": "2056 2067 2071 2073 2075 2086 2092 2100",
+      "audio_note": "遗像后的长音，标题句前",
+      "visible_change": "黄色放射形先扩大吞掉灰街，原人缩成中心剪影，约 01:26.46 手从圆孔出现，暖色地面接上，再放人群横穿。",
+      "transferable_approach": "固定黄底，第一次遮罩由内至外盖旧景，下一次由中心开洞见双手。人群随后成为天然前景。",
+      "emotional_effect": "从纪念照的静止回到有人拉着走的温度。",
+      "applicable_condition": "前后共用颜色，下一镜有明确接触点",
+      "failure_counterexample": "整帧黄闪，手还没看清就切到人群",
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "seq": 19,
+      "study_work_id": "study_C",
+      "title": "开门的白与奔跑的白",
+      "timecode_span": "01:33.844–01:35.429",
+      "sampled_frames_zero_based": "2250 2256 2262 2266 2267 2273 2281 2288",
+      "audio_note": "第二副歌起唱到首个大重心",
+      "visible_change": "黑门缝已在，人物把门推亮。约 01:34.51 仍能见一个人，下一帧是两人的腿和雪点，接着才看清拉住的手与长方形亮门。",
+      "transferable_approach": "以真实光源扩大作为换镜动因。在最亮且轮廓仍在时找跑动相位相近的下一帧，让第二镜自己交代是两人。",
+      "emotional_effect": "一个人穿过门，出来时身旁多了一个人。",
+      "applicable_condition": "有动势相容的进出画素材",
+      "failure_counterexample": "无来由加白闪，人物数目变了却无法理解",
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "seq": 20,
+      "study_work_id": "study_C",
+      "title": "一秒十组画，最后只留一片纸",
+      "timecode_span": "01:45.355–01:46.523",
+      "sampled_frames_zero_based": "2526 2530 2534 2538 2542 2548 2550 2554",
+      "audio_note": "句尾与吉他填句交接",
+      "visible_change": "源帧 2526–2549 为十组漫画。两组各 4 帧，其后八组各 2 帧，边缘有环状模糊。2550 回单片纸，2554 回脸。",
+      "transferable_approach": "先按同一种纸色排内容，再把边缘运动连起来，保留中心可识别。停在哪张脸比堆几张图重要。",
+      "emotional_effect": "把几年劳动压成无法挽留的一瞬。",
+      "applicable_condition": "内容可以作为同类记忆被一眼认出",
+      "failure_counterexample": "在两帧内放需要逐字读的新信息",
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "seq": 21,
+      "study_work_id": "study_C",
+      "title": "甩到门把，硬接指尖",
+      "timecode_span": "01:46.898–01:49.234",
+      "sampled_frames_zero_based": "2563 2565 2567 2571 2586 2587 2601 2619",
+      "audio_note": "新长音开头，乐队仍在",
+      "visible_change": "横向模糊只在脸到手的移动里。手靠近把手时已经清楚。源帧 2586 仍是门把，2587 直接变成金色田野握住的手。",
+      "transferable_approach": "前半用横移压缩查找动作，后半等手停准才做动作匹配硬切。把两个切口拆开检查，不要让模糊跨过指尖。",
+      "emotional_effect": "先找到手，再突然感到它原本握着谁。",
+      "applicable_condition": "形状、方向和接触位置相近",
+      "failure_counterexample": "把后一刀也做成甩镜，触感被抹走",
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "seq": 22,
+      "study_work_id": "study_C",
+      "title": "门口的七十一帧",
+      "timecode_span": "01:49.318–01:52.612",
+      "sampled_frames_zero_based": "2621 2622 2635 2654 2687 2692 2693 2700",
+      "audio_note": "元音延长、鼓组撤走、轻声起句",
+      "visible_change": "2621 还在明亮的手，2622 已回暗门。直到 2692 仍是同一构图，人脸从暗里逐渐可见，末端轻虚，2693 才跳到田野。",
+      "transferable_approach": "先对齐手指即将脱开的时刻，回门口看她的姿势和眼神。把第二刀挪过轻声起句再试听，判断那一刻有没有从眼前滑进回忆。",
+      "emotional_effect": "硬切已经发生，观众却要多等一会儿才知道她在想谁。",
+      "applicable_condition": "门口人物有未完的视线，下一镜能回答它",
+      "failure_counterexample": "为凑约三秒复制一个没有表演的静帧",
+      "evidence_type": "案例实证(Skill历史拉片)"
+    },
+    {
+      "seq": 23,
+      "study_work_id": "study_C",
+      "title": "同一种画格从消失变成留下",
+      "timecode_span": "02:01.705–02:09.129",
+      "sampled_frames_zero_based": "2918 2922 2926 2943 2996 3045 3093 3096",
+      "audio_note": "回复尾音转拨弦，终句重新进入",
+      "visible_change": "约 02:01.83 先空纸，02:02.04 第一格加入。格子错开开口、变宽，纸面往上走。约 02:09.13 整页硬切空房。",
+      "transferable_approach": "用一张长纸做父层，格内独立开窗。拨弦只驱动新的窗口，已读格随纸面移走。最后从满到空直接切。",
+      "emotional_effect": "对照前面的一秒撕裂，观众第一次有机会保留这些记忆。",
+      "applicable_condition": "日常片段能形成相邻阅读顺序",
+      "failure_counterexample": "格内都同时高速运动，目光无处停",
+      "evidence_type": "案例实证(Skill历史拉片)"
+    }
+  ],
+  "montage_study_catalog": {
+    "batch1_and_lookup_clips": [
+      {
+        "title": "水金地火木土天アーメン（《你的颜色》剧中歌歌词 PV）",
+        "source_url": "https://www.youtube.com/watch?v=NdQxlIQAyJE&t=22s",
+        "timecodes": [
+          "22.105–23.857s",
+          "33.784–35.369s"
+        ],
+        "observation": "竖屏右列先出现向左续，23.440s 落地屈膝后仍有收稳时间；33.784–35.369s 上下压暗中央大字承接意象。",
+        "observation_scope": "historical_local_signal_scan_and_selected_av_review",
+        "evidence_type": "案例实证(Skill历史拉片)"
+      },
+      {
+        "title": "in the pocket（Mr.Children ×《你的颜色》）",
+        "source_url": "https://www.youtube.com/watch?v=ZGvDTx2rf80&t=110s",
+        "timecodes": [
+          "110.986–112.905s"
+        ],
+        "observation": "同一跳跃在 112.863s 仍悬空，下一帧已转至侧脸；两版裁幅与入点不同。",
+        "observation_scope": "historical_local_signal_scan_and_selected_av_review",
+        "evidence_type": "案例实证(Skill历史拉片)"
+      },
+      {
+        "title": "デビルじゃないもん（DECO*27 × ピノキオピー feat. 初音ミク）",
+        "source_url": "https://www.youtube.com/watch?v=lMEt3RdqB9Y&t=32s",
+        "timecodes": [
+          "32.700–36.900s"
+        ],
+        "observation": "小格和印记先收住视野，再让双人特写铺满画面。",
+        "observation_scope": "historical_local_signal_scan_and_selected_av_review",
+        "evidence_type": "案例实证(Skill历史拉片)"
+      },
+      {
+        "title": "劣等上等（Giga feat. 鏡音リン・レン）",
+        "source_url": "https://www.youtube.com/watch?v=oEkGC2HV7rc&t=27s",
+        "timecodes": [
+          "27–32s"
+        ],
+        "observation": "字带借铁丝网斜线，同时保留读得清的停顿。",
+        "observation_scope": "historical_local_signal_scan_and_selected_av_review",
+        "evidence_type": "案例实证(Skill历史拉片)"
+      },
+      {
+        "title": "エゴロック · long ver.（すりぃ feat. 鏡音レン）",
+        "source_url": "https://www.youtube.com/watch?v=zi7-jk4LdX0&t=35s",
+        "timecodes": [
+          "35.042–35.792s"
+        ],
+        "observation": "两侧让开伸手动作，换景后约 4 帧字列落稳（不可将 4 帧定为通用入场时长）。",
+        "observation_scope": "historical_local_signal_scan_and_selected_av_review",
+        "evidence_type": "案例实证(Skill历史拉片)"
+      },
+      {
+        "title": "メズマライザー（サツキ feat. 初音ミク・重音テトSV）",
+        "source_url": "https://www.youtube.com/watch?v=19y8YTbvri8&t=70s",
+        "timecodes": [
+          "70.625–73.917s"
+        ],
+        "observation": "两侧人物保留，中间栏目逐次给题与答案，局部变化即可接拍。",
+        "observation_scope": "historical_local_signal_scan_and_selected_av_review",
+        "evidence_type": "案例实证(Skill历史拉片)"
+      },
+      {
+        "title": "バグ（25時、ナイトコードで。 × 鏡音レン）",
+        "source_url": "https://www.youtube.com/watch?v=2Ii7UBMxWVw&t=49s",
+        "timecodes": [
+          "49–54s"
+        ],
+        "observation": "密集构图在句间缩成小警示框，随后重建阅读层级。",
+        "observation_scope": "historical_local_signal_scan_and_selected_av_review",
+        "evidence_type": "案例实证(Skill历史拉片)"
+      },
+      {
+        "title": "Useless Angel（ナナヲアカリ · English ver.）",
+        "source_url": "https://www.youtube.com/watch?v=omevssFXOoY&t=171s",
+        "timecodes": [
+          "171–175s"
+        ],
+        "observation": "大标题横跨眉眼、小字角落回应（遮眼属特殊设计，普通译文须避开）。",
+        "observation_scope": "historical_local_signal_scan_and_selected_av_review",
+        "evidence_type": "案例实证(Skill历史拉片)"
+      },
+      {
+        "title": "ポジティブ☆ダンスタイム（キノシタ feat. 音街ウナ・鏡音リン）",
+        "source_url": "https://www.youtube.com/watch?v=FT91CrPPAqc&t=188s",
+        "timecodes": [
+          "188.320–192.920s"
+        ],
+        "observation": "两人退出、小字回中央、双人再入，先空出下一次齐唱位置。",
+        "observation_scope": "historical_local_signal_scan_and_selected_av_review",
+        "evidence_type": "案例实证(Skill历史拉片)"
+      },
+      {
+        "title": "ラグトレイン（稲葉曇 feat. 歌愛ユキ）",
+        "source_url": "https://www.youtube.com/watch?v=UnIhRpIT7nc&t=155s",
+        "timecodes": [
+          "155–160s"
+        ],
+        "observation": "形象逐个增加后一起睁眼，下方长句保持原位不动。",
+        "observation_scope": "historical_local_signal_scan_and_selected_av_review",
+        "evidence_type": "案例实证(Skill历史拉片)"
+      },
+      {
+        "title": "VORTEX（《时光代理人 第二季》片头曲 · MadeByBilibili）",
+        "source_url": "https://www.youtube.com/watch?v=KUBqBkGrmso&t=54s",
+        "timecodes": [
+          "54.250–54.625s"
+        ],
+        "observation": "手贴近镜头后切瞳孔，手臂再引向右上；先追视线再判速度。",
+        "observation_scope": "historical_local_signal_scan_and_selected_av_review",
+        "evidence_type": "案例实证(Skill历史拉片)"
+      },
+      {
+        "title": "GOTCHA! · Acacia（Pokémon × BUMP OF CHICKEN）",
+        "source_url": "https://www.youtube.com/watch?v=BoZ0Zwab6Oc&t=106s",
+        "timecodes": [
+          "106.356–108.233s"
+        ],
+        "observation": "亮场后先露弧线和框，再看清街边屏幕（观察原片共同形状）。",
+        "observation_scope": "historical_local_signal_scan_and_selected_av_review",
+        "evidence_type": "案例实证(Skill历史拉片)"
+      },
+      {
+        "title": "The Colors Within · Official Trailer（《你的颜色》英文预告）",
+        "source_url": "https://www.youtube.com/watch?v=EgBRETgl6hY&t=69s",
+        "timecodes": [
+          "69.450–74.050s"
+        ],
+        "observation": "颜色收束成小点，再由脚部近景开启新空间。",
+        "observation_scope": "historical_local_signal_scan_and_selected_av_review",
+        "evidence_type": "案例实证(Skill历史拉片)"
+      },
+      {
+        "title": "LilaS × 86（SawanoHiroyuki[nZk] · Honoka Takahashi）",
+        "source_url": "https://www.youtube.com/watch?v=dfOsUNxc2Xg&t=183s",
+        "timecodes": [
+          "183.016–191.024s (188.689s 眉头收紧, 189.606s 嘴角扬起)"
+        ],
+        "observation": "关键事件发生在微表情变化内部，而非外切密度。",
+        "observation_scope": "historical_local_signal_scan_and_selected_av_review",
+        "evidence_type": "案例实证(Skill历史拉片)"
+      },
+      {
+        "title": "Avid × 86（SawanoHiroyuki[nZk] · mizuki）",
+        "source_url": "https://www.youtube.com/watch?v=YGOX7Tj0dMY&t=143s",
+        "timecodes": [
+          "143.685–154.028s"
+        ],
+        "observation": "钢琴手→待举麦克风→歌手→回琴手，检视发声准备与乐句交接。",
+        "observation_scope": "historical_local_signal_scan_and_selected_av_review",
+        "evidence_type": "案例实证(Skill历史拉片)"
+      }
+    ],
+    "batch2_targeted_lookups": [
+      {
+        "title": "IRIS OUT 片头 vs 同曲 MV",
+        "source_url": "https://www.youtube.com/watch?v=ux3QETpLcPs&t=132s",
+        "companion_url": "https://www.youtube.com/watch?v=LmZD-TU96q4&t=131s",
+        "timecodes": [
+          "片头 133.342s / MV 132.174s",
+          "片尾 147.02s & 147.11s vs 同曲 145.94s"
+        ],
+        "observation": "音轨对齐后离场近乎重合，前者保留两帧闭眼、后者躯干延动；片尾字卡成型时点对照。",
+        "observation_scope": "historical_batch2_targeted_av_review",
+        "evidence_type": "案例实证(Skill历史拉片)"
+      },
+      {
+        "title": "《会心の一撃》",
+        "source_url": "https://www.youtube.com/watch?v=83rjdAkLcLc&t=73s",
+        "timecodes": [
+          "74.233–75.133s (27 帧近黑，尾端不含)"
+        ],
+        "observation": "27 帧近黑期间鼓与乐器继续推进（不可将黑场等同静音）。",
+        "observation_scope": "historical_batch2_targeted_av_review",
+        "evidence_type": "案例实证(Skill历史拉片)"
+      },
+      {
+        "title": "JANE DOE",
+        "source_url": "https://www.youtube.com/watch?v=qYcU41ew_BM&t=62s",
+        "timecodes": [
+          "第 1513 帧过黑"
+        ],
+        "observation": "第 1513 帧过黑，下一帧即开始回画。",
+        "observation_scope": "historical_batch2_targeted_av_review",
+        "evidence_type": "案例实证(Skill历史拉片)"
+      },
+      {
+        "title": "ED3",
+        "source_url": "https://www.youtube.com/watch?v=HEwAiwttN10&t=51s",
+        "timecodes": [
+          "51.552s"
+        ],
+        "observation": "51.552s 换至金色天空且声音减轻。",
+        "observation_scope": "historical_batch2_targeted_av_review",
+        "evidence_type": "案例实证(Skill历史拉片)"
+      },
+      {
+        "title": "《オトノケ》",
+        "source_url": "https://www.youtube.com/watch?v=oHC-sU1xBXo&t=146s",
+        "timecodes": [
+          "146–148s"
+        ],
+        "observation": "观察文字、人群与鞋之间的视觉交接。",
+        "observation_scope": "historical_batch2_targeted_av_review",
+        "evidence_type": "案例实证(Skill历史拉片)"
+      },
+      {
+        "title": "Into the Labyrinth 分栏版",
+        "source_url": "https://www.youtube.com/watch?v=Y-WxdvCiT_c&t=216s",
+        "timecodes": [
+          "196s",
+          "216–218s"
+        ],
+        "observation": "196s 列车结构；216–218s 眼睛被亮色盖住与动作恢复。",
+        "observation_scope": "historical_batch2_targeted_av_review",
+        "evidence_type": "案例实证(Skill历史拉片)"
+      },
+      {
+        "title": "STUDY ME & 制作花絮",
+        "source_url": "https://www.youtube.com/watch?v=Atvsg_zogxo&t=22s",
+        "companion_url": "https://www.youtube.com/watch?v=Pa-bsONhIBI&t=85s",
+        "timecodes": [
+          "22.708s vs 花絮 85.75s",
+          "48.5s / 64s / 86s / 165s / 200s"
+        ],
+        "observation": "花絮坐姿对照（不沿用花絮音乐）；48.5s / 64s / 86s / 165s 四处采样点核笔画外沿，200s 暗底亮点查是否触碰笔画。",
+        "observation_scope": "historical_batch2_targeted_av_review",
+        "evidence_type": "案例实证(Skill历史拉片)"
+      },
+      {
+        "title": "SPECIALZ",
+        "source_url": "https://www.youtube.com/watch?v=5yb2N3pnztU&t=68s",
+        "timecodes": [
+          "68–75s",
+          "约 75.16s"
+        ],
+        "observation": "手势引导视线，约 75.16s 蓝色眼睛突出。",
+        "observation_scope": "historical_batch2_targeted_av_review",
+        "evidence_type": "案例实证(Skill历史拉片)"
+      },
+      {
+        "title": "秒針を噛む",
+        "source_url": "https://www.youtube.com/watch?v=GJI4Gv7NbmE&t=166s",
+        "timecodes": [
+          "41s",
+          "166.23–173.34s",
+          "174.5s"
+        ],
+        "observation": "166.23–173.34s 圆形器物旋转承接贝斯；41s 字在深灰黑下边、174.5s 进入纸面（测量位置须随字移动）。",
+        "observation_scope": "historical_batch2_targeted_av_review",
+        "evidence_type": "案例实证(Skill历史拉片)"
+      },
+      {
+        "title": "唱",
+        "source_url": "https://www.youtube.com/watch?v=pgXpM4l_MwI&t=54s",
+        "timecodes": [
+          "54–78s",
+          "124–126s"
+        ],
+        "observation": "54–78s 背置文字与人物轮廓；124–126s 暗场金框和小字聚合（必读字另验停读）。",
+        "observation_scope": "historical_batch2_targeted_av_review",
+        "evidence_type": "案例实证(Skill历史拉片)"
+      }
+    ],
+    "quantitative_audit_statistics": {
+      "batch1_15_works": {
+        "strong_visual_changes": 1946,
+        "within_60ms_of_onset_pct": 43.53,
+        "circular_shift_baseline_pct": 44.51
+      },
+      "batch2_32_works": {
+        "strong_visual_changes": 5573,
+        "within_60ms_count": 2713,
+        "within_60ms_of_onset_pct": 48.68,
+        "circular_shift_baseline_pct": 43.15,
+        "works_below_own_shift_mean": 12
+      },
+      "statistical_interpretation_guard": "强画面变化包含闪白与运动，候选起音包含伴奏，该统计不能确定哪些帧是真实动作接触帧，亦不足以设定自动吸附阈值或为作品打分，必须以实际乐句与动作原速复听为准。",
+      "evidence_type": "案例实证(Skill历史拉片)"
+    }
+  },
+  "published_literature_and_interviews": [
+    {
+      "id": "LIT_WELLS_AFTERSUN",
+      "title": "Charlotte Wells — Aftersun Interview (The Playlist, 2022-10-21, Page 1 & 2)",
+      "url": "https://theplaylist.net/director-charlotte-wells-on-aftersun-and-the-accumulation-artifacts-of-memory-nyff-20221021/",
+      "topics": [
+        "独处线索孤立核查",
+        "先立温暖再承悲痛",
+        "MiniDV 记忆载体与镜面距离",
+        "延迟重释",
+        "忍痛删减防晒霜爱镜保节奏"
+      ],
+      "evidence_type": "专业资料(公开文献/访谈)"
+    },
+    {
+      "id": "LIT_ROGERS_EEAAO",
+      "title": "Paul Rogers — Art of the Cut: Everything Everywhere All at Once (Frame.io, 2022-04-13)",
+      "url": "https://blog.frame.io/2022/04/13/art-of-the-cut-everything-everywhere-all-at-once/",
+      "topics": [
+        "第一幕共情决定第三幕泪点",
+        "高密度混剪中的情感锚点与倾听表演",
+        "先立规则再破边界与锁画前声音草案",
+        "删去无法兑现承诺的支线"
+      ],
+      "evidence_type": "专业资料(公开文献/访谈)"
+    },
+    {
+      "id": "LIT_WELLS_ROGERS",
+      "title": "Charlotte Wells《晒后假日》& Paul Rogers《瞬息全宇宙》导演/剪辑方法论双访谈索引（关联 LIT_WELLS_AFTERSUN + LIT_ROGERS_EEAAO）",
+      "url": "https://blog.frame.io/2022/04/13/art-of-the-cut-everything-everywhere-all-at-once/",
+      "topics": [
+        "前段温暖/共情债为后段真相与泪点赋权",
+        "锚定观众离开时带走的体验目标",
+        "控制变量试映与果断舍弃心爱镜头"
+      ],
+      "evidence_type": "专业资料(公开文献/访谈)"
+    },
+    {
+      "id": "LIT_MURCH_BLINK",
+      "title": "Walter Murch — In the Blink of an Eye (2nd ed., 2001) & Cutting from the Heart (MovieMaker, 1998-12-04 全文访谈)",
+      "url": "https://www.moviemaker.com/walter-murch-cutting-from-the-heart-3217/",
+      "topics": [
+        "剪辑六法则（情感51%/故事23%/节奏10%/视线7%/2D 5%/3D 4%）",
+        "眨眼断句",
+        "听者反打时机与对话重叠（L-Cut）",
+        "《英国病人》梦中闹钟 J-Cut",
+        "前序表演决定空景时长与大屏 look-into vs 小屏 look-at"
+      ],
+      "evidence_type": "专业资料(公开文献/访谈)"
+    },
+    {
+      "id": "LIT_TAMANO_MONOTYPE",
+      "title": "玉野ハヅキ — 歌詞を映像で表現！リリック演出推しフォント (Monotype 公式note, 2022-10-04)",
+      "url": "https://note.com/monotype_japan/n/nb69a95c42408",
+      "topics": [
+        "筑紫Aオールド明朝/Q明朝/明朝同家族混排",
+        "UD角ゴ_コンデンス 60/70/80 抜け感与舞台避人",
+        "全屏抢眼反致印象稀释",
+        "静音亦能感知文字韵律"
+      ],
+      "evidence_type": "专业资料(公开文献/访谈)"
+    },
+    {
+      "id": "LIT_UDON_MORISAWA",
+      "title": "UDON — わたしの“推し”フォント 第10回 (モリサワ note編集部, 2021-06-23)",
+      "url": "https://note.morisawa.co.jp/n/nbfcb2c54ec9e",
+      "topics": [
+        "PayPay TVCM 不动低优先级字以导引视线",
+        "A1明朝/リュウミン/解ミン 宙选字",
+        "功能テロップ vs 艺术リリックビデオ分界",
+        "多候选实景对比选字"
+      ],
+      "evidence_type": "专业资料(公开文献/访谈)"
+    },
+    {
+      "id": "LIT_TAMANO_UDON",
+      "title": "玉野ハヅキ（Monotype Japan）& UDON（Morisawa）日系动态字体与歌词排版双访谈索引（关联 LIT_TAMANO_MONOTYPE + LIT_UDON_MORISAWA）",
+      "url": "https://note.com/monotype_japan/n/nb69a95c42408",
+      "topics": [
+        "单句语义重心与同家族主次字重分工",
+        "静止次要文字以导引视线（PayPay TVCM）",
+        "舞台避让人物与世界观字/功能字幕严格分界"
+      ],
+      "evidence_type": "专业资料(公开文献/访谈)"
+    },
+    {
+      "id": "LIT_HENIGHAN_PURDY",
+      "title": "Craig Henighan & Jill Purdy — Crafting Caught Stealing's Hard-Hitting Sound (A Sound Effect, 2025-10-01)",
+      "url": "https://www.asoundeffect.com/caught-stealing-sound-design/",
+      "topics": [
+        "车祸闪回声层倒推抽层递进",
+        "枪战/击球频段分工与房间IR空间感",
+        "追逐戏先删杂音服从音乐律动",
+        "高潮后切换海浪风鸟声动态静默反差"
+      ],
+      "evidence_type": "专业资料(公开文献/访谈)"
+    },
+    {
+      "id": "LIT_MURCH_HENIGHAN",
+      "title": "Walter Murch（MovieMaker 1998）& Craig Henighan / Jill Purdy（A Sound Effect 2025）声画桥接与分层混音双访谈索引（关联 LIT_MURCH_BLINK + LIT_HENIGHAN_PURDY）",
+      "url": "https://www.asoundeffect.com/caught-stealing-sound-design/",
+      "topics": [
+        "J-Cut 梦中闹钟声画潜入与 L-Cut 听者重叠",
+        "重复记忆倒推抽层递进与频段错位分工",
+        "先删杂音服务音乐律动与动态静默留白"
+      ],
+      "evidence_type": "专业资料(公开文献/访谈)"
+    },
+    {
+      "id": "LIT_PLUVIA_AMVJAPAN",
+      "title": "Pluvia — 「Pluvia」さんにインタビューしてみた！AMV-JAPAN 第7回定例VoiceChatより (AMV JAPAN, 2022-05-06)",
+      "url": "https://amv-japan.org/column/interview-pluvia",
+      "topics": [
+        "核心灵感高光先落时间轴再补衔接",
+        "视频 MAD 选镜审美同样高门槛",
+        "AE 制作实践与“服务原作而非纯炫 3D/特效”审美红线"
+      ],
+      "evidence_type": "专业资料(公开文献/访谈)"
+    },
+    {
+      "id": "LIT_TSUNA_AMVJAPAN",
+      "title": "津名（Tsuna）— 「津名」さんにインタビューしてみた！AMV-JAPAN 第4回定例VoiceChat会より (AMV JAPAN, 2021-05-31)",
+      "url": "https://amv-japan.org/column/post-37274",
+      "topics": [
+        "长镜留白“间（間）”与强音画同步（音ハメ）两极对等美学",
+        "大型串烧中 BPM、声音指向与呼吸间的顺畅串联",
+        "保护剧情总集编因果闭环与反套路选曲"
+      ],
+      "evidence_type": "专业资料(公开文献/访谈)"
+    },
+    {
+      "id": "LIT_MIZUGOROU_VOL1",
+      "title": "mizugorou_753 — 「歌詞シンクロ論Vol.１」(AMV JAPAN, 2018-03-27；仅全文通读 Vol.1，未获取 Vol.2/Vol.3)",
+      "url": "https://amv-japan.org/column/sinkurovol1",
+      "topics": [
+        "歌词同步三阶体系（ストレート直译 / メタファー隐喻 / アンチ反语）",
+        "拆句聚焦核心关键词而非逐字图解",
+        "反语铺垫（布石）打破长篇审美疲劳"
+      ],
+      "evidence_type": "专业资料(公开文献/访谈)"
+    },
+    {
+      "id": "LIT_SMITH_ATOCC",
+      "title": "Tim J. Smith (2012) AToCC & Smith & Henderson (2008) Edit Blindness",
+      "url": null,
+      "topics": [
+        "剪辑盲视",
+        "跳视抑制（saccadic masking）",
+        "视觉索引与存在恒常性"
+      ],
+      "evidence_type": "专业资料(公开文献/访谈)"
+    },
+    {
+      "id": "LIT_FURY_ROAD_EYETRACE",
+      "title": "George Miller & Margaret Sixel — Mad Max: Fury Road Center-Framed Eye-Trace (Vashi Nedomansky, 2015)",
+      "url": null,
+      "topics": [
+        "高速连切准星居中构图（约 2700 镜零搜寻眼动）",
+        "以清晰动势视线流取代晃镜混沌剪辑"
+      ],
+      "evidence_type": "专业资料(公开文献/访谈)"
+    },
+    {
+      "id": "LIT_NOODLE_DONGCHANG",
+      "title": "Noodle (2021) 'Smoother animation ≠ Better animation' & Dong Chang 涂抹帧与 24fps 有限动画作画解析",
+      "url": null,
+      "topics": [
+        "24fps 1コマ/2コマ/3コマ 拍律与溜めと詰め蓄势",
+        "单帧涂抹（Smear）与 1–2 帧冲击帧（Impact Frames）",
+        "60fps AI 补帧（RIFE/DAIN/Optical Flow）四大毁画机制"
+      ],
+      "evidence_type": "专业资料(公开文献/访谈)"
+    },
+    {
+      "id": "LIT_ANNO_MATISSE_EB",
+      "title": "Hideaki Anno《新世纪福音战士》Fontworks Matisse EB 极简标题卡与硬派テロップ设计史研究（Fonts In Use / Anime News Network）",
+      "url": null,
+      "topics": [
+        "Fontworks Matisse EB 高反差极粗明朝结构性字卡",
+        "冈本喜八硬派テロップ美学与极端节奏两极（单帧闪卡 ↔ 长静止镜）"
+      ],
+      "evidence_type": "专业资料(公开文献/访谈)"
+    },
+    {
+      "id": "LIT_CHION_ACOUSMATIC",
+      "title": "Michel Chion — Audio-Vision: Sound on Screen（电影声音理论：离画声与主观听点）",
+      "url": null,
+      "topics": [
+        "离画声（Acousmatic Sound）隐匿声源与视觉揭晓（De-acousmatization）",
+        "主观听点（Point of Audition）滤镜与心理空间定位"
+      ],
+      "evidence_type": "专业资料(公开文献/访谈)"
+    },
+    {
+      "id": "LIT_HURON_CUTTING_MORTON",
+      "title": "David Huron (2006) ITPRA / James Cutting (2021) 1/f ASL / Morton et al. (1976) P-center",
+      "url": null,
+      "topics": [
+        "反差效价与蓄力张力",
+        "1/f 粉红噪声镜长抗习惯化",
+        "元音感知中心 P-center"
+      ],
+      "evidence_type": "专业资料(公开文献/访谈)"
+    },
+    {
+      "id": "LIT_STANDARDS_W3C_NETFLIX_ITU",
+      "title": "W3C (Compositing-1 / JLReq / WCAG 2.1) · Unicode UAX #50 · Netflix TTSG · ITU-R (BS.1770-4 / BT.709 / BT.2100 / BT.1702) · EBU R128 · ATSC A/85 · FFmpeg & Aegisub Official Docs",
+      "url": "https://www.w3.org/TR/compositing-1/",
+      "topics": [
+        "混合模式公式",
+        "日文竖排、UAX #50 与禁则",
+        "WCAG 0.04045 对比度与 ≤3Hz 光敏安全",
+        "CPS 读速与行字数约束",
+        "-14/-23/-24 LUFS 与 -1.0 dBTP",
+        "FFmpeg & ASS 官方语法"
+      ],
+      "evidence_type": "专业资料(公开文献/访谈)"
+    },
+    {
+      "id": "LIT_ADOBE_DISSOLVE",
+      "title": "Adobe · Video dissolve transitions",
+      "url": "https://helpx.adobe.com/premiere/desktop/add-video-effects/effects-and-transitions-library/list-of-video-dissolve-transitions.html",
+      "topics": [
+        "核对 Cross、Film 与 Additive 的处理差异。Film 的线性光说明限定在 Premiere，不能按名字推定其他软件。"
+      ],
+      "evidence_type": "专业资料(官方文档)"
+    },
+    {
+      "id": "LIT_ADOBE_HANDLES",
+      "title": "Adobe · Clip handles settings",
+      "url": "https://helpx.adobe.com/premiere/desktop/add-video-effects/apply-video-transitions/clip-handles-settings.html",
+      "topics": [
+        "余量不足可能产生重复边帧、斜纹警告或无法添加转场。"
+      ],
+      "evidence_type": "专业资料(官方文档)"
+    },
+    {
+      "id": "LIT_APPLE_HANDLES",
+      "title": "Apple · How transitions are created",
+      "url": "https://support.apple.com/guide/final-cut-pro/how-transitions-are-created-ver761c7150/mac",
+      "topics": [
+        "核对居中转场的两端取帧和余量不足时选择重叠可能导致的总长缩短。"
+      ],
+      "evidence_type": "专业资料(官方文档)"
+    },
+    {
+      "id": "LIT_APPLE_AUDIO",
+      "title": "Apple · Crossfade audio",
+      "url": "https://support.apple.com/guide/final-cut-pro/crossfade-audio-ver66d503b23/mac",
+      "topics": [
+        "含关联声音的画面转场可能自动改变音频交叉淡化。展开音频后另查鼓头和对白。"
+      ],
+      "evidence_type": "专业资料(官方文档)"
+    },
+    {
+      "id": "LIT_BMD_EASE",
+      "title": "Blackmagic Design · Resolve 17 Beginner’s Guide，Lesson 7，Customizing Transitions，印刷页 196",
+      "url": "https://documents.blackmagicdesign.com/UserManuals/DaVinci-Resolve-17-Beginners-Guide.pdf?_v=1624593614000#page=211",
+      "topics": [
+        "教材示例把对齐、过渡样式和 Ease 分开调节。未据此推定 Film 与其他软件公式相同。"
+      ],
+      "evidence_type": "专业资料(官方文档)"
+    },
+    {
+      "id": "LIT_W3C_FLASH",
+      "title": "W3C · WCAG 2.2，Understanding SC 2.3.1",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold",
+      "topics": [
+        "采用任意一秒和一对相反变化的计数思路，另查饱和红。此 Skill 按委托设保守次数上限，不用面积例外放宽，也不据此出具安全认证。"
+      ],
+      "evidence_type": "专业资料(官方文档)"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 """Group E (v1.7.0-rc.1): Shot language annotations, pre-filtered explainable matching,
-boundary event classification, three traceable paper-edits, local lock/replace/rollback,
+boundary event classification, five traceable paper-edits, local lock/replace/rollback,
 and structural paper-edit validation.
 
 All algorithms are domain-agnostic (zero hardcoded film/song/shot identifiers).
@@ -340,6 +340,14 @@ def filter_and_rank_candidates(
             high_motion = 1 if motion_mae >= 1.5 else 0
             priority_key = (high_motion, gaze_flow, color_match, motif_match, round(motion_mae, 3))
             factors.append(f"style_bias:action_energy_mae_{round(motion_mae, 2)}")
+        elif style == "visual_typography":
+            priority_key = (neg_ok, headroom, 1 if motion_mae < 2.0 else 0, gaze_flow, color_match)
+            factors.append("style_bias:stable_text_region")
+        elif style == "build_release":
+            role = slot.get("emotion_role")
+            fit = int(motion_mae >= 1.5) if role == "release" else int(motion_mae < 1.5)
+            priority_key = (fit, gaze_flow, motif_match, color_match, headroom)
+            factors.append("style_bias:reviewed_role_" + str(role or "unspecified"))
         else:  # light_stream_of_consciousness
             # Prefer open negative space, atmospheric color/motif resonance, calm/breathing takes
             calm = 1 if motion_mae <= 1.2 else 0
@@ -448,25 +456,36 @@ def build_cut_subtraction_counterfactuals(
     return counterfactuals
 
 
-def generate_three_paper_edits(
+def generate_three_paper_edits(slots, shots_pool, **kw):
+    """Maintain the RC2 three-key API for existing projects."""
+    return generate_paper_edits(slots, shots_pool, legacy=True, **kw)
+
+
+def generate_paper_edits(
     slots: list[dict[str, Any]],
     shots_pool: list[dict[str, Any]],
     *,
     locked_slots: dict[int, dict[str, Any]] | None = None,
     exclude_ranges: list[dict[str, Any]] | None = None,
     action_delivery_preferences: dict[int, str] | None = None,
+    legacy: bool = False,
 ) -> dict[str, Any]:
-    """Generate three traceable paper-edits simultaneously with per-diff tradeoffs:
+    """Generate five traceable paper-edits simultaneously with per-diff tradeoffs:
       1. narrative_coherent
       2. rhythm_emphasis
-      3. light_stream_of_consciousness
+      3. visual_typography
+      4. light_stream_of_consciousness
+      5. build_release
 
     No fixed long-shot quota, no fixed cut-density target, no aesthetic total score,
     and no forced templated three-cut rule.
     """
     norm_shots = [s if "annotations" in s else build_shot_annotation(s) for s in shots_pool]
     shots_by_id = {s["shot_id"]: s for s in norm_shots}
-    styles = ("narrative_coherent", "rhythm_emphasis", "light_stream_of_consciousness")
+    styles = ("narrative_coherent", "rhythm_emphasis", "visual_typography",
+              "light_stream_of_consciousness", "build_release")
+    if legacy:
+        styles = (styles[0], styles[1], styles[3])
     plans: dict[str, dict[str, Any]] = {}
 
     for style in styles:
@@ -596,11 +615,13 @@ def generate_three_paper_edits(
                     "narrative_coherent favors character/gaze continuity and completed gestures; "
                     "rhythm_emphasis trades continuity for stronger motion impact/truncated beat cuts; "
                     "light_stream_of_consciousness prioritizes open negative space and tonal breath."
+                    + ("" if legacy else " visual_typography favors reading stability. "
+                       "build_release compares annotated release against setup and reaction.")
                 ),
             })
 
     return {
-        "schema_version": "1.7.0-rc.1",
+        "schema_version": "1.8.5",
         "plans": plans,
         "plan_diffs": diffs,
         "fixed_long_shot_quota": None,
@@ -803,7 +824,7 @@ class PaperEditSession:
         p = Path(path)
         p.parent.mkdir(parents=True, exist_ok=True)
         payload = {
-            "schema_version": "1.7.0-rc.1",
+            "schema_version": "1.8.5",
             "fps": self.fps,
             "clips": self.clips,
             "transitions": self.transitions,
@@ -1014,7 +1035,7 @@ def validate_paper_edit_structure(
         }
 
     return {
-        "schema_version": "1.7.0-rc.1",
+        "schema_version": "1.8.5",
         "ok": len(errors) == 0,
         "errors": errors,
         "plan_a": a_res,
@@ -1027,7 +1048,7 @@ def validate_paper_edit_structure(
 def _main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
         prog="editorial_planner.py",
-        description="Anime MAD Editor v1.7.0-rc.1 — Shot annotations, 3 paper-edits, local revisions & structural audit.",
+        description="Anime MAD Editor v1.8.5 — Shot annotations, 5 paper-edits, local revisions & structural audit.",
     )
     sub = ap.add_subparsers(dest="cmd", required=True)
 
@@ -1038,7 +1059,7 @@ def _main(argv: list[str] | None = None) -> int:
     p_val.add_argument("--shots", default=None)
     p_val.add_argument("--out", default=None)
 
-    p_gen = sub.add_parser("generate-plans", help="Generate 3 traceable paper-edits from shots + slots JSON.")
+    p_gen = sub.add_parser("generate-plans", help="Generate 5 traceable paper-edits from shots + slots JSON.")
     p_gen.add_argument("--shots", required=True)
     p_gen.add_argument("--slots", required=True)
     p_gen.add_argument("--out", required=True)
@@ -1061,7 +1082,7 @@ def _main(argv: list[str] | None = None) -> int:
     if args.cmd == "generate-plans":
         shots_data = json.loads(Path(args.shots).read_text(encoding="utf-8"))
         slots_data = json.loads(Path(args.slots).read_text(encoding="utf-8"))
-        res = generate_three_paper_edits(slots_data, shots_data)
+        res = generate_paper_edits(slots_data, shots_data)
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
         Path(args.out).write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
         print(json.dumps({"ok": True, "diffs": len(res["plan_diffs"]), "out": args.out}, ensure_ascii=False))

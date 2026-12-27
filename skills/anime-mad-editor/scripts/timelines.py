@@ -1,4 +1,4 @@
-"""Auto-generate three distinct MAD editing timelines (A/B/C) with Kishotenketsu 4-act narrative pacing,
+"""Auto-generate five distinct MAD editing timelines (A–E) with Kishotenketsu 4-act narrative pacing,
 Eye-Trace visual focal continuity, lighting-mood continuity, J-Cut/L-Cut audio bridge planning,
 11 optical/action-match transitions, C^2 speed ramps, split-screens/masks, strict shot deduplication,
 and surgical partial revisions with cross-plan remixing (v1.6.0).
@@ -51,9 +51,9 @@ PLAN_PROFILES = {
         "composite_ratio": 0.22,
         "transition_bias": ("hard_cut", "whip_pan", "impact_shake_rgb", "zoom_blur", "anamorphic_flare", "spin_whip", "scale_flow"),
         "summary": {
-            "en": "Hold before the drop, then cut on stronger hits. Shape movement with original-frame speed ramps and directional cuts.",
-            "ja": "サビの直前は間を取り、強い打音に動きをつなぎます。原画の五次曲線変速と方向の合うカットを使います。",
-            "zh": "副歌前留一口气，把动作落点交给强拍。用原帧五次曲线变速，沿动作方向切换镜头。",
+            "en": "Compare complete gestures with cuts on stronger hits. Shape movement with original-frame speed ramps and directional cuts.",
+            "ja": "強い打音に動きをつなぎます。原画の五次曲線変速と方向の合うカットを使います。",
+            "zh": "按动作选择强拍，比较完整动作和接触帧切换。用原帧五次曲线变速，沿动作方向切换镜头。",
         },
     },
     "C": {
@@ -73,6 +73,26 @@ PLAN_PROFILES = {
             "ja": "余白と光のつながりを重視し、歌詞がある場合はカットをまたぐ縦組みの位置を安定させます。",
             "zh": "优先挑选光影呼应、有留白的构图。提供歌词时，让主字列跨镜头保持位置，给译文留出次要空间。",
         },
+    },
+    "D": {
+        "id": "D", "code": "memory",
+        "name": {"zh": "D 方案 · 意境意识流", "en": "Plan D · Associative Memory", "ja": "案 D・心象と記憶"},
+        "subtitle_style": "minimal_cinema", "min_clip_s": 1.30, "max_clip_s": 5.6,
+        "target_cut_s": 2.95, "prefer_motion": ("still", "gentle"),
+        "ramp_ratio": 0, "composite_ratio": 0, "transition_bias": ("hard_cut",),
+        "summary": {"zh": "用相近光色、意象或平静的动作连接记忆。复看时检查同一意象再出现时意义是否改变。",
+                    "en": "Link calm movement, light and motifs. Review what changes on each return.",
+                    "ja": "光とモチーフで記憶をつなぎ、反復による意味の変化を確かめます。"},
+    },
+    "E": {
+        "id": "E", "code": "build_release",
+        "name": {"zh": "E 方案 · 蓄力宣泄", "en": "Plan E · Build and Release", "ja": "案 E・蓄積と解放"},
+        "subtitle_style": "kinetic_impact", "min_clip_s": 0.4, "max_clip_s": 4.3,
+        "target_cut_s": 1.8, "prefer_motion": ("gentle", "dynamic"),
+        "ramp_ratio": 0, "composite_ratio": 0, "transition_bias": ("hard_cut",),
+        "summary": {"zh": "先看清人物付出的代价，再对比动作与后果。密度变化仅供试剪，按人物反应确认高点。",
+                    "en": "Test the cost, the action and its aftermath. Review peaks against performance.",
+                    "ja": "行動の重みとその結果を対比し、表情で感情の頂点を確認します。"},
     },
 }
 
@@ -349,7 +369,24 @@ def _extract_cut_grid(music_data: dict, win_start: float, win_end: float, plan_i
         raise ValueError("Require a finite increasing range and 0 < fps <= 240")
     arc = _compute_energy_arc(music_data, win_start, win_end)
     win_span = win_end - win_start
-    first_climax_t = next((t0 for t0, _t1, _v, band in arc if band == "climax"), None)
+    # Only a reviewed hold can request a pre-drop pause. Loudness is not a direction.
+    first_climax_t = next((float(c["end_time"]) for c in music_data.get("cut_suggestions", [])
+                            if c.get("action") == "hold" and c.get("breath_before_drop")
+                            and c.get("end_time") is not None
+                            and win_start < float(c["end_time"]) < win_end), None)
+    spans = music_data.get("emotion_spans") or []
+    last_end = 0.0
+    for span in spans:
+        start, end = float(span["start"]), float(span["end"])
+        if not (last_end <= start < end and math.isfinite(end) and
+                span.get("role") in ("setup", "release", "reaction")):
+            raise ValueError("Use sorted non-overlapping emotion_spans with setup, release or reaction")
+        last_end = end
+    def role_at(t):
+        for span in spans:
+            if float(span["start"]) <= t < float(span["end"]):
+                return span["role"]
+        return ""
     total_frames = max(1, int(round(win_span * fps)))
     sugs = music_data.get("cut_suggestions") or []
     hits = music_data.get("hits") or []
@@ -382,6 +419,10 @@ def _extract_cut_grid(music_data: dict, win_start: float, win_end: float, plan_i
                 cands.append((t, st + (0.2 if h.get("candidate") in ("kick-like", "snare-like") else 0.0), str(h.get("candidate", "onset"))))
             elif plan_id == "C" and st >= 0.42:
                 cands.append((t, st, str(h.get("candidate", "onset"))))
+            elif plan_id == "D" and st >= 0.79:
+                cands.append((t, 0.6 * st, str(h.get("candidate", "onset"))))
+            elif plan_id == "E" and st >= (0.32 if role_at(t) == "release" else 0.56):
+                cands.append((t, st, str(h.get("candidate", "onset"))))
             elif plan_id == "A" and st >= 0.62:
                 cands.append((t, st, str(h.get("candidate", "onset"))))
     for p in pulse:
@@ -392,6 +433,11 @@ def _extract_cut_grid(music_data: dict, win_start: float, win_end: float, plan_i
         if reliable and win_start < t < win_end:
             cands.append((t, 0.28 if plan_id == "B" else 0.18, "beat_grid"))
 
+    if plan_id == "E":
+        for span in spans:
+            t = float(span["start"])
+            if win_start < t < win_end:
+                cands.append((t, 1.6, "reviewed_" + span["role"]))
     # Deduplicate candidates within 0.09s keeping highest strength
     cands.sort(key=lambda x: x[0])
     merged: list[tuple[float, float, str]] = []
@@ -402,7 +448,7 @@ def _extract_cut_grid(music_data: dict, win_start: float, win_end: float, plan_i
         else:
             merged.append((t, w, rc))
 
-    # Greedily construct clean timeline cut timestamps obeying Kishotenketsu ASL pacing & breath-before-drop!
+    # Generate editable cut candidates. A loud section alone does not justify a pause.
     min_d = prof["min_clip_s"]
     max_d = prof["max_clip_s"]
     target_d = prof["target_cut_s"]
@@ -414,7 +460,7 @@ def _extract_cut_grid(music_data: dict, win_start: float, win_end: float, plan_i
         _e_cur, band_cur = _energy_at(arc, cur_t)
         act_cur = _narrative_act_for_pos(pos_frac, band_cur)
         asl_mul = {"ki": 1.14, "sho": 0.96, "ten": 0.80, "ketsu": 1.20}.get(act_cur, 1.0)
-        # Pre-climax breath hold ("蓄力留白"): gently hold slightly longer right before the drop!
+        # Pre-drop holds are opt-in, based on a reviewed cue.
         is_pre_drop = (
             first_climax_t is not None
             and cur_t < first_climax_t
@@ -423,11 +469,27 @@ def _extract_cut_grid(music_data: dict, win_start: float, win_end: float, plan_i
         )
         local_target = max(min_d, min(max_d, target_d * (1.22 if is_pre_drop else asl_mul)))
 
+        if plan_id == "D":
+            local_target = target_d
+        elif plan_id == "E":
+            # Local pacing candidates only. A labelled reaction wins over dense onsets.
+            role = role_at(cur_t)
+            local_target = {"release": 0.78, "reaction": 2.9, "setup": 2.0}.get(
+                role, target_d if spans else {"quiet": 2.3, "build": 1.7, "climax": 1.1}[band_cur])
         lo = cur_t + min_d
+        if plan_id in ("D", "E"):
+            lo = max(lo, cur_t + local_target * 0.52)
+            if plan_id == "E":
+                edges = [float(span["start"]) for span in spans if cur_t + min_d <= float(span["start"]) < lo]
+                if edges:
+                    lo = min(edges)
         hi = min(win_end - min_d * 0.65, cur_t + max_d)
         if hi <= lo:
             break
         window_cands = [x for x in merged if lo <= x[0] <= hi]
+        if plan_id in ("D", "E"):
+            hi = min(hi, cur_t + local_target * 1.50)
+            window_cands = [x for x in window_cands if x[0] <= hi and not in_hold(x[0])]
         if plan_id == "A":
             non_hold = [x for x in window_cands if not in_hold(x[0])]
             if non_hold:
@@ -441,6 +503,8 @@ def _extract_cut_grid(music_data: dict, win_start: float, win_end: float, plan_i
             cur_t = best[0]
         else:
             nxt = min(win_end, cur_t + local_target)
+            if plan_id in ("D", "E") and in_hold(nxt):
+                nxt = max(b for a, b, _ in holds if a < nxt < b)
             if win_end - nxt < min_d * 0.7:
                 break
             cut_points.append((nxt, 0.25, "structural_hold"))
@@ -489,6 +553,7 @@ def _extract_cut_grid(music_data: dict, win_start: float, win_end: float, plan_i
             "sustained_hint": is_sust,
             "energy_level": e_lvl,
             "energy_band": e_band,
+            "emotion_role": role_at(t_mid),
             "narrative_act": act,
             "breath_before_drop": breath,
         })
@@ -527,6 +592,18 @@ def _score_shot_for_segment(shot: dict, seg: dict, plan_id: str, prev_shot: dict
             score += 0.75
         if avail >= dur_need * 1.65:
             score += 0.55  # headroom for clean quintic speed ramps
+    elif plan_id == "D":
+        score += 1.3 * bool(tags & {"still", "gentle"}) + 0.5 * ("simple" in tags)
+        if prev_shot:
+            common = set(shot.get("labels") or []) & set(prev_shot.get("labels") or [])
+            score += 1.0 * any(x.startswith("motif:") for x in common)
+    elif plan_id == "E":
+        role = seg.get("emotion_role")
+        labels_here = set(shot.get("labels") or [])
+        active = role == "release" or (not role and seg.get("energy_band") == "climax")
+        score += 1.4 * bool(tags & ({"dynamic"} if active else {"gentle", "still"}))
+        if role and "role:" + role in labels_here:
+            score += 2.0
     else:  # Plan C typography & visual design
         if "simple" in tags:
             score += 1.15
@@ -561,7 +638,7 @@ def _score_shot_for_segment(shot: dict, seg: dict, plan_id: str, prev_shot: dict
                 score += 0.40
     if prev_shot is not None:
         luma_diff = abs(shot["luma"] - prev_shot["luma"])
-        if plan_id == "A":
+        if plan_id in ("A", "D"):
             score += 0.55 - min(0.8, luma_diff)
         else:
             score += 0.35 if 0.10 <= luma_diff <= 0.48 else 0.0
@@ -662,6 +739,9 @@ def _plan_transition(prev_clip: dict, cur_clip: dict, plan_id: str, idx: int) ->
     lighting mood temperature, macro energy band, and beat strength (v1.5.1)."""
     if prev_clip.get("keep_ranges") or cur_clip.get("keep_ranges"):
         return {"type": "hard_cut", "frames": 0, "direction": "none", "reason": "protected_action"}
+    if plan_id in ("D", "E"):
+        return {"type": "hard_cut", "frames": 0, "direction": "none",
+                "reason": "motif_continuity" if plan_id == "D" else "action_and_response"}
     if prev_clip["frames"] < 10 or cur_clip["frames"] < 10:
         return {"type": "hard_cut", "frames": 0, "direction": "none", "reason": "short_clip_clean_cut"}
 
@@ -794,7 +874,7 @@ def build_plan_timeline(plan_id: str, music_data: dict, shots_data: dict,
     sub_id = (subtitle_plan_override or plan_id).upper()
     for pid in (story_id, rhythm_id, sub_id):
         if pid not in PLAN_PROFILES:
-            raise ValueError(f"Unknown plan '{pid}'. Choose A, B, or C.")
+            raise ValueError(f"Unknown plan '{pid}'. Choose A through E.")
 
     shots = _normalize_shots(shots_data)
     if not shots:
@@ -853,7 +933,7 @@ def build_plan_timeline(plan_id: str, music_data: dict, shots_data: dict,
                 "B": ("split_2v", "mask_diag", "split_3v"),
                 "C": ("mask_diag", "split_2h", "mask_circle", "split_2v"),
             }
-            modes = comp_modes_by_plan[story_id]
+            modes = comp_modes_by_plan.get(story_id, comp_modes_by_plan["B"])
             cmode = modes[idx % len(modes)]
             extra_needed = 2 if cmode == "split_3v" else (1 if cmode in ("split_2h", "split_2v", "mask_diag") else 0)
             # Only spend extra shots on split-screen if unused pool still covers all remaining primary cuts!
@@ -906,6 +986,7 @@ def build_plan_timeline(plan_id: str, music_data: dict, shots_data: dict,
             "beat_strength": seg["beat_strength"],
             "energy_level": seg.get("energy_level", 0.5),
             "energy_band": seg.get("energy_band", "build"),
+            "emotion_role": seg.get("emotion_role", ""),
             "narrative_act": seg.get("narrative_act", "sho"),
             "breath_before_drop": bool(seg.get("breath_before_drop", False)),
             "lighting_mood": chosen.get("lighting_mood", "neutral_balanced"),
@@ -971,6 +1052,14 @@ def build_plan_timeline(plan_id: str, music_data: dict, shots_data: dict,
     }
 
 
+def build_five_timelines(music_data, shots_data, win_start=None, win_end=None, fps=24.0, lang="zh"):
+    """Offer all five creative directions over a shared window. Legacy three-plan API stays available."""
+    if win_start is None or win_end is None:
+        win_start, win_end = choose_audition_window(music_data, duration=15.0)
+    return {pid: build_plan_timeline(pid, music_data, shots_data, win_start, win_end, fps=fps, lang=lang)
+            for pid in PLAN_PROFILES}
+
+
 def build_three_timelines(music_data: dict, shots_data: dict,
                           win_start: float | None = None, win_end: float | None = None,
                           fps: float = 24.0, lang: str = "zh") -> dict[str, dict]:
@@ -1018,16 +1107,16 @@ def parse_remix_directive(text: str) -> dict:
         return None
 
     story = find_plan([
-        r"([ABC])\s*(?:方案|案|plan)?\s*(?:的)?\s*(?:剧情|叙事|故事|选镜|story|narrative|構成)",
-        r"(?:剧情|叙事|故事|story|narrative)\s*(?:保留|使用|用|from|:)?\s*([ABC])",
+        r"(?<![a-zA-Z])([ABCDE])(?![a-zA-Z])\s*(?:方案|案|plan)?\s*(?:的)?\s*(?:剧情|叙事|故事|选镜|story|narrative|構成)",
+        r"(?:剧情|叙事|故事|story|narrative)\s*(?:保留|使用|用|from|:)?\s*(?<![a-zA-Z])([ABCDE])(?![a-zA-Z])",
     ])
     rhythm = find_plan([
-        r"([ABC])\s*(?:方案|案|plan)?\s*(?:的)?\s*(?:卡点|节奏|鼓点|切点|rhythm|beat|cut|テンポ|カット)",
-        r"(?:卡点|节奏|rhythm|beats?)\s*(?:保留|使用|用|from|:)?\s*([ABC])",
+        r"(?<![a-zA-Z])([ABCDE])(?![a-zA-Z])\s*(?:方案|案|plan)?\s*(?:的)?\s*(?:卡点|节奏|鼓点|切点|rhythm|beat|cut|テンポ|カット)",
+        r"(?:卡点|节奏|rhythm|beats?)\s*(?:保留|使用|用|from|:)?\s*(?<![a-zA-Z])([ABCDE])(?![a-zA-Z])",
     ])
     subtitle = find_plan([
-        r"([ABC])\s*(?:方案|案|plan)?\s*(?:的)?\s*(?:字幕|歌词|文字|排版|subtitle|lyric|typography|字幕演出)",
-        r"(?:字幕|歌词|subtitles?|lyrics?)\s*(?:保留|使用|用|from|:)?\s*([ABC])",
+        r"(?<![a-zA-Z])([ABCDE])(?![a-zA-Z])\s*(?:方案|案|plan)?\s*(?:的)?\s*(?:字幕|歌词|文字|排版|subtitle|lyric|typography|字幕演出)",
+        r"(?:字幕|歌词|subtitles?|lyrics?)\s*(?:保留|使用|用|from|:)?\s*(?<![a-zA-Z])([ABCDE])(?![a-zA-Z])",
     ])
     if story:
         out["story_plan"] = story
@@ -1222,16 +1311,10 @@ def remix_and_revise(base_timeline: dict, music_data: dict, shots_data: dict,
 def format_proposals_text(plans: dict[str, dict], lang: str = "zh") -> str:
     """Format human-readable plain-text proposals summary matching SKILL.md client-facing rules."""
     lines = []
-    if len(plans) != 3 or any(abs(p["duration"] - 15) > 0.05 for p in plans.values()):
-        lines.append({"zh": "剪辑方案", "ja": "編集企画"}.get(lang, "MAD Editing Treatments"))
-    elif lang == "zh":
-        lines.append("三套剪辑方案文字说明（同一 15 秒乐段对照）")
-    elif lang == "ja":
-        lines.append("3 案の編集企画（同一 15 秒区間の比較）")
-    else:
-        lines.append("Three MAD Editing Treatments (Same 15-Second Audition Window)")
+    lines.append({"zh": f"剪辑方案（共 {len(plans)} 案）", "ja": f"編集企画（{len(plans)} 案）"}.get(
+        lang, f"MAD Editing Treatments ({len(plans)})"))
     lines.append("=" * 56)
-    for pid in ("A", "B", "C"):
+    for pid in PLAN_PROFILES:
         if pid not in plans:
             continue
         p = plans[pid]

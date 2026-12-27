@@ -1,4 +1,4 @@
-"""Group G (v1.7.0-rc.1): Editing Knowledge Base Auto-Recall, Director Decision,
+"""Group G (v1.8.5): Editing Knowledge Base Auto-Recall, Director Decision,
 Aesthetic Self-Review, Proactive Secondary Revision & Candidate Knowledge Staging.
 
 Design Red Lines:
@@ -24,16 +24,69 @@ from pathlib import Path
 from typing import Any
 
 
-ENGINE_VERSION = "1.7.0-rc.1"
+ENGINE_VERSION = "1.8.5"
 
 MANDATORY_CORE_DOCS: tuple[str, ...] = (
+    "SKILL.md",
+    "references/analysis.md",
+    "references/arc.md",
+    "references/craft_knowledge_base.json",
+    "references/director_workflow.md",
     "references/editing.md",
-    "references/impact_editing.md",
-    "references/phrase_design.md",
-    "references/kinetic_lyrics.md",
     "references/editing_engine.md",
+    "references/emotion.md",
+    "references/impact_editing.md",
+    "references/kinetic_lyrics.md",
+    "references/learning/abc.md",
+    "references/learning/rapid_memory.md",
+    "references/learning/cases.json",
+    "references/learning/interviews.md",
+    "references/learning/montage.md",
+    "references/learning/narrative.md",
+    "references/learning/sources.md",
+    "references/phrase_design.md",
+    "references/production.md",
+    "references/quality.md",
+    "references/rehearsal.md",
     "references/sources.md",
+    "references/subtitles.md",
+    "references/vision.md",
+    "templates/client-brief.txt",
+    "templates/proposal.txt",
+    "templates/review.md",
+    "LICENSE.md",
+    "requirements.txt",
+    "requirements-vision.txt",
 )
+INTERVIEW_PAGES = {
+    "wells_1": "https://theplaylist.net/director-charlotte-wells-on-aftersun-and-the-accumulation-artifacts-of-memory-nyff-20221021/",
+    "wells_2": "https://theplaylist.net/director-charlotte-wells-on-aftersun-and-the-accumulation-artifacts-of-memory-nyff-20221021/2/",
+    "tamano": "https://note.com/monotype_japan/n/nb69a95c42408",
+    "rogers": "https://blog.frame.io/2022/04/13/art-of-the-cut-everything-everywhere-all-at-once/",
+    "murch": "https://www.moviemaker.com/walter-murch-cutting-from-the-heart-3217/"
+}
+EMOTION_MODES = {
+    "1": "自然铺垫后释放",
+    "2": "铺垫后以骤静或顿悟转折",
+    "3": "直接爆发，随后补足原因",
+    "4": "持续积累，保留余韵，不集中爆发",
+    "5": "不预设铺垫或爆发，靠设计或沉浸形成体验变化",
+    "custom": "按自定义意愿处理",
+}
+
+
+def reading_inventory(root: Path, *, include_deep: bool = False) -> list[str]:
+    """Return mandatory core documents (excluding on-demand references/kb_deep/ by default)."""
+    extra = {
+        p.relative_to(root).as_posix()
+        for name in ("references", "templates")
+        for p in (root / name).rglob("*")
+        if p.is_file()
+        and p.suffix.lower() in (".md", ".txt", ".json", ".yaml", ".yml", ".csv", ".jsonl")
+        and (include_deep or not p.relative_to(root).as_posix().startswith("references/kb_deep/"))
+    }
+    return list(MANDATORY_CORE_DOCS) + sorted(extra.difference(MANDATORY_CORE_DOCS))
+
 
 SUPPLEMENTAL_DOCS_BY_NEED: dict[str, str] = {
     "source_subtitles": "references/subtitles.md",
@@ -126,9 +179,13 @@ def verify_mandatory_knowledge_recall(
     skill_root: Path | str | None = None,
     loaded_docs: list[str] | set[str] | None = None,
     project_needs: dict[str, bool] | None = None,
-    *, production: bool = False,
+    *, production: bool = False, interview_notes: dict | None = None,
 ) -> dict[str, Any]:
-    """Check files and operator declarations. Production also requires the index and task guides."""
+    """Check the full reading inventory and explicit operator declarations for this invocation."""
+    notes = interview_notes if isinstance(interview_notes, dict) else {}
+    missing_pages = [k for k in INTERVIEW_PAGES if not isinstance(notes.get(k), str) or
+                     not notes[k].strip() or notes[k].strip().casefold() in
+                     {"done", "ok", "read", "true", "已读", "未读", "不可用", "未核实", "略"}]
     root = Path(skill_root) if skill_root else default_skill_root()
     norm_loaded = {str(Path(d)).replace("\\", "/") for d in (loaded_docs or [])}
     digests = {}
@@ -137,10 +194,7 @@ def verify_mandatory_knowledge_recall(
     missing_loaded: list[str] = []
     present_docs: list[str] = []
 
-    required = list(MANDATORY_CORE_DOCS)
-    if production:
-        required += [rel for key, rel in SUPPLEMENTAL_DOCS_BY_NEED.items()
-                     if key in ("director_workflow", "structured_kb") or (project_needs or {}).get(key)]
+    required = reading_inventory(root)
     for rel in required:
         p = root / rel
         if p.is_file() and p.resolve().is_relative_to(root.resolve()) and p.read_text("utf-8-sig").strip():
@@ -159,7 +213,7 @@ def verify_mandatory_knowledge_recall(
     kb_file = default_kb_path(root)
     kb_error = None
     try:
-        techniques = load_techniques(kb_file)["techniques"]
+        techniques = load_knowledge_base(kb_file)["techniques"]
         digests["references/craft_knowledge_base.json"] = hashlib.sha256(kb_file.read_bytes()).hexdigest()
     except (ValueError, OSError, TypeError, AttributeError) as error:
         kb_error = str(error)
@@ -168,7 +222,10 @@ def verify_mandatory_knowledge_recall(
         "version": ENGINE_VERSION,
         "skill_root": str(root.name),
         "mandatory_docs": required,
-        "check_scope": "production" if production else "core_only",
+        "check_scope": "complete_every_invocation",
+        "required_interview_pages": INTERVIEW_PAGES,
+        "missing_interview_pages": missing_pages,
+        "reading_is_self_reported": True,
         "technique_count": len(techniques) if kb_error is None else 0,
         "all_present_on_disk": len(missing_on_disk) == 0,
         "missing_on_disk": missing_on_disk,
@@ -176,7 +233,7 @@ def verify_mandatory_knowledge_recall(
         "missing_loaded": missing_loaded,
         "recommended_supplemental_docs": supp_recommended,
         "structured_kb_present": kb_file.is_file(),
-        "ready_for_full_mad_production": not missing_on_disk and not missing_loaded and not kb_error,
+        "ready_for_full_mad_production": not missing_on_disk and not missing_loaded and not missing_pages and not kb_error,
         "verified_file_sha256": digests,
         "knowledge_base_error": kb_error,
         "acknowledgement_scope": "File content checked. Agent reading is self-reported, not inferred.",
@@ -255,8 +312,37 @@ def read_craft(kb: dict[str, Any], ids=()) -> str:
             for key in ("subtitle_typography_and_motion", "transitions_and_sound_design"):
                 lines.append(json.dumps(t[key], ensure_ascii=False))
             lines.append("禁忌 " + "、".join(policy["taboos"]))
+            if t.get("guide_ref") or t.get("extended_kb_ref"):
+                lines.append(f'深度文档 {t.get("guide_ref", "")} | 30维数据 {t.get("extended_kb_ref", "")}')
     lines.append(f"本次列出 {len(wanted) or len(kb['techniques'])} 条，手法库共 {len(kb['techniques'])} 条。")
     return "\n".join(lines)
+
+
+def read_dimensions(root: Path, ids: list[str], dims: list[int]) -> dict[str, Any]:
+    """Return selected fields only, keyed by the stable craft ID."""
+    kb = load_techniques(default_kb_path(root))
+    if not ids or not dims:
+        raise ValueError("Use --dims with --ids and at least one dimension (1..30).")
+    by_id = {entry["id"]: entry for entry in kb["techniques"]}
+    unknown = sorted(set(ids) - by_id.keys())
+    if unknown:
+        raise ValueError("Unknown craft ID: " + ", ".join(unknown) + ". Use motion_prompt.py for MP numbers.")
+    deep = json.loads((root / "references/kb_deep/techniques_30d.json").read_text("utf-8-sig"))
+    entries = {entry["id"]: entry for entry in deep["techniques"]}
+    if deep["version"] != kb["version"] or entries.keys() != by_id.keys():
+        raise ValueError("Core and deep knowledge bases do not match.")
+    result = {}
+    for name in dict.fromkeys(ids):
+        row = entries[name]
+        fields = {int(k[1:3]): k for k in row if re.match(r"^d\d{2}_", k)}
+        if not set(dims) <= fields.keys():
+            raise ValueError("Missing dimension in " + name)
+        result[name] = {
+            "technique_name": by_id[name]["technique_name"],
+            "guide_ref": by_id[name]["guide_ref"],
+            "dimensions": {fields[d]: row[fields[d]] for d in dims},
+        }
+    return result
 
 
 def _token_set(obj: Any) -> set[str]:
@@ -296,9 +382,20 @@ def recommend_techniques(
     phrases = [s for s in query_tokens if re.search(r"[\u3400-\u9fff]", s) and not _NEGATIVE.search(s)]
 
     blocked_tags = _token_set(constraints.get("forbidden_techniques") or [])
+    # Group exclusions cover all three overlay routes even if a profile mentions memories.
+    overlay_ids = {"one_fixed_plane", "memory_plane_handoff", "memory_resolve_face", "overlay_attention"}
+    if (constraints.get("allow_overlays") is False or
+            blocked_tags.intersection({"叠画", "叠化", "叠印", "双重曝光", "overlay", "overlays"})):
+        blocked_tags.update(overlay_ids)
     functional_subs_required = bool(constraints.get("functional_subtitles_required", False))
     has_clean_source_audio = bool(constraints.get("has_clean_source_audio", False))
 
+    # Keep the user's positive phrasing distinct from broad analysis labels.
+    asks = (visual_profile.get("style_cues") or []) if isinstance(visual_profile, dict) else []
+    asks = [asks] if isinstance(asks, str) else asks
+    if isinstance(visual_profile, dict) and visual_profile.get("exclude_overlays"):
+        blocked_tags.update(overlay_ids)
+    direct_hits = {}
     ranked: list[dict[str, Any]] = []
     cautioned: list[dict[str, Any]] = []
 
@@ -317,6 +414,16 @@ def recommend_techniques(
 
         cues = sorted(tag for tag in entry.get("style_tags", []) if len(tag) >= 2 and
                       any(tag in phrase for phrase in phrases))
+        # An explicit request to keep A dominant takes precedence over general overlap cues.
+        if tid in {"memory_plane_handoff", "memory_resolve_face"} and any(
+                word in phrase for word in ("一主一淡", "一清一淡", "一个明显", "一个不明显", "一层淡", "只叠一点")
+                for phrase in phrases):
+            cues = [s for s in cues if s not in {"叠画", "叠化", "叠印", "双重曝光", "记忆交叠"}]
+        precise = {tag for tag in cues if
+                   (len(tag) >= 3 or tag in {"叠画", "叠印", "短音", "连切", "快切", "群像", "大字", "镂空", "排版", "排盘", "字幕", "环境", "硬切"})
+                   and any(isinstance(ask, str) and tag in ask for ask in asks)}
+        direct_hits[tid] = sum(not any(tag != other and tag in other for other in precise)
+                               for tag in precise)
         if cues:
             matched_dims.append("style:" + ",".join(cues[:3]))
             evidence_hits += len(cues)
@@ -358,6 +465,7 @@ def recommend_techniques(
             "evidence_hits": evidence_hits,
             "automation_suitability": auto_risk,
             "action_guidance": entry["motion_direction_and_action_phases"]["guidance"],
+            "subtitle_guidance": entry["subtitle_typography_and_motion"].get("style", ""),
             "conditions_counterexamples_and_taboos": taboo_info,
             "cautions": cautions,
         }
@@ -367,7 +475,8 @@ def recommend_techniques(
             if matched_dims:
                 ranked.append(rec)
 
-    ranked.sort(key=lambda r: (r["match_breadth"], r["evidence_hits"], r["id"]), reverse=True)
+    ranked.sort(key=lambda r: (direct_hits[r["id"]], r["match_breadth"],
+                               r["evidence_hits"], r["id"]), reverse=True)
     selected = ranked[: max(0, int(max_results))]
 
     # Build multi-technique combination covering distinct categories (never single mechanical template)
@@ -411,8 +520,9 @@ def query_reference_timecodes(
     q = (query or "").strip().lower()
     w = (work_id or "").strip().lower()
     hits: list[dict[str, Any]] = []
+    skip_keys = {"reference_works_with_timecodes", "extended_kb_ref", "guide_ref", "confidence_level", "evidence_level"}
     for entry in kb.get("techniques", []):
-        blob = json.dumps({k:v for k,v in entry.items() if k != "reference_works_with_timecodes"}, ensure_ascii=False).lower()
+        blob = json.dumps({k: v for k, v in entry.items() if k not in skip_keys}, ensure_ascii=False).lower()
         for ref in entry.get("reference_works_with_timecodes", []):
             ref_id = str(ref.get("work_id", "")).lower()
             ref_blob = json.dumps(ref, ensure_ascii=False).lower()
@@ -493,18 +603,34 @@ def _digest(obj):
                                      separators=(",", ":"), allow_nan=False).encode()).hexdigest()
 
 
-_NEGATIVE = re.compile(r"不要|禁止|取消|别用|不用|不能|不想|无需|避免|勿|不按|不根据|不加|去掉|不做|不允许|不需要|拒绝|别加|别做")
+_NEGATIVE = re.compile(r"不要|不使用|禁用|禁止|取消|别用|不用|不能|不想|无需|避免|勿|不按|不根据|不加|去掉|不做|不允许|不需要|拒绝|别加|别做")
+
+
+_OVERLAY_NOUN = r"(?:叠画|叠化|叠印|双重曝光|双曝|叠影|重叠画面)(?:效果|转场)?"
+_OVERLAY_BAN = re.compile(
+    r"(?:请|麻烦)?(?:全片|全程|整首|整片|所有镜头)?(?:都)?(?:请)?"
+    r"(?:不要|禁用|禁止|别用|不用|不加|去掉|不做|无需|取消|不允许|拒绝|避免|不能|不准|不可|别|不)"
+    r"(?:再)?(?:使用|做|加|用|出现|安排|采用|有)?(?:任何|所有)?"
+    + _OVERLAY_NOUN + r"(?:(?:和|、|与|或|以及|/)" + _OVERLAY_NOUN + r")*(?:了|吧)?"
+)
 
 
 def visual_profile_with_request(brief: dict[str, Any]) -> dict[str, Any]:
     """Include positive style cues only. No work titles, song names or archive lookups."""
+    exclude_overlays = False
     phrases = []
     for key in ("request", "user_request", "editing_style", "style", "instructions", "theme"):
         if isinstance(brief.get(key), str):
             clean = re.sub(r"《[^》]*》", "", brief[key])
+            clean = clean.replace("不要破坏", "保留").replace("不要打破", "保留")
+            clean = re.sub(r"(字幕|歌词)(?:字)?不要(?:移动|变位置|动)", r"固定\1", clean)
+            # Only infer unscoped prohibitions. Segment restrictions belong in a local brief.
+            if any(_OVERLAY_BAN.fullmatch(re.sub(r"\s+", "", part))
+                   for part in re.split(r"[，。！？,;；\n]", clean)):
+                exclude_overlays = True
             phrases.extend(p.strip() for p in re.split(r"[，。！？,;；\n]", clean) if p.strip()
                            and not _NEGATIVE.search(p))
-    return {"profile": brief.get("visual_profile") or {}, "style_cues": phrases}
+    return {"profile": brief.get("visual_profile") or {}, "style_cues": phrases, "exclude_overlays": exclude_overlays}
 
 
 def build_director_plan(
@@ -529,7 +655,8 @@ def build_director_plan(
     root = Path(skill_root) if skill_root else default_skill_root()
     kb_data = kb or load_techniques(default_kb_path(root))
     recall = verify_mandatory_knowledge_recall(
-        root, loaded_docs=loaded_docs, project_needs=project_brief.get("project_needs"),
+        root, loaded_docs=loaded_docs or project_brief.get("read_docs"), project_needs=project_brief.get("project_needs"),
+        interview_notes=project_brief.get("interview_notes"),
         production=production,
     )
 
@@ -542,6 +669,16 @@ def build_director_plan(
     sections_list = (music_summary or {}).get("sections") or project_brief.get("music_sections") or []
     shot_count = (shots_summary or {}).get("shot_count") or len((shots_summary or {}).get("shots") or [])
 
+    intent = project_brief.get("emotion_intent")
+    intent = intent.strip() if isinstance(intent, str) else ""
+    mode = str(project_brief.get("emotion_choice", "")).strip()
+    directions = project_brief.get("directions") or []
+    if not isinstance(directions, list) or any(pid not in tuple("ABCDE") for pid in directions):
+        raise ValueError("directions must be a list of A to E")
+    decided = mode in EMOTION_MODES and bool(intent) and bool(directions)
+    pending = "先确认剪法、是否铺垫、是否爆发以及体验落点。"
+    arc_text = ("、".join(directions) + " · " + EMOTION_MODES[mode] + "。" + intent) if decided else pending
+    ready = recall["ready_for_full_mad_production"] and decided
     overrides = project_brief.get("director_overrides") or {}
     top_ids = [t["id"] for t in recs["recommended_techniques"][:4]]
 
@@ -554,13 +691,14 @@ def build_director_plan(
         },
         "opening_hook_design": {
             "title_zh": "开场抓眼设计",
-            "summary": overrides.get("opening_hook_design") or "前 1–3 秒以高辨识度人物眼神/姿态或关键物件立画，先留视觉悬念再自然接首音入画，杜绝无故黑屏或花哨特效堆砌。",
-            "target_hook_window_s": project_brief.get("opening_hook_window_s", [0.0, 3.0]),
+            "summary": overrides.get("opening_hook_design") or "根据开场乐句和已确认的方向，写下观众第一眼要辨认什么、接着期待什么。",
+            "target_hook_window_s": project_brief.get("opening_hook_window_s"),
             "director_editable": True,
         },
         "emotion_curve_and_narrative_structure": {
             "title_zh": "情绪曲线与叙事结构",
-            "summary": overrides.get("emotion_curve_and_narrative_structure") or "起（建立氛围与人物关系）→ 承（动作与日常推进）→ 蓄力留白（副歌前收住呼吸）→ 转/高潮（情绪与动作双释放）→ 结（回环余韵）。",
+            "summary": overrides.get("emotion_curve_and_narrative_structure") or arc_text,
+            "intent": intent, "mode": mode, "directions": directions,
             "sections_reference": sections_list,
             "director_editable": True,
         },
@@ -596,13 +734,8 @@ def build_director_plan(
         },
         "intentional_negative_space_and_rationale": {
             "title_zh": "主动留白的位置及理由",
-            "slots": overrides.get("intentional_negative_space_slots") or project_brief.get("intentional_negative_space_slots") or [
-                {
-                    "position": "pre_chorus_breath_and_ending_tail",
-                    "reason": "在强情绪爆发前和尾声刻意减少切镜与字幕装饰，制造情绪高低反差并给观众消化表情的时间。",
-                    "protected_from_auto_densify": True,
-                }
-            ],
+            "slots": overrides.get("intentional_negative_space_slots", project_brief.get("intentional_negative_space_slots") or []),
+            "summary": "仅在角色反应、声音延续或阅读需要时保留。无相应证据无需安排。",
             "director_editable": True,
         },
     }
@@ -612,14 +745,16 @@ def build_director_plan(
         plan_sections["music_sections_and_in_shot_beats"].update(
             summary="根据鼓点硬切。按用户给定范围标出鼓击帧，逐拍核对切口，保留指定硬切和锁镜。冲突单列复核。",
             targets=project_brief.get("drum_frames", []), intervention="explicit_only")
-    autonomous = execution_authority == "autonomous_authorized" and recall["ready_for_full_mad_production"]
+    autonomous = execution_authority == "autonomous_authorized" and ready
     return {
         "schema": "director_plan.v1",
         "version": ENGINE_VERSION,
         "project_title": str(project_brief.get("project_title") or "Untitled MAD Project"),
         "execution_authority": execution_authority,
         "requires_repeated_confirmation": execution_authority == "confirm_before_edit",
-        "draft_only": not recall["ready_for_full_mad_production"],
+        "draft_only": not ready,
+        "emotion_decision_pending": not decided,
+        "reading_or_intent_pending": not ready,
         "user_drum_hard_cut": hard,
         "proceed_directly_within_authorization": autonomous,
         "mandatory_knowledge_recall": recall,
@@ -636,6 +771,7 @@ def format_director_plan_markdown(plan: dict[str, Any]) -> str:
         "",
         f"- 授权模式：`{plan['execution_authority']}`（允许直接执行：`{plan['proceed_directly_within_authorization']}`，反复确认：`{plan['requires_repeated_confirmation']}`）",
         f"- 仅供草案 {plan['draft_only']}。尚未登记 {plan['mandatory_knowledge_recall']['missing_loaded']}。文件缺失 {plan['mandatory_knowledge_recall']['missing_on_disk']}。",
+        f"- 缺少原文阅读记录 {plan['mandatory_knowledge_recall'].get('missing_interview_pages', [])}。待确认创作意愿 {plan.get('emotion_decision_pending', False)}。",
         f"- 安全底线：AI生图=`False`、AI补帧=`False`、画质增强=`False`、额外氛围光=`False`",
         "",
     ]
@@ -652,6 +788,8 @@ def format_director_plan_markdown(plan: dict[str, Any]) -> str:
     for rec in plan["technique_recommendations"]["recommended_techniques"]:
         lines.append(f"- **{rec['technique_name']}** (`{rec['id']}`, 自动化适宜度 `{rec['automation_suitability']}`) — 匹配：{'; '.join(rec['matched_dimensions']) or '通用基准'}")
         lines.append(f"  - {rec['action_guidance']}")
+        if rec.get("subtitle_guidance"):
+            lines.append(f"  - 字幕与排版 {rec['subtitle_guidance']}")
         lines.append(f"  - 退回条件 {rec['conditions_counterexamples_and_taboos']['counterexamples']}")
     if plan["technique_recommendations"]["cautioned_or_blocked"]:
         lines.append("\n### 已触发禁忌/谨慎提示")
@@ -1134,6 +1272,8 @@ def stage_candidate_lesson(
 
     if data.get("schema") != "candidate_knowledge_store.v1" or not isinstance(data.get("candidates"), list):
         raise ValueError("Not a candidate knowledge store")
+    if data.get("store_role") == "read_only_seed_archive":
+        raise PermissionError("Read-only candidate seed. Stage the lesson in a new project store.")
     if any(row.get("id") == lesson["id"] for row in data["candidates"]):
         raise ValueError("Duplicate candidate id")
     entry = copy.deepcopy(lesson)
@@ -1197,13 +1337,17 @@ def export_verified_promotion_proposal(
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
         prog="director_craft.py",
-        description="Anime MAD Editor v1.7.0-rc.1 — Mandatory Knowledge Recall, Technique Selection, Director Plan, 11-Item Aesthetic Self-Review & Candidate Staging.",
+        description="Anime MAD Editor v1.8.5 — Mandatory Knowledge Recall, Technique Selection, Director Plan, 11-Item Aesthetic Self-Review & Candidate Staging.",
     )
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p_read = sub.add_parser("read-craft", help="Read the complete methods overview or selected cards.")
+    p_read.add_argument("--index", action="store_true",
+                        help="List core numbers, stable IDs, names, and handbook links.")
     p_read.add_argument("--ids", nargs="+", default=[])
-    p_kb = sub.add_parser("check-kb", help="Check core docs. Supply --brief for production checks.")
+    p_read.add_argument("--dims", type=int, choices=range(1, 31), nargs="+", metavar="N",
+                        help="Only the requested deep fields (1..30), as JSON. Requires --ids.")
+    p_kb = sub.add_parser("check-kb", help="Verify all local reading declarations and page notes in --brief.")
     p_kb.add_argument("--brief", type=Path)
     p_kb.add_argument("--skill-root", type=Path, default=None)
     p_kb.add_argument("--loaded", nargs="*", default=[])
@@ -1278,12 +1422,51 @@ def main(argv: list[str] | None = None) -> int:
         import director_session
         return director_session.rehearse(a) if a.cmd == "rehearse" else director_session.restore(a.record,a.out)
     if a.cmd == "read-craft":
-        print(read_craft(load_techniques(), a.ids))
+        if a.index:
+            if a.ids or a.dims:
+                ap.error("Use --index alone. For selected fields use --ids ID --dims 07 15 25.")
+            for n, row in enumerate(load_techniques()["techniques"], 1):
+                print(f"本库 {n:02d} | {row['id']} | {row['technique_name']} | {row['guide_ref']}")
+            return 0
+        for key in a.ids:
+            number = re.fullmatch(r"#?([0-9]{1,3})", key)
+            if number:
+                n = int(number[1])
+                entries = load_techniques()["techniques"]
+                if 1 <= n <= len(entries):
+                    row = entries[n-1]
+                    ap.error(f"本库第 {n} 项为「{row['technique_name']}」，请用 read-craft --ids {row['id']}。"
+                             f"外部动效 MP-{n:03d} 属于另一套编号。")
+                ap.error("本库用 read-craft --index 查英文 ID。外部示范请用 motion_prompt.py。")
+            if re.fullmatch(r"(?i)mp[- ]?[0-9]+|[a-z0-9]+:[0-9]+", key):
+                ap.error(f"外部动效请用 python scripts/motion_prompt.py {key}。本库手法请查 read-craft --index。")
+        if a.dims:
+            try:
+                selected = read_dimensions(default_skill_root(), a.ids, a.dims)
+            except (OSError, ValueError, KeyError) as error:
+                ap.error(str(error))
+            print(json.dumps(selected, ensure_ascii=False, indent=2))
+            return 0
+        try:
+            print(read_craft(load_techniques(), a.ids))
+        except ValueError as error:
+            ap.error(f"{error}. See read-craft --index.")
+        if a.ids:
+            index = default_skill_root() / "references" / "kb_deep" / "motion_prompt.json"
+            if index.is_file():
+                entries = json.loads(index.read_text("utf-8-sig"))["entries"]
+                for key in dict.fromkeys(a.ids):
+                    related = ["#" + e["id"] + " " + e["zh"] for e in entries if key in e.get("craft", ())]
+                    if related:
+                        print(f"Motion Prompt 动效参考 {key}  " + " / ".join(related))
+                        print(f"适用条件和退路  python scripts/motion_prompt.py --craft {key} --full")
         return 0
     if a.cmd == "check-kb":
-        needs = json.loads(a.brief.read_text("utf-8")).get("project_needs") if a.brief else None
-        res = verify_mandatory_knowledge_recall(a.skill_root, loaded_docs=a.loaded,
-                                                project_needs=needs, production=bool(a.brief))
+        brief = json.loads(a.brief.read_text("utf-8-sig")) if a.brief else {}
+        res = verify_mandatory_knowledge_recall(
+            a.skill_root, loaded_docs=a.loaded or brief.get("read_docs"),
+            project_needs=brief.get("project_needs"), production=bool(a.brief),
+            interview_notes=brief.get("interview_notes"))
         print(json.dumps(res, indent=2, ensure_ascii=False))
         return 0 if res["ready_for_full_mad_production"] else 1
 
@@ -1294,7 +1477,7 @@ def main(argv: list[str] | None = None) -> int:
         _atomic_text(a.out, json.dumps(rec, ensure_ascii=False, indent=2))
         return int(bool(rec["unaligned_frames"] or rec["protected_conflicts"]))
     if a.cmd == "recommend":
-        brief = json.loads(a.brief.read_text("utf-8"))
+        brief = json.loads(a.brief.read_text("utf-8-sig"))
         kb = load_techniques(a.kb)
         res = recommend_techniques(
             kb, brief.get("music_profile") or {}, visual_profile_with_request(brief),
@@ -1308,7 +1491,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if a.cmd == "plan":
-        brief = json.loads(a.brief.read_text("utf-8"))
+        brief = json.loads(a.brief.read_text("utf-8-sig"))
         res = build_director_plan(brief, loaded_docs=a.loaded, execution_authority=a.authority,
                                   production=True)
         a.out.parent.mkdir(parents=True, exist_ok=True)

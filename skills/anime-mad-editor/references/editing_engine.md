@@ -54,3 +54,9 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python sc
 ```
 
 检查 edit.blend 与 readback.json。脚本会重开工程检查轨道入出点、路径、帧率与时长。只接收硬切，遇到多层、变速、过渡或桥接音轨拒绝导入。字幕、色彩、音量和其他效果需保留烘焙参考。未经实际导入请勿将 XML 结构校验标为 Premiere、Resolve 或 Final Cut 已兼容。
+
+## RC3 创作方向与旧工程
+
+`editor.py propose` 支持 `--plans A B C D E`，按实际委托传子集。仅出时间线加 `--no-render`。`render --plan D` 或 `revise --story-plan D --rhythm-plan E --subtitle-plan C` 沿用同一套编号，旧 A/B/C 工程仍可读。比较段默认 15 秒仅为工具初值，听清乐句再设 `--start` 和 `--end`。单独样片需有对应授权。纸剪 E 可在 slot 标 `emotion_role` 为 `setup`、`release` 或 `reaction`。节奏密度趋势只生成候选，不能证明情绪达到高点。没有标记就不假定角色正在爆发。试剪台的 A/B/C 和 phone_fit D 是同一镜头的局部检验，不能拿来替代五个创作方向。
+
+在音乐分析 JSON 的副本中可选加 `emotion_spans` 数组。每项为歌曲绝对秒数 `start`、`end` 和 `role`（setup、release、reaction）。仅在实听实看后标注，按时间升序，互不重叠。D 参考素材的 `motif:物件` 标签。E 优先匹配 `role:setup`、`role:release`、`role:reaction` 等人工标签。在没有明确标注时，程序只能试探声音密度差异，不能推断剧情。需要完整保留的表演使用 `--keep-ranges`。纸剪的 `emotion_role` 对应同一组角色。任何生成的候选须由人按原速复核，按选择删去未获准的处理。

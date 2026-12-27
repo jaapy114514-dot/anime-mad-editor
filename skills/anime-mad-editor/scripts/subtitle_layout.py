@@ -21,7 +21,7 @@ from typing import Any
 
 import timebase
 
-LAYOUT_ENGINE_VERSION = "1.7.0-rc.1"
+LAYOUT_ENGINE_VERSION = "1.8.5"
 
 VERTICAL_PUNCT_MAP = {
     "「": "﹁", "」": "﹂", "『": "﹃", "』": "﹄",

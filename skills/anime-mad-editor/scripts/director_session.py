@@ -263,7 +263,7 @@ textarea{{display:block;box-sizing:border-box;width:100%;min-height:20em;backgro
 td,th{{padding:.7em;text-align:left;border-bottom:1px solid #345}}
 table{{border-collapse:collapse;font-variant-numeric:tabular-nums}}button{{cursor:pointer;margin:.25em}}button:hover{{background:#24665a}}
 .mini video{{max-width:360px}}.warning{{color:#ffba87}}
-</style><small>ANIME MAD EDITOR　/　1.7.0 DEV.3</small><h1>剪辑与字形对照</h1>
+</style><small>ANIME MAD EDITOR　/　1.7.0 RC5</small><h1>剪辑与字形对照</h1>
 <p>{banner}　·　建议版本 {chosen}　·　<a href="decision.json">逐句证据与回滚记录</a></p>
 <p>点击任意一段播放时，其余窗口暂停。可先拖动到某个切口，再同步所有窗口。</p>
 <button onclick="sync()">跟随当前时间</button> <button onclick="sync(-1)">上一帧</button> <button onclick="sync(1)">下一帧</button>

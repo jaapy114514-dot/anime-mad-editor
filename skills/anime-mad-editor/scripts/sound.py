@@ -92,7 +92,7 @@ import wave
 
 import numpy as np
 
-SOUND_ENGINE_VERSION = "1.7.0-rc.1"
+SOUND_ENGINE_VERSION = "1.8.5"
 TRACK_ROLES = ("music", "dialogue", "ambience", "foley", "synth_hits", "ducking_envelope")
 LISTENING_CONDITIONS = ("stereo_fullband", "mono_folddown", "phone_band_300_4000hz")
 
@@ -649,7 +649,7 @@ def audit_stem_pair_alignment(
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Anime MAD Editor v1.7.0-rc.1 Multitrack Sound Audit & Stem CLI")
+    ap = argparse.ArgumentParser(description="Anime MAD Editor v1.8.5 Multitrack Sound Audit & Stem CLI")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p_cmp = sub.add_parser("compare-pair", help="Audit alignment and subtraction residual between two stems")

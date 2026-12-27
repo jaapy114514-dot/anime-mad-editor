@@ -53,4 +53,6 @@ python scripts/lyrics_cli.py design --lyrics cues.json --music-analysis song/ana
 
 ## 片名和短字卡
 
+按观众需要读懂、认出或感受到的内容选版式。涉及叠画、留白与情绪大字时，查[字幕与排版如何改变情绪](emotion.md#text-emotion)。
+
 在稳定留白中锁定字心，片名只缓慢收窄一个变化量，首唱或换气时交给具体动作。短句落稳后切回接话者，给观众看清反应。读不完的功能字幕回到固定侧栏，暗段也检查小字。

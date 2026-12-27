@@ -88,6 +88,28 @@
         ],
         "observation_scope": "parallel_zoomed_frame",
         "evidence_note": "Matched portrait framing closes the emotional loop across the whole song arc."
+      },
+      {
+        "work_id": "M1",
+        "title": "感谢你曾来过我的世界:│▌ One Last Kiss",
+        "timecodes": [
+          "02:32.875–02:33.375",
+          "03:54.54–04:15.84"
+        ],
+        "observation_scope": "historical_local_24fps_frame_sequence_and_targeted_slow_review",
+        "evidence_note": "红色废墟中约半秒黑白琴键，尾声展开为两人并肩弹琴。黑白形状的短暂出现，后来才有明确的人物关系。",
+        "source_url": "https://www.bilibili.com/video/BV1254y187SE/",
+        "creator": "阿虚子KYONKO / Bilibili"
+      },
+      {
+        "work_id": "BV1CRgP67Eq1",
+        "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+        "timecodes": [
+          "01:09–01:20",
+          "03:54–04:10"
+        ],
+        "observation_scope": "historical_selected_windows",
+        "evidence_note": "微笑跨时空，车站在尾段变成出口。 学习笔记 rapid_memory.md 第 15 条。"
       }
     ],
     "delayed_revelation_and_restraint": [
@@ -101,6 +123,16 @@
         ],
         "observation_scope": "zoomed_frame_and_contact_sheet",
         "evidence_note": "Withholding the planetary crisis until the final third maximizes emotional payoff of the earlier quiet world."
+      },
+      {
+        "work_id": "BV1CRgP67Eq1",
+        "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+        "timecodes": [
+          "00:02–00:08",
+          "03:54–04:10"
+        ],
+        "observation_scope": "historical_selected_windows",
+        "evidence_note": "片首信号和车门，片尾站台上的离开。 学习笔记 rapid_memory.md 第 02 条。"
       }
     ],
     "color_temperature_lighting_arc": [
@@ -137,6 +169,16 @@
         ],
         "observation_scope": "verified_historical_reference",
         "evidence_note": "Silent watch verifies whether each cut carries eye trace smoothly without disorientation."
+      },
+      {
+        "work_id": "BV1CRgP67Eq1",
+        "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+        "timecodes": [
+          "03:13–03:20",
+          "03:24.83–03:26.90"
+        ],
+        "observation_scope": "historical_selected_windows",
+        "evidence_note": "红眼先收住视线，急换时仍能追踪脸。 学习笔记 rapid_memory.md 第 03 条。"
       }
     ],
     "no_box_crisp_outline_functional_subtitles": [
@@ -203,7 +245,7 @@
           "03:38.0 (clean JP+EN bilingual subtitles locked inside bottom letterbox bar)"
         ],
         "observation_scope": "parallel_zoomed_frame",
-        "evidence_note": "100% eliminates eye/face occlusion for bilingual lyrics at the explicit cost of ~12% vertical picture area."
+        "evidence_note": "Bilingual text occupies the lower matte in the sample. The original crop fraction was not measured."
       }
     ],
     "artistic_foreground_text_occlusion": [
@@ -252,7 +294,7 @@
           "T03 23 multitrack stems"
         ],
         "observation_scope": "waveform_and_loudness_measured",
-        "evidence_note": "Proves Master-minus-M+E is NOT clean dialogue; independent multitrack composition guarantees exact zero residue outside active unions."
+        "evidence_note": "T01 subtraction left a measured residual. This does not identify the processing chain or certify a clean dialogue stem. T02 and T03 document other source layouts."
       }
     ],
     "question_or_answer_open": [
@@ -385,6 +427,27 @@
         "evidence_note": "站台空间中短暂叠出人物，作为较短对照。",
         "source_url": "https://www.bilibili.com/video/BV1254y187SE/",
         "creator": "阿虚子KYONKO / Bilibili"
+      },
+      {
+        "work_id": "M1",
+        "title": "感谢你曾来过我的世界:│▌ One Last Kiss",
+        "timecodes": [
+          "00:23.667–00:28.667",
+          "01:23.50–01:25.25"
+        ],
+        "observation_scope": "historical_local_24fps_frame_sequence_and_targeted_slow_review",
+        "evidence_note": "先见正面人物，约 25 秒后其他片段在相近位置短暂交叠，最终转暗。另一处面部的暖色和水面的高光短暂共存。只借前半段关系便能保留主画面。",
+        "source_url": "https://www.bilibili.com/video/BV1254y187SE/",
+        "creator": "阿虚子KYONKO / Bilibili"
+      },
+      {
+        "work_id": "BV1CRgP67Eq1",
+        "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+        "timecodes": [
+          "03:34.90–03:36.43"
+        ],
+        "observation_scope": "historical_frame_review_30fps",
+        "evidence_note": "稳定下来的脸和外围残留的记忆。 学习笔记 rapid_memory.md 第 07 条。"
       }
     ],
     "dropout_three_exits": [
@@ -431,6 +494,26 @@
         "evidence_note": "巷中动作转到水边侧脸，长音渐退时保留人物和环境光。",
         "source_url": "https://www.youtube.com/watch?v=0Uhh62MUEic",
         "creator": "Hikaru Utada / 庵野秀明"
+      },
+      {
+        "work_id": "M1",
+        "title": "感谢你曾来过我的世界:│▌ One Last Kiss",
+        "timecodes": [
+          "03:46.208–03:52.792"
+        ],
+        "observation_scope": "historical_local_24fps_frame_sequence_and_targeted_slow_review",
+        "evidence_note": "从笑脸切到主画面近黑，仍有角标，声音持续衰减。海浪逐渐可辨，再切到天空。不能把近黑等同于静音。",
+        "source_url": "https://www.bilibili.com/video/BV1254y187SE/",
+        "creator": "阿虚子KYONKO / Bilibili"
+      },
+      {
+        "work_id": "BV1CRgP67Eq1",
+        "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+        "timecodes": [
+          "03:38.10–03:41.30"
+        ],
+        "observation_scope": "historical_selected_windows",
+        "evidence_note": "画面先暗，歌声接住，海浪晚归。 学习笔记 rapid_memory.md 第 13 条。"
       }
     ],
     "return_by_subtraction": [
@@ -529,6 +612,605 @@
         "evidence_note": "近黑中先出现一行细字，随后恢复车窗与落日，文字仍在。",
         "source_url": "https://www.bilibili.com/video/BV1uf4y1Z7WM/",
         "creator": "耶耶耶ayyy(片尾wyq.) / Bilibili"
+      }
+    ],
+    "burst_then_linger": [
+      {
+        "work_id": "M1",
+        "title": "感谢你曾来过我的世界:│▌ One Last Kiss",
+        "timecodes": [
+          "00:38.875–00:41.333",
+          "01:17.83–01:21.60"
+        ],
+        "observation_scope": "historical_local_24fps_frame_sequence_and_targeted_slow_review",
+        "evidence_note": "三次眼部切换各 7 帧，之后药杯和眼镜停 38 帧。另一段让笑容在连续音中展开。两种密度都保留反应。",
+        "source_url": "https://www.bilibili.com/video/BV1254y187SE/",
+        "creator": "阿虚子KYONKO / Bilibili"
+      },
+      {
+        "work_id": "BV1CRgP67Eq1",
+        "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+        "timecodes": [
+          "03:24.83–03:36.43"
+        ],
+        "observation_scope": "historical_frame_review_30fps",
+        "evidence_note": "快切、叠画后收在一张脸上。 学习笔记 rapid_memory.md 第 12 条。"
+      }
+    ],
+    "ensemble_response_chain": [
+      {
+        "work_id": "M1",
+        "title": "感谢你曾来过我的世界:│▌ One Last Kiss",
+        "timecodes": [
+          "01:36.33–01:37.63",
+          "02:47.83–02:48.50",
+          "03:17.17–03:29.04"
+        ],
+        "observation_scope": "historical_local_24fps_frame_sequence_and_targeted_slow_review",
+        "evidence_note": "同步脚步接到并肩动作。另一组从发光十字落到人物佩饰，后来再见佩饰、交手、告别与门合上。",
+        "source_url": "https://www.bilibili.com/video/BV1254y187SE/",
+        "creator": "阿虚子KYONKO / Bilibili"
+      },
+      {
+        "work_id": "BV1CRgP67Eq1",
+        "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+        "timecodes": [
+          "03:34.90–03:37.90"
+        ],
+        "observation_scope": "historical_frame_review_30fps",
+        "evidence_note": "从真嗣到美里，视线有接收者。 学习笔记 rapid_memory.md 第 14 条。"
+      }
+    ],
+    "horizon_light_match": [
+      {
+        "work_id": "M1",
+        "title": "感谢你曾来过我的世界:│▌ One Last Kiss",
+        "timecodes": [
+          "01:23.50–01:25.25",
+          "02:26.917–02:30.083",
+          "03:48.50–03:52.79"
+        ],
+        "observation_scope": "historical_local_24fps_frame_sequence_and_targeted_slow_review",
+        "evidence_note": "暖色脸部渐隐，水面与桥的亮线留下。六幅海面保持相近的浪线，前五幅各 12 帧，末幅 16 帧。尾段再给海浪完整的时间。",
+        "source_url": "https://www.bilibili.com/video/BV1254y187SE/",
+        "creator": "阿虚子KYONKO / Bilibili"
+      },
+      {
+        "work_id": "BV1CRgP67Eq1",
+        "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+        "timecodes": [
+          "00:08–00:20",
+          "02:17–02:30"
+        ],
+        "observation_scope": "historical_selected_windows",
+        "evidence_note": "环境过渡到人物，琴键的线条延续到谱线。 学习笔记 rapid_memory.md 第 09 条。"
+      }
+    ],
+    "memory_plane_handoff": [
+      {
+        "work_id": "M1",
+        "title": "感谢你曾来过我的世界:│▌ One Last Kiss",
+        "timecodes": [
+          "02:53.708–03:00.750"
+        ],
+        "observation_scope": "historical_local_24fps_frame_sequence_and_targeted_slow_review",
+        "evidence_note": "第 4169 帧站台远景。第 4208 帧大幅面孔与站台共存，第 4232 帧回忆内容已换，边线和人物还在。第 4285 帧附近重心转到人物近景。",
+        "source_url": "https://www.bilibili.com/video/BV1254y187SE/",
+        "creator": "阿虚子KYONKO / Bilibili"
+      },
+      {
+        "work_id": "BV1CRgP67Eq1",
+        "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+        "timecodes": [
+          "03:26.90–03:34.90"
+        ],
+        "observation_scope": "historical_frame_review_30fps",
+        "evidence_note": "可见人物和光影分别变化，不能倒推工程轨数。 学习笔记 rapid_memory.md 第 06 条。"
+      }
+    ],
+    "memory_resolve_face": [
+      {
+        "work_id": "M1",
+        "title": "感谢你曾来过我的世界:│▌ One Last Kiss",
+        "timecodes": [
+          "03:31.458–03:46.208"
+        ],
+        "observation_scope": "historical_local_24fps_frame_sequence_and_targeted_slow_review",
+        "evidence_note": "第 5381 帧附近反复见到真嗣。第 5402 帧笑脸已可读，仍有残影。第 5418 帧附近红底明显变净，第 5429 帧切入近黑。可辨到切黑约 27 帧。",
+        "source_url": "https://www.bilibili.com/video/BV1254y187SE/",
+        "creator": "阿虚子KYONKO / Bilibili"
+      }
+    ],
+    "lyric_anchor_over_cuts": [
+      {
+        "work_id": "M1",
+        "title": "感谢你曾来过我的世界:│▌ One Last Kiss",
+        "timecodes": [
+          "01:29.04–01:33.38",
+          "03:54.54–04:05.45"
+        ],
+        "observation_scope": "historical_local_24fps_frame_sequence_and_targeted_slow_review",
+        "evidence_note": "列车、信号灯和脚步连续变化时，底部小字维持相近读位。尾段钢琴组镜头下方的双行字有大小层级，后续远景撤字。",
+        "source_url": "https://www.bilibili.com/video/BV1254y187SE/",
+        "creator": "阿虚子KYONKO / Bilibili"
+      }
+    ],
+    "recognition_card_hierarchy": [
+      {
+        "work_id": "M1",
+        "title": "感谢你曾来过我的世界:│▌ One Last Kiss",
+        "timecodes": [
+          "00:17.333–00:19.375",
+          "03:29.042–03:31.458",
+          "04:35.00–04:37.80"
+        ],
+        "observation_scope": "historical_local_24fps_frame_sequence_and_targeted_slow_review",
+        "evidence_note": "开场片名约 49 帧。高潮中单幅集标题只占一帧，横竖排、疏密、角落大字与小编号变化，部分画面底部仍有小字。结尾只在右下留短字。",
+        "source_url": "https://www.bilibili.com/video/BV1254y187SE/",
+        "creator": "阿虚子KYONKO / Bilibili"
+      },
+      {
+        "work_id": "BV1CRgP67Eq1",
+        "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+        "timecodes": [
+          "03:21.37–03:24.20"
+        ],
+        "observation_scope": "historical_frame_review_30fps",
+        "evidence_note": "旧标题参与视觉节奏，区分图形辨认和完整阅读。 学习笔记 rapid_memory.md 第 10 条。"
+      }
+    ],
+    "return_new_task": [
+      {
+        "work_id": "study_A",
+        "title": "Engraved [Anime NYC Best Drama] [O-6yA5aMqcE]",
+        "timecodes": [
+          "00:41",
+          "01:35",
+          "02:30",
+          "03:44"
+        ],
+        "observation_scope": "historical_local_study_of_reference_edit",
+        "evidence_note": "观察线索。复现动作的承担者。详见 learning/abc.md。"
+      },
+      {
+        "work_id": "study_C",
+        "title": "[AMV] don't look back in anger [amDEn1ZKsZE]",
+        "timecodes": [
+          "01:10.5",
+          "01:34.5"
+        ],
+        "observation_scope": "historical_local_study_of_reference_edit",
+        "evidence_note": "观察线索。复现动作的承担者。详见 learning/abc.md。"
+      }
+    ],
+    "delayed_answer": [
+      {
+        "work_id": "study_A",
+        "title": "Engraved [Anime NYC Best Drama] [O-6yA5aMqcE]",
+        "timecodes": [
+          "00:43",
+          "01:07",
+          "03:39"
+        ],
+        "observation_scope": "historical_local_study_of_reference_edit",
+        "evidence_note": "观察线索。先物件再完整动作。详见 learning/abc.md。"
+      }
+    ],
+    "active_preparation": [
+      {
+        "work_id": "study_A",
+        "title": "Engraved [Anime NYC Best Drama] [O-6yA5aMqcE]",
+        "timecodes": [
+          "02:15–02:30"
+        ],
+        "observation_scope": "historical_local_study_of_reference_edit",
+        "evidence_note": "观察线索。看完预备动作。详见 learning/abc.md。"
+      },
+      {
+        "work_id": "study_C",
+        "title": "[AMV] don't look back in anger [amDEn1ZKsZE]",
+        "timecodes": [
+          "00:59–01:11"
+        ],
+        "observation_scope": "historical_local_study_of_reference_edit",
+        "evidence_note": "观察线索。看完预备动作。详见 learning/abc.md。"
+      }
+    ],
+    "offset_peaks": [
+      {
+        "work_id": "study_A",
+        "title": "Engraved [Anime NYC Best Drama] [O-6yA5aMqcE]",
+        "timecodes": [
+          "02:30",
+          "03:56"
+        ],
+        "observation_scope": "historical_local_study_of_reference_edit",
+        "evidence_note": "观察线索。动作完成与反应分记。详见 learning/abc.md。"
+      },
+      {
+        "work_id": "study_C",
+        "title": "[AMV] don't look back in anger [amDEn1ZKsZE]",
+        "timecodes": [
+          "01:45–01:52"
+        ],
+        "observation_scope": "historical_local_study_of_reference_edit",
+        "evidence_note": "观察线索。动作完成与反应分记。详见 learning/abc.md。"
+      },
+      {
+        "work_id": "BV1CRgP67Eq1",
+        "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+        "timecodes": [
+          "03:34.90–03:37.90"
+        ],
+        "observation_scope": "historical_frame_review_30fps",
+        "evidence_note": "歌声未落，画面密度已经回落。 学习笔记 rapid_memory.md 第 05 条。"
+      }
+    ],
+    "motif_relation": [
+      {
+        "work_id": "study_A",
+        "title": "Engraved [Anime NYC Best Drama] [O-6yA5aMqcE]",
+        "timecodes": [
+          "02:25",
+          "03:56"
+        ],
+        "observation_scope": "historical_local_study_of_reference_edit",
+        "evidence_note": "观察线索。同一物件的距离或主人变化。详见 learning/abc.md。"
+      },
+      {
+        "work_id": "study_B",
+        "title": "【回忆爱玛侬⧸科幻】Love Song【静止画MAD⧸风华回战2025】 [BV1JQaeztEa2]",
+        "timecodes": [
+          "02:31.2",
+          "09:25"
+        ],
+        "observation_scope": "historical_local_study_of_reference_edit",
+        "evidence_note": "观察线索。同一物件的距离或主人变化。详见 learning/abc.md。"
+      }
+    ],
+    "internal_motion": [
+      {
+        "work_id": "study_B",
+        "title": "【回忆爱玛侬⧸科幻】Love Song【静止画MAD⧸风华回战2025】 [BV1JQaeztEa2]",
+        "timecodes": [
+          "02:31.2"
+        ],
+        "observation_scope": "historical_local_study_of_reference_edit",
+        "evidence_note": "观察线索。固定主体让边界活动。详见 learning/abc.md。"
+      },
+      {
+        "work_id": "study_C",
+        "title": "[AMV] don't look back in anger [amDEn1ZKsZE]",
+        "timecodes": [
+          "02:02"
+        ],
+        "observation_scope": "historical_local_study_of_reference_edit",
+        "evidence_note": "观察线索。固定主体让边界活动。详见 learning/abc.md。"
+      },
+      {
+        "work_id": "BV1CRgP67Eq1",
+        "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+        "timecodes": [
+          "00:41–00:48"
+        ],
+        "observation_scope": "historical_selected_windows",
+        "evidence_note": "动作结果留得较长，能看清谁拦住谁。 学习笔记 rapid_memory.md 第 11 条。"
+      }
+    ],
+    "transition_verb": [
+      {
+        "work_id": "study_A",
+        "title": "Engraved [Anime NYC Best Drama] [O-6yA5aMqcE]",
+        "timecodes": [
+          "03:39"
+        ],
+        "observation_scope": "historical_local_study_of_reference_edit",
+        "evidence_note": "观察线索。从运动方向到新目标。详见 learning/abc.md。"
+      },
+      {
+        "work_id": "study_B",
+        "title": "【回忆爱玛侬⧸科幻】Love Song【静止画MAD⧸风华回战2025】 [BV1JQaeztEa2]",
+        "timecodes": [
+          "02:37"
+        ],
+        "observation_scope": "historical_local_study_of_reference_edit",
+        "evidence_note": "观察线索。从运动方向到新目标。详见 learning/abc.md。"
+      },
+      {
+        "work_id": "study_C",
+        "title": "[AMV] don't look back in anger [amDEn1ZKsZE]",
+        "timecodes": [
+          "01:18.87",
+          "01:44"
+        ],
+        "observation_scope": "historical_local_study_of_reference_edit",
+        "evidence_note": "观察线索。从运动方向到新目标。详见 learning/abc.md。"
+      },
+      {
+        "work_id": "Bd3-HakNEGM",
+        "title": "The Film Dissolve",
+        "timecodes": [
+          "01:23–01:32",
+          "01:49–01:59",
+          "02:26–02:48",
+          "03:22–03:33"
+        ],
+        "observation_scope": "local_sampled_frames_and_audio_windows",
+        "evidence_note": "约 02:40，长发男子的脸逐渐换成街头广告上的脸，随后车流和路口接管视线。相似性让两个时空发生关系。可借用对位思路，另选物件规避双脸。",
+        "creator": "This Guy Edits",
+        "source_url": "https://www.youtube.com/watch?v=Bd3-HakNEGM"
+      },
+      {
+        "work_id": "7doXkLEtQa0",
+        "title": "The Cross Dissolve",
+        "timecodes": [
+          "00:58–01:16",
+          "01:25–01:43",
+          "03:06–04:00"
+        ],
+        "observation_scope": "local_sampled_frames_and_audio_windows",
+        "evidence_note": "画面分别标出 24 帧溶解与 6 帧软切。湖面转邮箱时，弦乐延续，邮箱先隐约出现，水纹仍可辨。数字是片内示范，示意图无法证明软件使用哪种混合空间。",
+        "creator": "Pull My Focus",
+        "source_url": "https://www.youtube.com/watch?v=7doXkLEtQa0"
+      },
+      {
+        "work_id": "TKXBAaQB03U",
+        "title": "Scene Transitions",
+        "timecodes": [
+          "05:05–05:32",
+          "06:23–06:42",
+          "08:47–08:53"
+        ],
+        "observation_scope": "local_sampled_frames_and_audio_windows",
+        "evidence_note": "门外两人从坐着换到一人起身。另一例里，迈克尔低头的暗部逐渐让出年轻维托和灯光。后段暖色近景接蓝天的亮点可用于研究形状匹配，不能据此认定是加法混合。",
+        "creator": "StudioBinder",
+        "source_url": "https://www.youtube.com/watch?v=TKXBAaQB03U"
+      },
+      {
+        "work_id": "CJ52j6P6gHw",
+        "title": "Cross Dissolve vs Film Dissolve",
+        "timecodes": [
+          "00:30–00:50",
+          "01:25–01:33",
+          "01:38.8–01:40.3"
+        ],
+        "observation_scope": "local_sampled_frames_and_audio_windows",
+        "evidence_note": "粉盘换花盘时，00:40 的右侧 Film 样区较亮，灰度离散度略低。铅笔换执笔动作另有短版。要同时看明暗和笔尖边缘。",
+        "creator": "Urdu Homeschool",
+        "source_url": "https://www.youtube.com/watch?v=CJ52j6P6gHw"
+      },
+      {
+        "work_id": "YuAWStHSR7I",
+        "title": "Additive Dissolve",
+        "timecodes": [
+          "01:05–01:28",
+          "01:59–02:18"
+        ],
+        "observation_scope": "local_sampled_frames_and_audio_windows",
+        "evidence_note": "02:16.80–02:17.57 监视器里，人像和远处灯光先亮，海面亮部漫过脸，再退到较暗的水面。剪辑要定位实际亮峰和退清帧。",
+        "creator": "Justin Odisho",
+        "source_url": "https://www.youtube.com/watch?v=YuAWStHSR7I"
+      },
+      {
+        "work_id": "oWXJXXrOxD4",
+        "title": "Montage Editing 101",
+        "timecodes": [
+          "05:49–06:12",
+          "06:14–06:47",
+          "06:48–07:30",
+          "08:41–09:04"
+        ],
+        "observation_scope": "local_sampled_frames_and_audio_windows",
+        "evidence_note": "同一段海边嬉戏，约 06:37.94 浪花直切抬手。约 06:56.75–06:57.13 人物从浪花中显现，06:59.50 又出现一次交接。前版突出动作跳跃，后版配合慢乐形成回想。",
+        "creator": "Film Editing Pro",
+        "source_url": "https://www.youtube.com/watch?v=oWXJXXrOxD4"
+      },
+      {
+        "work_id": "aCUbCzdO30g",
+        "title": "Premiere Pro · Handles",
+        "timecodes": [
+          "01:35–02:00",
+          "02:42–03:16"
+        ],
+        "observation_scope": "local_sampled_frames_and_audio_windows",
+        "evidence_note": "约 01:42 出现余量不足和重复帧警告，讲者指向停动的海浪。约 02:58 再加转场时无此报错。检验时选水纹等本应连续运动的区域。",
+        "creator": "Albert Dupont",
+        "source_url": "https://www.youtube.com/watch?v=aCUbCzdO30g"
+      },
+      {
+        "work_id": "rUW2onAGjf0",
+        "title": "DaVinci Resolve · Fusion Cross Dissolve",
+        "timecodes": [
+          "00:00–00:20",
+          "00:20–00:48"
+        ],
+        "observation_scope": "local_sampled_frames_and_audio_windows",
+        "evidence_note": "00:16–00:20 可见 Easing 与 Expo 控件。00:39–00:43 监视器在两个场景间回跳，讲解明确提到随机性。只迁移可控的交接快慢，排除随机倒走。",
+        "creator": "Lazy Artist",
+        "source_url": "https://www.youtube.com/watch?v=rUW2onAGjf0"
+      }
+    ],
+    "overlay_attention": [
+      {
+        "work_id": "study_A",
+        "title": "Engraved [Anime NYC Best Drama] [O-6yA5aMqcE]",
+        "timecodes": [
+          "03:17"
+        ],
+        "observation_scope": "historical_local_study_of_reference_edit",
+        "evidence_note": "观察线索。让视线只落在一层。详见 learning/abc.md。"
+      },
+      {
+        "work_id": "study_B",
+        "title": "【回忆爱玛侬⧸科幻】Love Song【静止画MAD⧸风华回战2025】 [BV1JQaeztEa2]",
+        "timecodes": [
+          "01:50"
+        ],
+        "observation_scope": "historical_local_study_of_reference_edit",
+        "evidence_note": "观察线索。让视线只落在一层。详见 learning/abc.md。"
+      },
+      {
+        "work_id": "BV1CRgP67Eq1",
+        "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+        "timecodes": [
+          "03:26.90–03:34.90"
+        ],
+        "observation_scope": "historical_frame_review_30fps",
+        "evidence_note": "多人像和机体交错，光色串起局部。 学习笔记 rapid_memory.md 第 08 条。"
+      }
+    ],
+    "familiar_burst": [
+      {
+        "work_id": "study_C",
+        "title": "[AMV] don't look back in anger [amDEn1ZKsZE]",
+        "timecodes": [
+          "01:45.355–01:46.356",
+          "01:49.359–01:52.321"
+        ],
+        "observation_scope": "historical_local_study_of_reference_edit",
+        "evidence_note": "观察线索。已知形体压缩后回到长反应。详见 learning/abc.md。"
+      },
+      {
+        "work_id": "study_B",
+        "title": "【回忆爱玛侬⧸科幻】Love Song【静止画MAD⧸风华回战2025】 [BV1JQaeztEa2]",
+        "timecodes": [
+          "02:08–02:31"
+        ],
+        "observation_scope": "historical_local_study_of_reference_edit",
+        "evidence_note": "观察线索。已知形体压缩后回到长反应。详见 learning/abc.md。"
+      },
+      {
+        "work_id": "BV1CRgP67Eq1",
+        "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+        "timecodes": [
+          "03:24.83–03:26.90"
+        ],
+        "observation_scope": "historical_frame_review_30fps",
+        "evidence_note": "近乎逐帧变化。分清镜内动作与全屏硬切。 学习笔记 rapid_memory.md 第 01 条。"
+      }
+    ],
+    "residue_reaction": [
+      {
+        "work_id": "study_A",
+        "title": "Engraved [Anime NYC Best Drama] [O-6yA5aMqcE]",
+        "timecodes": [
+          "03:44"
+        ],
+        "observation_scope": "historical_local_study_of_reference_edit",
+        "evidence_note": "观察线索。脸或环境承接反应。详见 learning/abc.md。"
+      },
+      {
+        "work_id": "study_B",
+        "title": "【回忆爱玛侬⧸科幻】Love Song【静止画MAD⧸风华回战2025】 [BV1JQaeztEa2]",
+        "timecodes": [
+          "09:16"
+        ],
+        "observation_scope": "historical_local_study_of_reference_edit",
+        "evidence_note": "观察线索。脸或环境承接反应。详见 learning/abc.md。"
+      },
+      {
+        "work_id": "study_C",
+        "title": "[AMV] don't look back in anger [amDEn1ZKsZE]",
+        "timecodes": [
+          "01:49"
+        ],
+        "observation_scope": "historical_local_study_of_reference_edit",
+        "evidence_note": "观察线索。脸或环境承接反应。详见 learning/abc.md。"
+      }
+    ],
+    "type_semantic_peak": [
+      {
+        "work_id": "study_B",
+        "title": "【回忆爱玛侬⧸科幻】Love Song【静止画MAD⧸风华回战2025】 [BV1JQaeztEa2]",
+        "timecodes": [
+          "02:07"
+        ],
+        "observation_scope": "historical_local_study_of_reference_edit",
+        "evidence_note": "观察线索。从字回到人物。详见 learning/abc.md。"
+      },
+      {
+        "work_id": "study_C",
+        "title": "[AMV] don't look back in anger [amDEn1ZKsZE]",
+        "timecodes": [
+          "01:10.5–01:12.7"
+        ],
+        "observation_scope": "historical_local_study_of_reference_edit",
+        "evidence_note": "观察线索。从字回到人物。详见 learning/abc.md。"
+      }
+    ],
+    "experience_target": [
+      {
+        "work_id": "study_A",
+        "title": "Engraved [Anime NYC Best Drama] [O-6yA5aMqcE]",
+        "timecodes": [
+          "00:06",
+          "03:39",
+          "03:56"
+        ],
+        "observation_scope": "historical_local_study_of_reference_edit",
+        "evidence_note": "可用于检验建议的片段，未声称作者做过此测试。比较首尾观看对象。详见 learning/abc.md。"
+      }
+    ],
+    "pulse_or_subdivision": [
+      {
+        "work_id": "study_B",
+        "title": "【回忆爱玛侬⧸科幻】Love Song【静止画MAD⧸风华回战2025】 [BV1JQaeztEa2]",
+        "timecodes": [
+          "02:07–02:31"
+        ],
+        "observation_scope": "historical_local_study_of_reference_edit",
+        "evidence_note": "可用于检验建议的片段，未声称作者做过此测试。镜内运动与外切分开。详见 learning/abc.md。"
+      },
+      {
+        "work_id": "study_C",
+        "title": "[AMV] don't look back in anger [amDEn1ZKsZE]",
+        "timecodes": [
+          "01:45.355–01:46.356"
+        ],
+        "observation_scope": "historical_local_study_of_reference_edit",
+        "evidence_note": "可用于检验建议的片段，未声称作者做过此测试。镜内运动与外切分开。详见 learning/abc.md。"
+      },
+      {
+        "work_id": "BV1CRgP67Eq1",
+        "title": "【EVA】你是我愿给予这世界的最后一吻｜｜无法忘怀之人",
+        "timecodes": [
+          "03:24.83–03:26.90"
+        ],
+        "observation_scope": "historical_frame_review_30fps",
+        "evidence_note": "视觉细分超过底拍，不能据此判定加速。 学习笔记 rapid_memory.md 第 04 条。"
+      }
+    ],
+    "remove_and_compare": [
+      {
+        "work_id": "study_A",
+        "title": "Engraved [Anime NYC Best Drama] [O-6yA5aMqcE]",
+        "timecodes": [
+          "03:17"
+        ],
+        "observation_scope": "historical_local_study_of_reference_edit",
+        "evidence_note": "可用于检验建议的片段，未声称作者做过此测试。逐次移除一项变化。详见 learning/abc.md。"
+      },
+      {
+        "work_id": "study_C",
+        "title": "[AMV] don't look back in anger [amDEn1ZKsZE]",
+        "timecodes": [
+          "01:18.87"
+        ],
+        "observation_scope": "historical_local_study_of_reference_edit",
+        "evidence_note": "可用于检验建议的片段，未声称作者做过此测试。逐次移除一项变化。详见 learning/abc.md。"
+      }
+    ],
+    "version_or_refrain": [
+      {
+        "work_id": "study_B",
+        "title": "【回忆爱玛侬⧸科幻】Love Song【静止画MAD⧸风华回战2025】 [BV1JQaeztEa2]",
+        "timecodes": [
+          "00:00",
+          "03:14",
+          "06:19.3"
+        ],
+        "observation_scope": "historical_local_study_of_reference_edit",
+        "evidence_note": "可用于检验建议的片段，未声称作者做过此测试。检查首尾、时码与新画面。详见 learning/abc.md。"
       }
     ]
   }

@@ -26,7 +26,7 @@ import unicodedata
 import numpy as np
 from PIL import Image, ImageFilter
 
-ANALYZER_VERSION = "1.7.0-rc.1"
+ANALYZER_VERSION = "1.8.5"
 REPORT_SCHEMA = "local_contrast_review.v2"
 FAILURE_CATEGORIES = (
     "none",

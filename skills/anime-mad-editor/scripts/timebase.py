@@ -23,7 +23,7 @@ from pathlib import Path
 import sys
 from typing import Any
 
-TIMEBASE_VERSION = "1.7.0-rc.1"
+TIMEBASE_VERSION = "1.8.5"
 
 KNOWN_STANDARD_RATES: dict[str, tuple[int, int]] = {
     "23.976": (24000, 1001),
@@ -683,7 +683,7 @@ def _load_clips_from_file(path: Path) -> tuple[list[dict], Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Anime MAD Editor v1.7.0-rc.1 Rational Timebase & Evidence CLI")
+    ap = argparse.ArgumentParser(description="Anime MAD Editor v1.8.5 Rational Timebase & Evidence CLI")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p_val = sub.add_parser("validate-intervals", help="Validate timeline JSON or paper-edit CSV intervals")

@@ -7,7 +7,7 @@ Fixes every reason local HTML5 video dashboards & benchmark reports fail on Wind
   2. Strict directory & page validation BEFORE opening the browser, plus `/` -> `/{page}` redirect and
      full HTTP `206 Partial Content` byte-range streaming (`GET` & `HEAD`) strictly bound to `127.0.0.1`.
   3. Embeds real mid-clip base64 JPEG `poster` frames + 3-frame clickable keyframe strips so frame-0
-     fade-ins NEVER appear black, plus sync A/B/C transport bar, +/-1 frame stepping, and local MP4 picker.
+     fade-ins NEVER appear black, plus sync A–E transport bar, +/-1 frame stepping, and local MP4 picker.
   4. Generates self-contained visual `gpu_benchmark.html` + `gpu_benchmark.txt` alongside `gpu_benchmark.json`
      so users on Windows machines without `.json` file association can double-click and view results instantly!
 """
@@ -113,9 +113,9 @@ def build_preview_dashboard_html(out_dir: Path, summary: dict, plans: dict[str, 
     sync transport bar, clickable shotlist seek, local file fallback, and a bulletproof `.bat` launcher."""
     out_dir.mkdir(parents=True, exist_ok=True)
     title_map = {
-        "zh": "Anime MAD Editor v1.6.0 · GPU 加速离线试剪与光影叙事审片台",
-        "ja": "Anime MAD Editor v1.6.0 · GPU 対応オフライン試作プレビュー台",
-        "en": "Anime MAD Editor v1.6.0 · GPU-Accelerated Offline Review Dashboard",
+        "zh": "Anime MAD Editor v1.8.5 · GPU 加速离线试剪与光影叙事审片台",
+        "ja": "Anime MAD Editor v1.8.5 · GPU 対応オフライン試作プレビュー台",
+        "en": "Anime MAD Editor v1.8.5 · GPU-Accelerated Offline Review Dashboard",
     }
     page_title = title_map.get(lang, title_map["zh"])
     win = summary.get("window") or [0.0, 0.0]
@@ -212,7 +212,7 @@ def build_preview_dashboard_html(out_dir: Path, summary: dict, plans: dict[str, 
             qc_rows.append(f"<span>Dark-Ink Adaptive: <b>{lqc.get('dark_ink_polarity_cues', 0)}</b></span>")
 
         ex_links = []
-        ex_sub = f"exchange/{pid}" if pid in ("A", "B", "C") and (out_dir / "exchange" / pid).exists() else "exchange-revised"
+        ex_sub = f"exchange/{pid}" if pid in ("A", "B", "C", "D", "E") and (out_dir / "exchange" / pid).exists() else "exchange-revised"
         for k, fn in ex.items():
             rel = f"{ex_sub}/{quote(Path(fn).name)}"
             ex_links.append(f'<a class="pill" href="{html.escape(rel)}" download>{html.escape(k.upper())}</a>')
@@ -520,7 +520,7 @@ def build_gpu_benchmark_report(out_dir: Path, bench: dict, hw_info: dict | None 
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Anime MAD Editor v1.6.0 · GPU Shader 实测基准报告</title>
+<title>Anime MAD Editor v1.8.5 · GPU Shader 实测基准报告</title>
 <style>
   body {{ margin:0; padding:24px; background:#0d1117; color:#e6edf3; font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif; }}
   .wrap {{ max-width:980px; margin:0 auto; }}
@@ -540,7 +540,7 @@ def build_gpu_benchmark_report(out_dir: Path, bench: dict, hw_info: dict | None 
 </head>
 <body>
 <div class="wrap">
-  <h1>Anime MAD Editor v1.6.0 · GPU Shader 与硬件编解码基准报告</h1>
+  <h1>Anime MAD Editor v1.8.5 · GPU Shader 与硬件编解码基准报告</h1>
   <div class="sub">100% 离线自包含报告（同时已生成 <code>{html.escape(stem)}.json</code> 与 <code>{html.escape(stem)}.txt</code>）</div>
   <section class="card">
     <h2>硬件与加速链路检测</h2>
@@ -834,7 +834,7 @@ def build_readability_reviewer_html(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Anime MAD Editor v1.7.0-rc.1 · 离线字幕与手机端可读性审片台</title>
+<title>Anime MAD Editor v1.8.5 · 离线字幕与手机端可读性审片台</title>
 <style>
 :root {{ color-scheme: dark; --bg:#0f1117; --card:#171a23; --bd:#2b3142; --fg:#e8ecf4; --muted:#9aa4b8; }}
 * {{ box-sizing:border-box; }}

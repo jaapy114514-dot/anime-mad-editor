@@ -785,7 +785,7 @@ def _consent(a) -> bool:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(description="Anime MAD Editor v1.6.0 GPU-Accelerated Auto-Edit, LK+RANSAC Optical Flow, Narrative Pacing & Lighting Craft Engine")
+    p = argparse.ArgumentParser(description="Anime MAD Editor v1.8.5 GPU-Accelerated Auto-Edit, LK+RANSAC Optical Flow, Narrative Pacing & Lighting Craft Engine")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     def add_common(sp_p):
@@ -828,18 +828,18 @@ def build_parser() -> argparse.ArgumentParser:
                           help="Input normalization for --flow-model (auto: RAFT/SEA-RAFT->[-1,1], GMFlow->[0,255], NeuFlow->[0,1])")
         sp_p.add_argument("--simulate-interrupt-after", type=int, help=argparse.SUPPRESS)
 
-    # 1. propose: generate A/B/C timelines + 3x15s sound previews + exchange files
-    p_prop = sub.add_parser("propose", help="Auto-generate A/B/C timelines and render 3x15s sound previews")
+    # 1. propose: generate A/B/C/D/E timelines + selected sound previews + exchange files
+    p_prop = sub.add_parser("propose", help="Auto-generate A/B/C/D/E timelines and render selected sound previews")
     add_common(p_prop)
     p_prop.add_argument("--start", type=float, help="Optional audition start second")
     p_prop.add_argument("--end", type=float, help="Optional audition end second")
-    p_prop.add_argument("--plans", nargs="+", choices=("A", "B", "C"), default=["A", "B", "C"])
+    p_prop.add_argument("--plans", nargs="+", choices=("A", "B", "C", "D", "E"), default=list("ABCDE"))
     p_prop.add_argument("--no-render", action="store_true", help="Write timelines, text proposals & exchange files without rendering MP4")
 
-    # 2. render: render one specific plan (A/B/C) or existing timeline JSON over custom/full range
+    # 2. render: render one specific plan (A/B/C/D/E) or existing timeline JSON over custom/full range
     p_ren = sub.add_parser("render", help="Render a single plan or saved timeline JSON with checkpoint/resume")
     add_common(p_ren)
-    p_ren.add_argument("--plan", choices=("A", "B", "C"), default="A")
+    p_ren.add_argument("--plan", choices=("A", "B", "C", "D", "E"), default="A")
     p_ren.add_argument("--timeline", type=Path, help="Existing timeline JSON to render")
     p_ren.add_argument("--start", type=float, help="Optional start second")
     p_ren.add_argument("--end", type=float, help="Optional end second")
@@ -850,13 +850,13 @@ def build_parser() -> argparse.ArgumentParser:
                              help="JSON array of uncut intervals (start/end in song seconds, optional reason and shot). New plans only.")
 
     # 3. revise: surgical partial revision & cross-plan hybrid remix!
-    p_rev = sub.add_parser("revise", help="Surgical partial revision mixing A/B/C story, rhythm & subtitles")
+    p_rev = sub.add_parser("revise", help="Surgical partial revision mixing A/B/C/D/E story, rhythm & subtitles")
     add_common(p_rev)
     p_rev.add_argument("--timeline", type=Path, required=True, help="Existing timeline JSON to revise")
     p_rev.add_argument("--revise-range", help="START-END seconds to rebuild (e.g. 30-45)")
-    p_rev.add_argument("--story-plan", choices=("A", "B", "C"), help="Story/shot selection plan for revised range")
-    p_rev.add_argument("--rhythm-plan", choices=("A", "B", "C"), help="Beat-cut & speed-ramp plan for revised range")
-    p_rev.add_argument("--subtitle-plan", choices=("A", "B", "C"), help="Subtitle/lyric preset plan for revised range")
+    p_rev.add_argument("--story-plan", choices=("A", "B", "C", "D", "E"), help="Story/shot selection plan for revised range")
+    p_rev.add_argument("--rhythm-plan", choices=("A", "B", "C", "D", "E"), help="Beat-cut & speed-ramp plan for revised range")
+    p_rev.add_argument("--subtitle-plan", choices=("A", "B", "C", "D", "E"), help="Subtitle/lyric preset plan for revised range")
     p_rev.add_argument("--directive", help="Optional natural-language remix directive (ZH/JA/EN)")
     p_rev.add_argument("--output-name", default="revised.mp4")
 
@@ -1010,7 +1010,7 @@ def main() -> int:
             "gpu_shader": gpu_svc.info,
             "glsl_shaders_count": 6,
             "transitions_count": len(gpu_shader.GPUShaderService.TRANSITION_MODES),
-            "skill_version": "1.7.0-rc.1",
+            "skill_version": "1.8.5",
             "glsl_validation": {
                 "available": glsl_val["available"], "validated": glsl_val["validated"],
                 "checked_shader_count": len(glsl_val.get("shaders", {})),
@@ -1082,7 +1082,7 @@ def main() -> int:
         }
         use_lighting_fx = bool(getattr(a, "lighting_fx", False))
         print(
-            f"[Anime MAD Editor v1.6.0 GPU] shader={gpu_meta['backend']} ({gpu_meta['gl_renderer'] or 'CPU'}) "
+            f"[Anime MAD Editor v1.8.5 GPU] shader={gpu_meta['backend']} ({gpu_meta['gl_renderer'] or 'CPU'}) "
             f"| decode={gpu_meta['hw_decode']} | encode={gpu_meta['hw_encode']} | flow={flow_label} | lighting_fx={use_lighting_fx}",
             file=sys.stderr,
         )
@@ -1113,7 +1113,7 @@ def main() -> int:
             plans = {pid: timelines.build_plan_timeline(pid, music_data, shots_data, w0, w1,
                                                         fps=a.fps, lang=a.lang, keep_ranges=keep_ranges)
                      for pid in a.plans}
-            (out_dir / "proposals-ABC.txt").write_text(timelines.format_proposals_text(plans, a.lang), encoding="utf-8")
+            (out_dir / ("proposals-" + "".join(plans) + ".txt")).write_text(timelines.format_proposals_text(plans, a.lang), encoding="utf-8")
             summary = {"window": [w0, w1], "gpu_accel": gpu_meta, "plans": {}}
 
             for pid in a.plans:
