@@ -2,7 +2,7 @@
 
 [English](#english) · [日本語](#日本語) · [中文](#中文) · [Install / 安装](#install) · [Checks](docs/checks.md) · [License](LICENSE.md)
 
-**[Download v1.8.5 · 下载新版 Skill](https://github.com/jaapy114514-dot/anime-mad-editor/releases/download/v1.8.5/anime-mad-editor-skill-v1.8.5.zip)** · [SHA-256](https://github.com/jaapy114514-dot/anime-mad-editor/releases/download/v1.8.5/SHA256SUMS.txt) · [Stable v1.6.0](https://github.com/jaapy114514-dot/anime-mad-editor/releases/download/v1.6.0/anime-mad-editor-skill-v1.6.0.zip) · [All Releases](https://github.com/jaapy114514-dot/anime-mad-editor/releases) · [v1.8.5 notes](RELEASE.md)
+**[Download v1.8.5 · 下载新版 Skill](https://github.com/jaapy114514-dot/anime-mad-editor/releases/download/v1.8.5/anime-mad-editor-skill-v1.8.5.zip)** · [SHA-256](https://github.com/jaapy114514-dot/anime-mad-editor/releases/download/v1.8.5/SHA256SUMS.txt) ·· [All Releases](https://github.com/jaapy114514-dot/anime-mad-editor/releases) · [v1.8.5 notes](RELEASE.md)
 
 **五种剪法、45 项 × 30 维导演级手法库、264 项 Motion Prompt 离线动效索引。** 从文字方案到有声试剪、字幕可读性复核与局部可撤销返修，按本片素材与授权推进。
 
