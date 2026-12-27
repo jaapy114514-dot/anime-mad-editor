@@ -1,5 +1,34 @@
 # Changelog · 更新履歴 · 更新日志
 
+## 1.8.5
+
+Changes from `v1.7.0-rc.1` through `1.8.5` (including `1.7.0-rc.2`–`rc.5`, `1.8.0`, `1.8.2`, and `1.8.5`). See [release notes](RELEASE.md), [CHANGELOG_RC4.md](skills/anime-mad-editor/CHANGELOG_RC4.md), [CHANGELOG_RC5.md](skills/anime-mad-editor/CHANGELOG_RC5.md), and [LICENSE.md](LICENSE.md).
+
+### 中文
+
+- **1.8.5**：接入 [Motion Prompt](https://github.com/showheyohtaki/motion-prompt)（MIT，Shohei Ohtaki，快照 `258f5f35016d1e2104aac9201f24df7a521cbe52`）离线索引（`references/kb_deep/motion_prompt.json`，264 项外部条目名称、标识与分组），并编写 `motion_prompt.md`（10 类返修问题分流、30 项 MAD 试剪建议）与只读查询脚本 `scripts/motion_prompt.py`；同步精简 `SKILL.md` 统一阅读入口并保留完整 MIT 许可正文。
+- **1.8.2**：在 `references/editing.md#dissolve-gates` 与 `technical_implementation.md#dissolve` 新增转场型叠化硬规则（强鼓与打击接触帧硬切、防双脸、任意一秒连续高光闪叠 ≤ 3 次、纯硬切 A/B 对照）及八支公开教学片观察与边界说明（`research_sources_and_evidence.md#dissolve-evidence`）。
+- **1.8.0**：新增快切、局部倒影与动作收束研究（`references/learning/rapid_memory.md`，15 条判断）及本地时间戳与包突发只读审查脚本 `scripts/cadence_audit.py`，更新知识库与文档清单。
+- **1.7.0-rc.5**：独立核验修订 RC4（详见 `CHANGELOG_RC5.md`）：补全七处孤立编号、修正混音避让与两遍响度示例、细化画幅损失与字幕字数参考、重审 `d23`/`d24`/`d30` 证据与置信度、强化 `read_only_seed_archive` 只读候选保护。
+- **1.7.0-rc.4**：保留全部 45 项手法 ID 与 `craft_knowledge_base.v2` 兼容结构，新增 `references/kb_deep/`（7 本分册、`techniques_30d.json` 30 维主库、决策树、关系矩阵、扩展案例、跨软件实操手册、证据与局限台账、8 项隔离候选库），修复原索引 `#31`–`#45` 占位字段并增加 `scripts/read_all.py` 分页与结构校验（详见 `CHANGELOG_RC4.md`）。
+- **1.7.0-rc.3**：扩展五案工作流（`editor.py propose/render/revise` 支持 `A B C D E`、`editorial_planner.py` 五案纸剪、`timelines.py` `emotion_spans` 标记）、独立五种情绪选项（`references/arc.md`）、三片与动效分析（`references/learning/abc.md`）、四篇原访谈（共五页）中文提炼与阅读校验（`references/learning/interviews.md`）。
+- **1.7.0-rc.2**：修订手法库、参考观察与导演方案，新增叠画权重工具 `scripts/overlay_envelope.py` 与 `references/emotion.md`（乐句、叠画与情绪排版）。
+
+### English
+
+- **1.8.5**: Adds a 264-entry offline index derived from [Motion Prompt](https://github.com/showheyohtaki/motion-prompt) (MIT, Shohei Ohtaki, snapshot `258f5f35016d1e2104aac9201f24df7a521cbe52`), 10 problem-routing guides and 30 MAD trial notes (`motion_prompt.md`), and the read-only lookup tool `scripts/motion_prompt.py`. Preserves Motion Prompt's MIT license in `LICENSE.md`.
+- **1.8.2**: Adds dissolve transition hard gates (`editing.md#dissolve-gates`, `technical_implementation.md#dissolve`) and reference notes for 8 public editing tutorials (`research_sources_and_evidence.md#dissolve-evidence`).
+- **1.8.0**: Adds rapid-memory & local-reflection study (`references/learning/rapid_memory.md`, 15 judgments) and read-only timestamp/burst audit script `scripts/cadence_audit.py`.
+- **1.7.0-rc.4–rc.5**: Expands `references/kb_deep/` into a 45-technique × 30-dimension director KB (7 guides, decision tree, relations matrix, extended cases, cross-software implementation guide, evidence & limitations ledgers, 8 isolated read-only candidates), adds `scripts/read_all.py`, and verifies/fixes compositing, loudness, caption, and evidence entries.
+- **1.7.0-rc.2–rc.3**: Adds `scripts/overlay_envelope.py`, `references/emotion.md`, `references/arc.md`, 5-direction support (`A`–`E`) across `editor.py`/`timelines.py`/`editorial_planner.py`, 5 independent emotion choices, 3-film motion study (`learning/abc.md`), and 4-interview (5-page) reading checks (`learning/interviews.md`).
+
+### 日本語
+
+- **1.8.5**：[Motion Prompt](https://github.com/showheyohtaki/motion-prompt)（MIT, Shohei Ohtaki, snapshot `258f5f35016d1e2104aac9201f24df7a521cbe52`）の 264 件オフライン索引、10 種の修正課題・30 件の MAD 試作アドバイス（`motion_prompt.md`）、読み取り専用検索スクリプト `scripts/motion_prompt.py` を追加し、MIT ライセンス全文を `LICENSE.md` に収録。
+- **1.8.2**：ディゾルブ必須ルール（`editing.md#dissolve-gates`）と公開チュートリアル 8 本の参照記録を追加。
+- **1.8.0**：記憶の高速カットと局所反射の研究（`rapid_memory.md`・15 則）およびタイムスタンプ確認スクリプト `scripts/cadence_audit.py` を追加。
+- **1.7.0-rc.2–rc.5**：5 案方向（`A`–`E`）と感情選択、`overlay_envelope.py`、`read_all.py`、45 手法 × 30 次元の `references/kb_deep/`（7 分冊・隔離候補 8 件）、および合成・音響・字幕・証拠の監査修正を収録。
+
 ## 1.7.0-rc.1 · Pre-release
 
 Changes since the public v1.6.0 release, including the 1.6.1 guidance update, 1.6.2 review candidates and 1.7.0 development work. The 1.6.3 plan was folded into this line. See [release notes](RELEASE.md) and [中文详解](docs/whats-new-1.7.md).
